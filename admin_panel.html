@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HatiTiga — Operations Console</title>
+    <link rel="icon" type="image/png" href="HatiTiga_Logo.png">
+    
+    <!-- Dependencies: Tailwind CSS, Font Awesome, Inter, Satoshi, Plus Jakarta Sans & JetBrains Mono -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Google Fonts: Inter (UI Standar) & JetBrains Mono (Data Tabular / Log) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Supabase Client & Shared Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/site_config.js"></script>
+    <script src="js/supabase_client.js"></script>
+    <script src="js/order_engine.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['var(--font-primary, Inter)', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef3ff',
+                            100: '#e0e9fe',
+                            200: '#c7d6fe',
+                            300: '#a5bbfc',
+                            400: '#7e9bf9',
+                            500: '#3b6cf6',
+                            600: '#0038d1', // Exact HatiTiga Royal Blue Accent
+                            700: '#002fa8',
+                            800: '#002582',
+                            900: '#001c60',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="h-full font-sans text-slate-900 antialiased flex overflow-hidden bg-slate-50">
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-[250] space-y-2 pointer-events-none w-80"></div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-[200] hidden bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl border border-slate-200 max-w-sm w-full p-5 space-y-3 fade-in">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center flex-shrink-0 text-sm">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-sm text-slate-900" id="confirm-title">Konfirmasi Aksi</h3>
+                    <p class="text-xs text-slate-500">Tindakan ini akan dicatat dalam log sistem.</p>
+                </div>
+            </div>
+            <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-100 leading-relaxed" id="confirm-message"></p>
+            <div class="flex justify-end gap-2 pt-1">
+                <button id="confirm-btn-cancel" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition">Batal</button>
+                <button id="confirm-btn-ok" class="px-3.5 py-1.5 text-xs font-medium text-white bg-brand-600 hover:bg-brand-700 rounded-lg transition shadow-xs">Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prompt Modal -->
+    <div id="prompt-modal" class="fixed inset-0 z-[200] hidden bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl border border-slate-200 max-w-sm w-full p-5 space-y-3 fade-in">
+            <h3 class="font-semibold text-sm text-slate-900" id="prompt-title">Masukkan Keterangan</h3>
+            <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1" id="prompt-label">Alasan:</label>
+                <textarea id="prompt-input" rows="3" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 outline-none focus:bg-white focus:ring-1 focus:ring-brand-600 resize-none"></textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-1">
+                <button id="prompt-btn-cancel" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition">Batal</button>
+                <button id="prompt-btn-ok" class="px-3.5 py-1.5 text-xs font-medium text-white bg-brand-600 hover:bg-brand-700 rounded-lg transition shadow-xs">Kirim</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Overlay -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="w-60 bg-white border-r border-slate-200 flex flex-col flex-shrink-0 fixed lg:static h-full z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+        
+        <!-- Brand Header with Official HatiTiga Logo -->
+        <div class="h-14 px-4 border-b border-slate-200 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <!-- HatiTiga Geometric Logo Container -->
+                <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center p-1.5 shadow-xs flex-shrink-0">
+                    <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 3 Rounded Diamond Hearts Arrangement -->
+                        <rect x="23" y="27" width="26" height="26" rx="7" transform="rotate(45 23 27)" fill="#ffffff" />
+                        <rect x="77" y="27" width="26" height="26" rx="7" transform="rotate(45 77 27)" fill="#ffffff" />
+                        <rect x="50" y="54" width="26" height="26" rx="7" transform="rotate(45 50 54)" fill="#ffffff" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="font-bold text-xs text-slate-900 tracking-tight leading-tight">HatiTiga Admin</div>
+                    <div class="text-xs text-slate-500 font-mono">Internal Operations</div>
+                </div>
+            </div>
+            <button onclick="toggleSidebar()" class="lg:hidden text-slate-400 hover:text-slate-600 p-1">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
+            <div class="px-2.5 py-1.5 text-xs font-semibold tracking-wider text-slate-500 uppercase">Operasional</div>
+            
+            <button onclick="switchTab('orders')" id="nav-orders" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg font-medium text-brand-600 bg-brand-50 transition border border-brand-100">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-inbox w-4 text-center"></i>
+                    <span>Semua Pesanan</span>
+                </div>
+                <span id="badge-orders-count" class="px-1.5 py-0.5 text-xs font-mono font-bold rounded bg-amber-500 text-white shadow-2xs">0</span>
+            </button>
+
+            <button onclick="switchTab('bank_mutations')" id="nav-bank_mutations" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition border border-transparent">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-money-bill-transfer text-slate-400 w-4 text-center"></i>
+                    <span>Mutasi Belum Cocok</span>
+                </div>
+                <span id="badge-mutations-count" class="px-1.5 py-0.5 text-xs font-mono font-semibold rounded bg-slate-100 text-slate-700">0</span>
+            </button>
+
+            <button onclick="switchTab('pending_updates')" id="nav-pending_updates" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition border border-transparent">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-code-pull-request text-slate-400 w-4 text-center"></i>
+                    <span>Antrean Revisi</span>
+                </div>
+                <span id="badge-revisions-count" class="px-1.5 py-0.5 text-xs font-mono font-semibold rounded bg-slate-100 text-slate-700">0</span>
+            </button>
+
+            <button onclick="switchTab('radar')" id="nav-radar" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition border border-transparent">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-clock-rotate-left text-slate-400 w-4 text-center"></i>
+                    <span>Radar Expire (H-30)</span>
+                </div>
+                <span id="badge-radar-count" class="px-1.5 py-0.5 text-xs font-mono font-semibold rounded bg-rose-50 text-rose-700 border border-rose-200">0</span>
+            </button>
+
+            <div class="px-2.5 pt-4 pb-1 text-xs font-semibold tracking-wider text-slate-500 uppercase">Aset & Tata Kelola</div>
+
+            <button onclick="switchTab('templates')" id="nav-templates" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition border border-transparent">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-shapes text-slate-400 w-4 text-center"></i>
+                    <span>Master Template</span>
+                </div>
+            </button>
+
+            <button onclick="switchTab('customers')" id="nav-customers" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition border border-transparent">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-users text-slate-400 w-4 text-center"></i>
+                    <span>Direktori Klien</span>
+                </div>
+            </button>
+
+            <button onclick="switchTab('audit_log')" id="nav-audit_log" class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition border border-transparent">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-list-check text-slate-400 w-4 text-center"></i>
+                    <span>Audit Trail Log</span>
+                </div>
+            </button>
+
+            <div class="pt-2">
+                <button onclick="openSOPModal()" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg font-medium text-slate-700 hover:bg-slate-50 border border-slate-200 transition">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-book-bookmark text-brand-600 w-4 text-center"></i>
+                        <span>SOP Operasional</span>
+                    </div>
+                    <span class="text-xs font-mono font-semibold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">v2.1</span>
+                </button>
+            </div>
+
+            <div class="pt-1">
+                <a href="business_map.html" target="_blank" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg font-medium text-slate-700 hover:bg-slate-50 border border-slate-200 transition">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-map-location-dot text-brand-600 w-4 text-center"></i>
+                        <span>Peta Direktori UMKM</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-slate-400"></i>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Sidebar Footer Status & Profile -->
+        <div class="p-3 border-t border-slate-200 space-y-2 bg-slate-50/50 text-xs">
+            <button onclick="resetToDefaultData()" class="w-full py-1.5 px-2 bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-600 hover:text-rose-600 rounded text-[11px] font-mono transition text-left flex items-center justify-between">
+                <span>Reset Demo Store</span>
+                <i class="fa-solid fa-rotate-left text-[10px]"></i>
+            </button>
+
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+                <div class="flex items-center gap-1.5 truncate">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0"></span>
+                    <span class="truncate" id="admin-user-email">Administrator</span>
+                </div>
+                <button onclick="handleLogout()" class="text-slate-400 hover:text-rose-600 p-1" title="Logout">
+                    <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col h-full min-w-0 overflow-hidden bg-slate-50">
+        
+        <!-- Header Controls -->
+        <header class="h-14 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between flex-shrink-0 z-10">
+            <div class="flex items-center gap-3 min-w-0">
+                <button onclick="toggleSidebar()" class="lg:hidden text-slate-500 hover:text-slate-800 p-1.5 rounded-lg border border-slate-200">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+                <div>
+                    <h1 class="font-semibold text-sm text-slate-900 truncate" id="header-title">Pesanan Masuk & Verifikasi</h1>
+                </div>
+            </div>
+
+            <!-- Controls: Skenario, Search, Telemetry, Font -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Source / Skenario Pill -->
+                <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-medium">
+                    <button id="btn-source-cloud" onclick="setDataSource('cloud')" class="px-2 py-1 rounded-md transition bg-white text-slate-900 shadow-xs font-semibold">
+                        <i class="fa-solid fa-cloud text-brand-600 mr-1 text-[10px]"></i> Supabase Live
+                    </button>
+                    <button id="btn-source-demo" onclick="setDataSource('demo')" class="px-2 py-1 rounded-md transition text-slate-600 hover:text-slate-900">
+                        Demo 50
+                    </button>
+                </div>
+
+                <!-- VPS Heartbeat Telemetry Badge -->
+                <div id="vps-heartbeat-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200 rounded-lg">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse"></span>
+                    <span>VPS: Cek...</span>
+                </div>
+
+                <!-- Global Fast Search -->
+                <div class="relative w-36 sm:w-56">
+                    <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="global-search-input" oninput="handleGlobalSearch(this.value)" placeholder="Cari pesanan... (/)" class="w-full pl-7 pr-2.5 py-1 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600 transition">
+                </div>
+
+                <!-- Font Customizer Quick Button -->
+                <button onclick="openFontSettingsModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-2xs" title="Ubah Typeface Antarmuka">
+                    <i class="fa-solid fa-font text-brand-600 text-[11px]"></i>
+                    <span class="hidden md:inline text-slate-500">Font:</span>
+                    <span id="header-font-badge" class="font-semibold text-slate-900">Inter</span>
+                </button>
+
+                <button onclick="exportCSV()" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition" title="Unduh CSV">
+                    <i class="fa-solid fa-file-csv text-slate-400"></i> Ekspor CSV
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Canvas -->
+        <div id="content-area" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+            <!-- Dynamic Active Tab Content Injected via JavaScript -->
+        </div>
+    </main>
+
+    <!-- Modal: SOP Operasional Admin Resmi (Doc: SOP-HTWS-OPS-001) -->
+    <div id="sop-modal" class="fixed inset-0 z-[150] hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[88vh] flex flex-col text-xs overflow-hidden fade-in">
+            
+            <!-- SOP Header Bar -->
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center text-sm shadow-2xs">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-slate-900 flex items-center gap-2">
+                            <span>Standar Operasional Prosedur (SOP) Admin Operasional</span>
+                            <span class="text-[10px] font-mono bg-slate-200/80 text-slate-700 px-1.5 py-0.2 rounded font-normal">v2.1 Resmi</span>
+                        </div>
+                        <div class="text-[11px] text-slate-500 font-mono">Dokumen: SOP-HTWS-OPS-001 &bull; Klasifikasi: Internal Confidential</div>
+                    </div>
+                </div>
+                <button onclick="closeModal('sop-modal')" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- SOP Content Viewer -->
+            <div class="p-6 overflow-y-auto space-y-6 text-slate-700 leading-relaxed">
+                <!-- SLA Performance Matrix -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
+                    <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <span class="font-semibold text-xs text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                            <i class="fa-solid fa-stopwatch text-brand-600"></i> Matriks Standar Waktu Kerja (SLA Resmi)
+                        </span>
+                        <span class="text-[10px] font-mono text-slate-400">Tolok Ukur Kepatuhan</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-[11px]">
+                            <thead>
+                                <tr class="bg-slate-50/50 text-slate-500 border-b border-slate-100 font-semibold">
+                                    <th class="p-2.5">Tahapan Operasional</th>
+                                    <th class="p-2.5">Batas Waktu (SLA)</th>
+                                    <th class="p-2.5">Penanggung Jawab</th>
+                                    <th class="p-2.5">Kriteria Selesai (Definition of Done)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 font-normal text-slate-600">
+                                <tr>
+                                    <td class="p-2.5 font-medium text-slate-900">Verifikasi Pembayaran Masuk</td>
+                                    <td class="p-2.5 font-mono text-amber-700 font-semibold">Maks. 15 Menit</td>
+                                    <td class="p-2.5">Admin On-Duty</td>
+                                    <td class="p-2.5">Status transaksi berubah ke <code class="bg-slate-100 px-1 py-0.5 rounded text-emerald-700">paid</code> (Lunas).</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-medium text-slate-900">Inisiasi Perakitan VPS aaPanel</td>
+                                    <td class="p-2.5 font-mono text-slate-800 font-semibold">Maks. 30 Menit</td>
+                                    <td class="p-2.5">Admin Operasional</td>
+                                    <td class="p-2.5">Status beralih ke <code class="bg-slate-100 px-1 py-0.5 rounded text-brand-700">in_progress</code>, site dibuat.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-medium text-slate-900">Deployment LIVE & Penerbitan SSL</td>
+                                    <td class="p-2.5 font-mono text-slate-800 font-semibold">Maks. 2x24 Jam</td>
+                                    <td class="p-2.5">Tech Deployment</td>
+                                    <td class="p-2.5">Domain aktif, status <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-800">live_active</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-medium text-slate-900">Dispatch WhatsApp Kredensial</td>
+                                    <td class="p-2.5 font-mono text-emerald-700 font-semibold">Maks. 10 Menit</td>
+                                    <td class="p-2.5">CRM Admin</td>
+                                    <td class="p-2.5">Template pesan #2 terkirim dengan kredensial aman.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SOP-01: Verifikasi Pembayaran 3 Kanal -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center gap-2 text-slate-900 font-semibold text-xs border-b border-slate-200 pb-1.5">
+                        <span class="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px] font-mono">1</span>
+                        <span>SOP-01: Prosedur Verifikasi & Rekonsiliasi Pembayaran Masuk</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="p-3 border border-slate-200 rounded-xl bg-white space-y-1.5 shadow-2xs">
+                            <div class="font-semibold text-xs text-slate-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-building-columns text-slate-600"></i> Transfer Bank Manual
+                            </div>
+                            <ol class="list-decimal list-inside text-[11px] text-slate-600 space-y-1">
+                                <li>Buka modal <strong>Tinjau Bayar</strong> (*Side-by-Side*).</li>
+                                <li>Cocokkan foto struk fisik dengan mutasi rekening resmi HatiTiga.</li>
+                                <li>Pastikan nominal tepat hingga digit terakhir.</li>
+                                <li>Klik <strong>Verifikasi Lunas</strong> jika valid.</li>
+                            </ol>
+                        </div>
+                        <div class="p-3 border border-slate-200 rounded-xl bg-white space-y-1.5 shadow-2xs">
+                            <div class="font-semibold text-xs text-slate-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-bolt text-brand-600"></i> Xendit Virtual Account
+                            </div>
+                            <p class="text-[11px] text-slate-600 leading-snug">
+                                Terhubung langsung via webhook callback seketika. Webhook server memvalidasi status settlement dan memperbarui database otomatis.
+                            </p>
+                        </div>
+                        <div class="p-3 border border-slate-200 rounded-xl bg-white space-y-1.5 shadow-2xs">
+                            <div class="font-semibold text-xs text-slate-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-qrcode text-emerald-600"></i> QRIS Instant Scan
+                            </div>
+                            <p class="text-[11px] text-slate-600 leading-snug">
+                                Settlement instan terdaftar dengan RRN unik. Transaksi valid tidak membutuhkan unggahan struk fisik oleh klien.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SOP-02: Ketentuan aaPanel & Deploy Agent -->
+                <div class="p-3.5 border border-slate-200 rounded-xl bg-white space-y-2 shadow-2xs">
+                    <span class="font-semibold text-slate-900 block text-xs">SOP-02: Ketentuan Deploy Agent & Alur Live</span>
+                    <ul class="list-disc list-inside text-[11px] text-slate-600 space-y-1">
+                        <li>Mengklik <strong>Deploy LIVE</strong> mengirimkan status <code>approved_for_deploy</code> ke Supabase.</li>
+                        <li>Daemon <code>vps-deploy-agent</code> menangkap sinyal WebSocket Realtime, merakit folder <code>/www/wwwroot/[domain]</code>, dan menulis <code>index.html</code>.</li>
+                        <li>Setelah file ditulis sukses, status berubah otomatis menjadi <code>live_active</code>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SOP Modal Footer -->
+            <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+                <span class="text-[11px] text-slate-500 font-mono">Dokumen sah & mengikat operasional internal HatiTiga</span>
+                <button onclick="closeModal('sop-modal')" class="px-4 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg font-medium transition shadow-xs">
+                    Saya Mengerti & Patuhi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Detail & Verifikasi Pembayaran (Side-by-Side Review) -->
+    <div id="payment-review-modal" class="fixed inset-0 z-[150] hidden bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[90vh] flex flex-col text-xs overflow-hidden fade-in">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div>
+                    <div class="font-semibold text-sm text-slate-900" id="pr-title">Tinjau Pembayaran</div>
+                    <div class="text-[11px] text-slate-500 font-mono" id="pr-subtitle">ORD-XXXX</div>
+                </div>
+                <button onclick="closeModal('payment-review-modal')" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-5" id="pr-content">
+                <!-- Dynamic Review Layout Injected via JS -->
+            </div>
+
+            <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between" id="pr-actions">
+                <!-- Action Buttons Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: WhatsApp Blast Dispatcher -->
+    <div id="wa-modal" class="fixed inset-0 z-[150] hidden bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-md flex flex-col text-xs overflow-hidden fade-in">
+            <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div class="font-semibold text-sm text-slate-900 flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-emerald-600"></i>
+                    <span>Kirim Pesan Notifikasi Klien</span>
+                </div>
+                <button onclick="closeModal('wa-modal')" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <div class="p-4 space-y-3">
+                <div>
+                    <label class="block text-[11px] font-medium text-slate-700 mb-1">Pilih Alur Pesan:</label>
+                    <select id="wa-select-template" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg outline-none text-xs text-slate-800">
+                        <option value="1">1. Konfirmasi Pembayaran & Antrean VPS</option>
+                        <option value="2">2. Notifikasi Website Resmi LIVE & Kredensial</option>
+                        <option value="3">3. Pengingat Perpanjangan Tahunan (H-30)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-medium text-slate-700 mb-1">Isi Draft Pesan:</label>
+                    <textarea id="wa-body-text" rows="7" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 text-[11px] font-mono leading-relaxed outline-none focus:bg-white resize-none"></textarea>
+                </div>
+            </div>
+
+            <div class="px-4 py-3 border-t border-slate-200 bg-slate-50 flex justify-end gap-2">
+                <button onclick="closeModal('wa-modal')" class="px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg font-medium">Batal</button>
+                <button id="btn-submit-wa" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-medium flex items-center gap-1.5 transition shadow-xs">
+                    <i class="fa-brands fa-whatsapp"></i> Buka WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Pengaturan Font & Tipografi -->
+    <div id="font-settings-modal" class="fixed inset-0 z-[160] hidden bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-lg flex flex-col text-xs overflow-hidden fade-in">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center text-xs border border-brand-100">
+                        <i class="fa-solid fa-font"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-slate-900">Pengaturan Tipografi Antarmuka</div>
+                        <div class="text-[11px] text-slate-500">Pilih typeface sistem untuk kenyamanan operasional</div>
+                    </div>
+                </div>
+                <button onclick="closeModal('font-settings-modal')" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-2.5" id="font-preset-list">
+                <!-- Injected dynamically via JS -->
+            </div>
+
+            <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-xs">
+                <button onclick="resetFontToDefault()" class="text-slate-500 hover:text-slate-800 font-medium flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate-left text-[10px]"></i> Kembalikan ke Standar (Inter)
+                </button>
+                <button onclick="closeModal('font-settings-modal')" class="px-3.5 py-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg font-medium transition shadow-xs">
+                    Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Preview Desain HTML -->
+    <div id="preview-html-modal" class="fixed inset-0 z-[160] hidden bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-5xl h-[88vh] flex flex-col text-xs overflow-hidden fade-in">
+            <div class="px-5 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center text-xs font-bold">
+                        <i class="fa-solid fa-code"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs" id="preview-html-title">Preview Website</h3>
+                        <p class="text-xs text-slate-500 font-mono" id="preview-html-domain">-</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="bg-slate-200/80 p-0.5 rounded-lg flex items-center gap-1 text-[11px]">
+                        <button onclick="document.getElementById('preview-frame-box').style.maxWidth='100%';" class="px-2 py-0.5 bg-white rounded font-medium text-slate-800 shadow-2xs">Desktop</button>
+                        <button onclick="document.getElementById('preview-frame-box').style.maxWidth='400px';" class="px-2 py-0.5 text-slate-600 hover:text-slate-900 font-medium">Mobile</button>
+                    </div>
+                    <button onclick="closeModal('preview-html-modal')" class="text-slate-400 hover:text-slate-600 p-1">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 bg-slate-100 p-3 flex items-center justify-center overflow-hidden">
+                <div id="preview-frame-box" class="w-full h-full max-w-full transition-all duration-200 rounded-lg overflow-hidden border border-slate-300 bg-white">
+                    <iframe id="preview-frame" class="w-full h-full border-none" sandbox="allow-scripts"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script Core -->
+
+    <!-- Admin Operations Console Modular JavaScript -->
+    <script src="js/admin_panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+# =========================================================================
+# HATITIGA FRONTEND — .dockerignore
+# =========================================================================
+# Mencegah file kredensial, source code internal, dan skrip sensitif
+# ikut tersalin ke dalam container image Nginx publik.
+# =========================================================================
+
+# Git internal
+.git/
+
+# Environment files
+**/.env
+**/.env.*
+
+# Internal services & agent
+backend/
+vps-deploy-agent/
+
+# Internal documentation & archives
+docs/
+archive/
+email_templates/
+email-templates/
+
+# Dependencies
+node_modules/
+
+# Database & migration scripts
+*.sql
+
+# System scripts & documentation
+*.md
+*.bat
+*.sh
+*.ts
+*.yml
+*.yaml
+*.conf
+*.cjs
+*.lock
+Dockerfile

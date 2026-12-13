@@ -1,0 +1,27 @@
+# Prevent local secrets, tests, Docker configs, and VPS agent from being uploaded to Vercel
+.git
+.agent
+.env
+.env.*
+backend/.env
+backend/.env.*
+backend/node_modules
+backend/tmp
+backend/uploads
+backend/tests
+backend/migrations
+vps-deploy-agent
+docs
+archive
+email_templates
+hasil_deploy_linux
+docker-compose*.yml
+Dockerfile
+.dockerignore
+nginx.conf
+ecosystem.config.cjs
+run_local.bat
+stop_local.bat
+*.md
+*.sql
+*.log

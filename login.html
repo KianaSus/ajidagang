@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - HatiTiga</title>
+    <link rel="icon" type="image/png" href="HatiTiga_Logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: { brand: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd', 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af', 900: '#1e3a8a', 950: '#172554' } }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase_client.js"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+
+    <div class="max-w-md w-full bg-white p-8 rounded-2xl shadow-xl">
+        <div class="text-center mb-8">
+            <a href="index.html" class="inline-flex items-center justify-center mb-4 group">
+                <img src="HatiTiga_Logo.png" alt="HatiTiga Logo" class="w-14 h-14 rounded-2xl shadow-md object-contain bg-white group-hover:scale-105 transition-transform p-1">
+            </a>
+            <h2 class="text-2xl font-bold text-gray-900">Portal Login</h2>
+            <p class="text-sm text-gray-500 mt-1">Masuk ke Dashboard HatiTiga Anda</p>
+        </div>
+
+        <form id="loginForm" class="space-y-6">
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                <div class="mt-1 relative rounded-md shadow-sm">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-envelope text-gray-400"></i>
+                    </div>
+                    <input type="text" name="email" id="email" class="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 sm:text-sm border-gray-300 rounded-md py-2 border" placeholder="admin@hatitiga.com atau email Anda" required>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between">
+                    <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <button type="button" onclick="openForgotPasswordModal()" class="text-xs font-semibold text-brand-600 hover:text-brand-800 transition-colors focus:outline-none">
+                        Lupa Password?
+                    </button>
+                </div>
+                <div class="mt-1 relative rounded-md shadow-sm">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-lock text-gray-400"></i>
+                    </div>
+                    <input type="password" name="password" id="password" class="focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 pr-10 sm:text-sm border-gray-300 rounded-md py-2 border" placeholder="••••••••" required>
+                    <button type="button" id="toggleLoginPasswordBtn" onclick="toggleLoginPassword()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none" title="Tampilkan / Sembunyikan Password" aria-label="Toggle password visibility">
+                        <i class="fa-solid fa-eye" id="toggleLoginPasswordIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="hidden rounded-md bg-red-50 p-4">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fa-solid fa-circle-xmark text-red-400"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-red-800" id="errorText">Login gagal.</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <button type="submit" id="submitBtn" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-colors">
+                    Sign in
+                </button>
+            </div>
+            
+            <div class="pt-3 border-t border-gray-100 text-center">
+                <a href="index.html" class="text-xs text-brand-600 hover:text-brand-800 font-semibold">&larr; Kembali ke Website Utama</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- MODAL LUPA PASSWORD -->
+    <div id="forgotPasswordModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform transition-all animate-fadeIn">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold text-lg">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Reset Password</h3>
+                        <p class="text-xs text-slate-500">Kirim tautan pemulihan ke email</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeForgotPasswordModal()" class="text-slate-400 hover:text-slate-700 focus:outline-none text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="forgotPasswordForm" class="mt-5 space-y-4" onsubmit="handleForgotPassword(event)">
+                <div>
+                    <label for="forgotEmail" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Email Terdaftar</label>
+                    <div class="relative rounded-md shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-envelope text-slate-400 text-sm"></i>
+                        </div>
+                        <input type="email" id="forgotEmail" required class="block w-full pl-10 pr-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="nama@email.com">
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1">Kami akan mengirimkan tautan aman ke email ini untuk membuat password baru.</p>
+                </div>
+
+                <div id="forgotAlert" class="hidden rounded-lg p-3 text-xs font-medium"></div>
+
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeForgotPasswordModal()" class="w-1/3 py-2.5 px-3 border border-slate-200 text-slate-600 text-xs font-semibold rounded-lg hover:bg-slate-50 transition-colors">
+                        Batal
+                    </button>
+                    <button type="submit" id="forgotSubmitBtn" class="w-2/3 py-2.5 px-3 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-lg shadow transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                        <span>Kirim Link Reset</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleLoginPassword() {
+            const passwordInput = document.getElementById('password');
+            const icon = document.getElementById('toggleLoginPasswordIcon');
+            if (!passwordInput || !icon) return;
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function checkIsAdmin(user) {
+            if (!user) return false;
+            return !!(user.app_metadata && user.app_metadata.role === 'admin');
+        }
+
+        // Check if already logged in
+        window.addEventListener('DOMContentLoaded', async () => {
+            if (!window.supabaseClient) return;
+            const { data: { session } } = await window.supabaseClient.auth.getSession();
+            if (session && session.user) {
+                if (checkIsAdmin(session.user)) {
+                    window.location.href = 'admin_panel.html';
+                } else {
+                    window.location.href = 'customer_dashboard.html';
+                }
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            let email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const btn = document.getElementById('submitBtn');
+            const errorBox = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+
+            if (email.toLowerCase() === 'admin') {
+                email = 'admin@hatitiga.com';
+            }
+
+            // Loading state
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Authenticating...';
+            btn.disabled = true;
+            errorBox.classList.add('hidden');
+
+            try {
+                const { data, error } = await window.supabaseClient.auth.signInWithPassword({
+                    email: email,
+                    password: password,
+                });
+
+                if (error) {
+                    throw error;
+                }
+
+                // Cek Role
+                const user = data.user;
+                if (checkIsAdmin(user)) {
+                    window.location.href = 'admin_panel.html';
+                } else {
+                    window.location.href = 'customer_dashboard.html';
+                }
+
+            } catch (error) {
+                errorBox.classList.remove('hidden');
+                errorText.textContent = error.message === 'Invalid login credentials' ? 'Email atau password salah.' : error.message;
+                btn.innerHTML = 'Sign in';
+                btn.disabled = false;
+            }
+        });
+
+        // ==========================================
+        // FITUR LUPA PASSWORD (RESET PASSWORD VIA EMAIL)
+        // ==========================================
+        function openForgotPasswordModal() {
+            const currentEmail = document.getElementById('email').value.trim();
+            const forgotEmailInput = document.getElementById('forgotEmail');
+            const alertBox = document.getElementById('forgotAlert');
+            
+            if (currentEmail && currentEmail.includes('@') && !currentEmail.includes('admin')) {
+                forgotEmailInput.value = currentEmail;
+            }
+            
+            alertBox.classList.add('hidden');
+            alertBox.innerHTML = '';
+            document.getElementById('forgotPasswordModal').classList.remove('hidden');
+            forgotEmailInput.focus();
+        }
+
+        function closeForgotPasswordModal() {
+            document.getElementById('forgotPasswordModal').classList.add('hidden');
+        }
+
+        async function handleForgotPassword(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('forgotEmail');
+            const email = emailInput.value.trim();
+            const btn = document.getElementById('forgotSubmitBtn');
+            const alertBox = document.getElementById('forgotAlert');
+
+            if (!email) {
+                alertBox.className = 'rounded-lg p-3 text-xs font-medium bg-red-50 text-red-800 border border-red-200';
+                alertBox.innerText = 'Silakan masukkan alamat email Anda.';
+                alertBox.classList.remove('hidden');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Memverifikasi...</span>';
+            alertBox.classList.add('hidden');
+
+            try {
+                const apiBaseUrl = typeof window.getBackendApiUrl === 'function' ? window.getBackendApiUrl() : 'http://localhost:5000';
+                const res = await fetch(`${apiBaseUrl}/api/auth/forgot-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    alertBox.className = 'rounded-lg p-3 text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+                    alertBox.innerHTML = `
+                        <div class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i>
+                            <div>
+                                <strong>Tautan Berhasil Dikirim!</strong><br>
+                                ${data.message}
+                            </div>
+                        </div>
+                    `;
+                    alertBox.classList.remove('hidden');
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i><span>Terkirim</span>';
+                    
+                    // Cooldown tombol 60 detik
+                    setTimeout(() => {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i><span>Kirim Ulang Link</span>';
+                    }, 60000);
+                } else if (data.isPendingPayment) {
+                    alertBox.className = 'rounded-lg p-3 text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200';
+                    alertBox.innerHTML = `
+                        <div class="flex items-start gap-2">
+                            <i class="fa-solid fa-clock text-amber-600 mt-0.5"></i>
+                            <div>
+                                <strong>Menunggu Verifikasi Admin</strong><br>
+                                ${data.error}
+                            </div>
+                        </div>
+                    `;
+                    alertBox.classList.remove('hidden');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i><span>Coba Lagi</span>';
+                } else {
+                    alertBox.className = 'rounded-lg p-3 text-xs font-medium bg-red-50 text-red-800 border border-red-200';
+                    alertBox.innerHTML = `
+                        <div class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-xmark text-red-600 mt-0.5"></i>
+                            <div>
+                                <strong>Gagal Mengirim Tautan</strong><br>
+                                ${data.error || 'Email tidak ditemukan.'}
+                            </div>
+                        </div>
+                    `;
+                    alertBox.classList.remove('hidden');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i><span>Kirim Link Reset</span>';
+                }
+            } catch (err) {
+                console.error('Forgot Password Error:', err);
+                alertBox.className = 'rounded-lg p-3 text-xs font-medium bg-red-50 text-red-800 border border-red-200';
+                alertBox.innerText = 'Gagal menghubungi server. Pastikan koneksi internet aktif.';
+                alertBox.classList.remove('hidden');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i><span>Kirim Link Reset</span>';
+            }
+        }
+    </script>
+</body>
+</html>

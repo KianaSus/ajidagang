@@ -1,0 +1,43 @@
+# =========================================================================
+# HATITIGA — .gitignore
+# =========================================================================
+
+# Environment files (CRITICAL: contains API keys, secrets)
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+!**/.env*.example
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# Runtime/temp files
+backend/tmp/
+backend/uploads/
+*.pid
+*.seed
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build output
+dist/
+build/
+
+# Deploy agent test output
+vps-deploy-agent/wwwroot_test/
+hasil_deploy_linux/

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HatiTiga webdagang.id - Template Website Profesional Siap Pakai</title>
+    <meta name="description"
+        content="Layanan pembuatan website untuk eksportir lokal, UMKM berkembang, dan perusahaan. Pilih template, dan miliki website profesional tanpa mulai dari nol.">
+
+    <link rel="icon" type="image/png" href="HatiTiga_Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Satoshi Typeface (Fontshare CDN) -->
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/site_config.js"></script>
+    <script src="js/supabase_client.js"></script>
+    <script src="js/mock_data.js"></script>
+    <script src="js/order_engine.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Satoshi', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb', // Primary Brand Blue
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <div id="app-wrapper" class="ready flex-grow flex flex-col">
+        <!-- Navbar -->
+        <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-20">
+                    <div class="flex items-center cursor-pointer flex-shrink-0" onclick="navigate('home')">
+                        <img src="HatiTiga_Logo.png" alt="HatiTiga Logo"
+                            class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg mr-2 sm:mr-3 shadow-md object-contain bg-white">
+                        <div class="flex flex-col justify-center">
+                            <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 leading-tight"
+                                translate="no" id="brand-name-nav">HatiTiga</span>
+                            <span
+                                class="text-[10px] sm:text-[12px] font-bold text-slate-500 leading-none hidden sm:block mt-0.5">webdagang.id</span>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Menu (Center Navigation) -->
+                    <div class="hidden xl:flex items-center gap-7 2xl:gap-9 mx-auto">
+                        <button onclick="navigate('home')"
+                            class="text-sm font-extrabold text-slate-700 hover:text-brand-600 transition whitespace-nowrap py-2">Beranda</button>
+                        <button onclick="navigate('templates')"
+                            class="text-sm font-extrabold text-slate-700 hover:text-brand-600 transition whitespace-nowrap py-2">Pilih
+                            Desain</button>
+                        <button onclick="scrollToPricing()"
+                            class="text-sm font-extrabold text-slate-700 hover:text-brand-600 transition whitespace-nowrap py-2">Harga</button>
+                        <button onclick="navigate('faq')"
+                            class="text-sm font-extrabold text-slate-700 hover:text-brand-600 transition whitespace-nowrap py-2">FAQ</button>
+                        <button onclick="navigate('tutorial')"
+                            class="text-sm font-extrabold text-slate-700 hover:text-brand-600 transition whitespace-nowrap py-2">Tutorial</button>
+
+                        <!-- Dropdown Layanan -->
+                        <div class="relative group">
+                            <button
+                                class="text-sm font-extrabold text-slate-700 hover:text-brand-600 transition whitespace-nowrap flex items-center gap-1.5 py-2 focus:outline-none">
+                                <span>Layanan</span>
+                                <i
+                                    class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:text-brand-600 transition-transform duration-200 group-hover:rotate-180"></i>
+                            </button>
+                            <!-- Dropdown Container -->
+                            <div
+                                class="absolute right-0 top-full pt-2 w-[360px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                                <div class="bg-white border border-slate-200/80 rounded-2xl shadow-xl p-2.5 space-y-1">
+                                    <!-- Item 1: Ekspor -->
+                                    <div onclick="navigate('service', { id: 'ekspor' });"
+                                        class="p-3 rounded-xl flex items-center gap-3.5 hover:bg-slate-50 transition cursor-pointer">
+                                        <div
+                                            class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100/60 flex items-center justify-center text-brand-600 text-lg flex-shrink-0">
+                                            <i class="fa-solid fa-earth-americas"></i>
+                                        </div>
+                                        <div class="text-left">
+                                            <h4 class="font-extrabold text-slate-900 text-sm">Ekspor</h4>
+                                            <p class="text-xs text-slate-500 mt-0.5">Buyer global temukan Anda di Google
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- Item 2: UMKM -->
+                                    <div onclick="navigate('service', { id: 'umkm' });"
+                                        class="p-3 rounded-xl flex items-center gap-3.5 hover:bg-slate-50 transition cursor-pointer">
+                                        <div
+                                            class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100/60 flex items-center justify-center text-brand-600 text-lg flex-shrink-0">
+                                            <i class="fa-solid fa-store"></i>
+                                        </div>
+                                        <div class="text-left">
+                                            <h4 class="font-extrabold text-slate-900 text-sm">UMKM</h4>
+                                            <p class="text-xs text-slate-500 mt-0.5">Profil perusahaan + katalog produk
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- Item 3: Toko Online -->
+                                    <div onclick="navigate('service', { id: 'tokoonline' });"
+                                        class="p-3 rounded-xl flex items-center gap-3.5 hover:bg-slate-50 transition cursor-pointer">
+                                        <div
+                                            class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100/60 flex items-center justify-center text-brand-600 text-lg flex-shrink-0">
+                                            <i class="fa-solid fa-bag-shopping"></i>
+                                        </div>
+                                        <div class="text-left">
+                                            <h4 class="font-extrabold text-slate-900 text-sm">Toko Online</h4>
+                                            <p class="text-xs text-slate-500 mt-0.5">Toko online dengan checkout penuh
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- Item 4: Pesanan Khusus -->
+                                    <div onclick="navigate('service', { id: 'custom' });"
+                                        class="p-3 rounded-xl flex items-center gap-3.5 bg-brand-50/70 border border-brand-100/60 hover:bg-brand-100/60 transition cursor-pointer">
+                                        <div
+                                            class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center text-lg flex-shrink-0 shadow-sm shadow-brand-600/30">
+                                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                        </div>
+                                        <div class="flex-grow text-left">
+                                            <h4
+                                                class="font-extrabold text-brand-950 text-sm flex items-center justify-between w-full">
+                                                <span>Pesanan Khusus</span>
+                                                <i class="fa-solid fa-arrow-right text-brand-600 text-xs mr-1"></i>
+                                            </h4>
+                                            <p class="text-xs text-brand-700/80 mt-0.5">Custom website & sistem digital
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Action Area (Right) -->
+                    <div class="hidden xl:flex items-center gap-3 flex-shrink-0">
+                        <div id="auth-ui-container" class="flex items-center"></div>
+                        <button onclick="navigate('templates')"
+                            class="px-5 py-2.5 bg-brand-600 text-white rounded-xl text-sm font-extrabold hover:bg-brand-700 active:scale-95 transition shadow-md shadow-brand-500/20 whitespace-nowrap flex-shrink-0">Mulai Bangun</button>
+                    </div>
+
+                    <!-- Mobile Menu Button & Auth -->
+                    <div class="xl:hidden flex items-center gap-3">
+                        <div id="mobile-auth-ui-container" class="flex items-center"></div>
+                        <button id="mobile-menu-btn"
+                            class="text-slate-600 hover:text-brand-600 focus:outline-none p-2.5 min-w-[44px] min-h-[44px] bg-slate-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-bars text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu"
+                class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 shadow-lg absolute w-full left-0 z-50">
+                <button onclick="navigate('home'); closeMobileMenu()"
+                    class="block w-full text-left px-4 py-3 min-h-[44px] bg-slate-50 rounded-xl text-slate-700 font-bold">Beranda</button>
+                <button onclick="navigate('templates'); closeMobileMenu()"
+                    class="block w-full text-left px-4 py-3 min-h-[44px] bg-slate-50 rounded-xl text-slate-700 font-bold">Pilih
+                    Desain</button>
+
+                <div class="relative">
+                    <button onclick="toggleMobileLayanan()"
+                        class="flex justify-between items-center w-full text-left px-4 py-3 bg-slate-50 rounded-xl text-slate-700 font-bold focus:outline-none">
+                        <span>Layanan</span>
+                        <i id="mobile-layanan-chevron"
+                            class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-200"></i>
+                    </button>
+                    <div id="mobile-layanan-content"
+                        class="hidden mt-2 p-2 bg-slate-100/50 rounded-2xl border border-slate-200/50 space-y-1">
+                        <!-- Item 1: Ekspor -->
+                        <div onclick="navigate('service', { id: 'ekspor' }); closeMobileMenu();"
+                            class="p-3 rounded-2xl flex items-center gap-4 hover:bg-white transition cursor-pointer">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-white border border-slate-200/60 flex items-center justify-center text-brand-600 text-base flex-shrink-0">
+                                <i class="fa-solid fa-earth-americas"></i>
+                            </div>
+                            <div class="text-left">
+                                <h4 class="font-bold text-slate-900 text-xs">Ekspor</h4>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Buyer global temukan Anda di Google</p>
+                            </div>
+                        </div>
+                        <!-- Item 2: UMKM -->
+                        <div onclick="navigate('service', { id: 'umkm' }); closeMobileMenu();"
+                            class="p-3 rounded-2xl flex items-center gap-4 hover:bg-white transition cursor-pointer">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-white border border-slate-200/60 flex items-center justify-center text-brand-600 text-base flex-shrink-0">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+                            <div class="text-left">
+                                <h4 class="font-bold text-slate-900 text-xs">UMKM</h4>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Profil perusahaan + katalog produk</p>
+                            </div>
+                        </div>
+                        <!-- Item 3: Toko Online -->
+                        <div onclick="navigate('service', { id: 'tokoonline' }); closeMobileMenu();"
+                            class="p-3 rounded-2xl flex items-center gap-4 hover:bg-white transition cursor-pointer">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-white border border-slate-200/60 flex items-center justify-center text-brand-600 text-base flex-shrink-0">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                            </div>
+                            <div class="text-left">
+                                <h4 class="font-bold text-slate-900 text-xs">Toko Online</h4>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Toko online dengan checkout penuh</p>
+                            </div>
+                        </div>
+                        <!-- Item 4: Pesanan Khusus -->
+                        <div onclick="navigate('service', { id: 'custom' }); closeMobileMenu();"
+                            class="p-3 rounded-2xl flex items-center gap-4 bg-brand-50 border border-brand-100 hover:bg-brand-100/50 transition cursor-pointer">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center text-base flex-shrink-0 shadow shadow-brand-600/20">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div class="flex-grow text-left">
+                                <h4 class="font-bold text-brand-950 text-xs flex items-center justify-between w-full">
+                                    <span>Pesanan Khusus</span>
+                                    <i class="fa-solid fa-arrow-right text-brand-600 text-[10px] mr-1"></i>
+                                </h4>
+                                <p class="text-[10px] text-brand-700/80 mt-0.5">Custom website & sistem digital</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="scrollToPricing(); closeMobileMenu()"
+                    class="block w-full text-left px-4 py-3 min-h-[44px] bg-slate-50 rounded-xl text-slate-700 font-bold">Harga
+                    Paket</button>
+                <button onclick="navigate('faq'); closeMobileMenu()"
+                    class="block w-full text-left px-4 py-3 min-h-[44px] bg-slate-50 rounded-xl text-slate-700 font-bold">FAQ</button>
+                <button onclick="navigate('tutorial'); closeMobileMenu()"
+                    class="block w-full text-left px-4 py-3 min-h-[44px] bg-slate-50 rounded-xl text-slate-700 font-bold">Tutorial</button>
+                <div class="grid grid-cols-2 gap-3 mt-4">
+                    <button onclick="openWhatsApp('Halo HatiTiga, saya ingin konsultasi mengenai pembuatan website.')"
+                        class="block w-full text-center py-3 min-h-[44px] bg-slate-100 text-slate-700 rounded-xl font-bold">Konsultasi</button>
+                    <button onclick="navigate('templates'); closeMobileMenu()"
+                        class="block w-full text-center py-3 min-h-[44px] bg-brand-600 text-white rounded-xl font-bold shadow-md">Mulai
+                        Bangun</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="app-content" class="flex-grow fade-in w-full">
+            <!-- Dynamic content injected here -->
+        </main>
+
+        <footer class="bg-slate-900 text-slate-300 py-16 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-6">
+                        <img src="HatiTiga_Logo.png" alt="HatiTiga Logo"
+                            class="w-8 h-8 rounded mr-3 object-contain bg-white">
+                        <span class="font-extrabold text-2xl tracking-tight text-white" translate="no"
+                            id="brand-name-footer">HatiTiga webdagang.id</span>
+                    </div>
+                    <p class="text-slate-400 mb-8 max-w-md leading-relaxed">Mitra digital terpercaya untuk eksportir
+                        lokal, UMKM, dan perusahaan. Menyediakan template website profesional siap pakai agar Anda tidak
+                        perlu memulai dari nol.</p>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-brand-600 hover:text-white transition"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-brand-600 hover:text-white transition"><i
+                                class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" onclick="openWhatsApp('Halo!')"
+                            class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-green-500 hover:text-white transition"><i
+                                class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Layanan Kami</h4>
+                    <ul class="space-y-2.5 font-medium">
+                        <li><button onclick="navigate('service', { id: 'ekspor' })"
+                                class="text-slate-400 hover:text-white transition text-left">Layanan Ekspor</button>
+                        </li>
+                        <li><button onclick="navigate('service', { id: 'umkm' })"
+                                class="text-slate-400 hover:text-white transition text-left">Layanan UMKM</button></li>
+                        <li><button onclick="navigate('service', { id: 'tokoonline' })"
+                                class="text-slate-400 hover:text-white transition text-left">Layanan Toko
+                                Online</button></li>
+                        <li><button onclick="navigate('service', { id: 'custom' })"
+                                class="text-slate-400 hover:text-white transition text-left">Pesanan Khusus</button>
+                        </li>
+                        <li class="pt-2 border-t border-slate-800"><button onclick="navigate('templates')"
+                                class="text-slate-400 hover:text-white transition text-left">Pilih Desain</button></li>
+                        <li><button onclick="navigate('pricing')"
+                                class="text-slate-400 hover:text-white transition text-left">Harga Paket</button></li>
+                        <li><button onclick="navigate('faq')"
+                                class="text-slate-400 hover:text-white transition text-left">FAQ &
+                                Bantuan</button></li>
+                        <li><button onclick="navigate('tutorial')"
+                                class="text-slate-400 hover:text-white transition text-left">Tutorial</button></li>
+                        <li><button onclick="window.location.href='login.html'"
+                                class="text-slate-400 hover:text-white transition text-left">Admin Login</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Hubungi Kami</h4>
+                    <ul class="space-y-4 text-slate-400">
+                        <li class="flex items-start"><i class="fa-solid fa-envelope mt-1 mr-3 text-brand-500 w-4"></i>
+                            <span id="contact-email">halo@hatitiga.com</span>
+                        </li>
+                        <li class="flex items-start"><i class="fa-brands fa-whatsapp mt-1 mr-3 text-green-500 w-4"></i>
+                            <span id="contact-phone">+62 811-2233-4455</span>
+                        </li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-location-dot mt-1 mr-3 text-brand-500 w-4"></i> Jakarta, Indonesia
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 text-sm text-center text-slate-500 font-medium">
+                &copy; <span id="current-year"></span> <span id="brand-name-copy" translate="no">HatiTiga
+                    webdagang.id</span>. All
+                rights reserved.
+            </div>
+        </footer>
+
+        <!-- Floating WhatsApp Button -->
+        <a href="#"
+            onclick="openWhatsApp('Halo HatiTiga webdagang.id, saya butuh konsultasi untuk pembuatan website bisnis saya.')"
+            class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-[0_10px_30px_rgba(34,197,94,0.4)] hover:scale-110 hover:bg-green-600 transition-all duration-300 z-[100] group">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span
+                class="absolute right-16 bg-white text-slate-800 text-xs font-bold px-3 py-2 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition duration-300 whitespace-nowrap pointer-events-none">Konsultasi
+                Gratis</span>
+        </a>
+    </div>
+
+    <!-- Modular Platform JavaScript Architecture -->
+    <script src="js/landing_data.js"></script>
+    <script src="js/landing_pages.js"></script>
+    <script src="js/landing_app.js"></script>
+</body>
+
+</html>

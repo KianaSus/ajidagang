@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Portal - HatiTiga webdagang.id</title>
+    
+    <link rel="icon" type="image/png" href="HatiTiga_Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Leaflet CSS & JS for Mini Map Picker -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase_client.js"></script>
+    <script src="js/mock_data.js?v=2"></script>
+    <script src="js/customer_dashboard.js?v=7"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd',
+                            400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8',
+                            800: '#1e40af', 900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .sidebar-item {
+            display: flex; align-items: center; padding: 0.875rem 1rem; border-radius: 0.75rem;
+            color: #475569; font-weight: 600; transition: all 0.2s; margin-bottom: 0.5rem; cursor: pointer;
+        }
+        .sidebar-item:hover { background-color: #f1f5f9; color: #1d4ed8; }
+        .sidebar-item.active { background-color: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; }
+        .tab-content { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .dropzone { border: 2px dashed #cbd5e1; border-radius: 1rem; background: #f8fafc; transition: all 0.2s; }
+        .dropzone:hover, .dropzone.dragover { border-color: #3b82f6; background: #eff6ff; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Code Search Match Highlights (VS Code Style) */
+        .code-search-match {
+            background-color: rgba(234, 179, 8, 0.4) !important;
+            border-radius: 3px;
+            box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.7);
+            color: #ffffff !important;
+            padding: 1px 2px;
+        }
+        .code-search-active {
+            background-color: #f59e0b !important;
+            color: #000000 !important;
+            font-weight: 800 !important;
+            border-radius: 3px;
+            box-shadow: 0 0 0 2px #fbbf24, 0 0 14px rgba(245, 158, 11, 0.95);
+            padding: 1px 2px;
+        }
+
+        /* Code Editor Textarea & Gutter Synchronization */
+        .code-font {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+            font-size: 12.5px !important;
+            line-height: 22px !important;
+        }
+        .gutter-line-item {
+            height: 22px;
+            line-height: 22px;
+            padding-right: 12px;
+            user-select: none;
+            transition: color 0.15s, background-color 0.15s;
+        }
+        .gutter-line-active {
+            color: #38bdf8 !important;
+            font-weight: 700 !important;
+            background-color: rgba(56, 189, 248, 0.12);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased h-screen flex overflow-hidden">
+
+    <div id="mobile-backdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <aside id="sidebar" class="bg-white w-72 border-r border-slate-200 h-full flex flex-col fixed lg:relative z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+        <div class="h-20 flex items-center px-6 border-b border-slate-100">
+            <img src="HatiTiga_Logo.png" alt="Logo" class="w-8 h-8 rounded-lg mr-3 object-contain bg-slate-100" onerror="this.src='https://placehold.co/32x32/2563eb/ffffff?text=H3'">
+            <div class="flex flex-col">
+                <span class="font-black text-lg tracking-tight text-slate-900 leading-tight">Customer Portal</span>
+                <span class="text-[12px] font-bold text-brand-600">webdagang.id</span>
+            </div>
+            <button onclick="toggleSidebar()" class="ml-auto lg:hidden text-slate-500 hover:text-slate-800">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 px-2">Menu Utama</div>
+            <div class="sidebar-item active" id="menu-overview" onclick="switchTab('overview', this)">
+                <i class="fa-solid fa-chart-pie w-6 text-center mr-2"></i> Beranda Project
+            </div>
+            <div class="sidebar-item" id="menu-profile" onclick="switchTab('profile', this)">
+                <i class="fa-solid fa-user-gear w-6 text-center mr-2"></i> Profil Saya
+            </div>
+            <div class="sidebar-item" id="menu-orders" onclick="switchTab('orders', this)">
+                <i class="fa-solid fa-receipt w-6 text-center mr-2"></i> Pesanan Saya
+            </div>
+            <div class="sidebar-item" id="menu-status" onclick="switchTab('status', this)">
+                <i class="fa-solid fa-list-check w-6 text-center mr-2"></i> Status Website
+            </div>
+            
+            <div class="sidebar-item border-l-4 border-transparent hover:border-brand-500" id="menu-editor" onclick="switchTab('editor', this)">
+                <i class="fa-solid fa-pen-nib w-6 text-center mr-2 text-brand-500"></i> Edit Konten Web
+            </div>
+
+            <div class="sidebar-item" id="menu-assets" onclick="switchTab('assets', this)">
+                <i class="fa-solid fa-cloud-arrow-up w-6 text-center mr-2"></i> Upload Asset
+            </div>
+            <div class="sidebar-item" id="menu-updates" onclick="switchTab('updates', this)">
+                <i class="fa-solid fa-pen-to-square w-6 text-center mr-2"></i> Request Update
+            </div>
+            <div class="sidebar-item" id="menu-billing" onclick="switchTab('billing', this)">
+                <i class="fa-solid fa-file-invoice-dollar w-6 text-center mr-2"></i> Tagihan & Layanan
+            </div>
+
+            <div class="mt-8 text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 px-2">Bantuan</div>
+            <a href="#" onclick="openWhatsApp()" class="sidebar-item">
+                <i class="fa-brands fa-whatsapp w-6 text-center mr-2 text-green-500"></i> Hubungi Admin
+            </a>
+            <a href="index.html" class="sidebar-item">
+                <i class="fa-solid fa-globe w-6 text-center mr-2"></i> Website Utama
+            </a>
+            <a href="business_map.html" class="sidebar-item">
+                <i class="fa-solid fa-map-location-dot w-6 text-center mr-2 text-blue-500"></i> Peta Direktori
+            </a>
+        </div>
+
+        <div class="p-4 border-t border-slate-100">
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center">
+                <div class="w-10 h-10 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center font-bold text-lg mr-3 shrink-0" id="user-initial">MJ</div>
+                <div class="overflow-hidden">
+                    <p class="text-sm font-bold text-slate-900 truncate" id="user-company">PT Makmur Jaya</p>
+                    <button onclick="handleLogout()" class="text-xs font-bold text-red-500 hover:text-red-700 mt-0.5">Logout</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full relative overflow-hidden">
+        <!-- Mobile Sticky Header (lg:hidden via CSS) -->
+        <div id="mobile-sticky-header"></div>
+
+        <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-4 sm:px-8 shrink-0">
+            <div class="flex items-center">
+                <button onclick="toggleSidebar()" class="lg:hidden text-slate-500 hover:text-brand-600 focus:outline-none p-2 bg-slate-100 rounded-lg mr-4">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h1 class="text-xl font-black text-slate-900 hidden sm:block" id="page-title">Beranda Project</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center px-3 py-1.5 bg-green-50 text-green-700 border border-green-200 rounded-lg text-xs font-bold">
+                    <i class="fa-solid fa-circle-check mr-1.5"></i> Status: Active Project
+                </div>
+                <button class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-200 transition relative">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-white"></span>
+                </button>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 sm:p-8 relative mobile-content-padded">
+            
+            <!-- Tab: Profil Saya -->
+            <div id="tab-profile" class="tab-content max-w-3xl mx-auto space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-slate-100 flex items-center gap-4 bg-slate-50">
+                        <div class="w-16 h-16 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center font-black text-2xl" id="profile-avatar">U</div>
+                        <div>
+                            <h2 class="text-xl font-black text-slate-900" id="profile-display-name">Loading...</h2>
+                            <p class="text-sm text-slate-500" id="profile-display-email">loading@email.com</p>
+                        </div>
+                    </div>
+                    <form id="form-profile" class="p-6 space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Nama Lengkap</label>
+                                <input type="text" id="f-profile-name" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none text-slate-700 bg-slate-50" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Email (Read Only)</label>
+                                <input type="email" id="f-profile-email" class="w-full px-4 py-2 border border-slate-200 rounded-lg text-slate-400 bg-slate-100 cursor-not-allowed" readonly>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Nama Bisnis</label>
+                                <input type="text" id="f-profile-business" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none text-slate-700 bg-slate-50" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">No. WhatsApp</label>
+                                <input type="tel" id="f-profile-wa" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none text-slate-700 bg-slate-50" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tipe Bisnis</label>
+                                <select id="f-profile-type" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none text-slate-700 bg-slate-50" required>
+                                    <option value="umkm">UMKM</option>
+                                    <option value="exportir">Eksportir</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Sub-Kategori</label>
+                                <select id="f-profile-subcategory" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none text-slate-700 bg-slate-50" required>
+                                    <option value="Kuliner">Kuliner (Makanan/Minuman)</option>
+                                    <option value="Agrikultur">Agrikultur & Hasil Bumi</option>
+                                    <option value="Kerajinan">Kerajinan & Seni</option>
+                                    <option value="Tekstil">Tekstil & Fashion</option>
+                                    <option value="Jasa">Jasa & Konsultasi</option>
+                                    <option value="Manufaktur">Manufaktur & Pabrik</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Produk Utama</label>
+                                <input type="text" id="f-profile-product" placeholder="Contoh: Biji Kopi Arabika Gayo" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none text-slate-700 bg-slate-50" required>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tags / Kata Kunci (pisahkan dengan koma)</label>
+                                <input type="text" id="f-profile-tags" placeholder="Contoh: kopi, gayo, robusta, soto, ayam" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none text-slate-700 bg-slate-50" required>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">URL Gambar/Foto Usaha</label>
+                                <input type="url" id="f-profile-image" placeholder="https://placehold.co/400x200?text=Foto+Usaha" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none text-slate-700 bg-slate-50">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Alamat Lengkap Usaha</label>
+                                <textarea id="f-profile-address" rows="3" placeholder="Contoh: Jl. MT Haryono No. 12, Balikpapan Selatan" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none text-slate-700 bg-slate-50" required></textarea>
+                            </div>
+                            
+                            <!-- Mini Map Picker & Koordinat Manual -->
+                            <div class="md:col-span-2 space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Tentukan Titik Koordinat Presisi</label>
+                                    <span class="text-[10px] text-slate-400 italic">Geser pin di peta untuk mengubah posisi koordinat</span>
+                                </div>
+                                <div id="mini-map-picker" class="w-full h-[250px] bg-slate-100 border border-slate-200 rounded-xl relative z-0 shadow-inner"></div>
+                                <p id="f-profile-map-warning" class="text-xs font-bold text-red-500 hidden"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Alamat tidak ditemukan otomatis. Silakan geser pin merah di peta secara manual ke lokasi toko Anda.</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Latitude (Read Only)</label>
+                                <input type="text" id="f-profile-lat" class="w-full px-4 py-2 border border-slate-200 rounded-lg text-slate-500 bg-slate-100 cursor-not-allowed" readonly placeholder="Mencari...">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Longitude (Read Only)</label>
+                                <input type="text" id="f-profile-lng" class="w-full px-4 py-2 border border-slate-200 rounded-lg text-slate-500 bg-slate-100 cursor-not-allowed" readonly placeholder="Mencari...">
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex justify-end">
+                            <button type="submit" class="px-6 py-2 bg-brand-600 text-white rounded-lg font-bold hover:bg-brand-700 transition shadow-sm">Simpan Perubahan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab: Pesanan Saya -->
+            <div id="tab-orders" class="tab-content max-w-5xl mx-auto space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" id="orders-container">
+                    <!-- Orders will be rendered here by JS -->
+                </div>
+            </div>
+
+            <div id="tab-overview" class="tab-content active max-w-5xl mx-auto space-y-6">
+                <!-- Welcome Banner -->
+                <div class="bg-gradient-to-r from-brand-600 to-blue-400 rounded-2xl p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-black mb-2">Halo, Budi Santoso! 👋</h2>
+                        <p class="text-brand-100 text-sm sm:text-base">Selamat datang di portal Anda. Pantau terus performa dan status website Anda di sini.</p>
+                    </div>
+                    <button onclick="switchTab('assets', document.getElementById('menu-assets'))" class="px-6 py-3 bg-white text-brand-700 rounded-xl font-bold hover:bg-brand-50 transition shadow-sm whitespace-nowrap">
+                        Upload Data Konten <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <!-- Section: Daftar Website & Kredensial Bisnis -->
+                <div class="space-y-4 pt-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-black text-slate-900">Daftar Website & Kredensial Bisnis</h3>
+                        <p class="text-xs text-slate-500 font-medium">Portal Kredensial Multi-Proyek</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="project-list-container">
+                        <!-- Rendered dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Web Analytics Dashboard -->
+                <div class="space-y-4" id="status-live-view">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-3 mb-4">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900">Statistik Pengunjung</h3>
+                            <p class="text-xs text-slate-500 mt-1">Pantau performa website Anda berdasarkan periode waktu</p>
+                        </div>
+                        <div class="inline-flex bg-slate-100 p-1 rounded-xl">
+                            <button onclick="switchStatTab('day')" id="btn-stat-day" class="stat-btn px-4 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition">Hari Ini</button>
+                            <button onclick="switchStatTab('week')" id="btn-stat-week" class="stat-btn px-4 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition">Minggu</button>
+                            <button onclick="switchStatTab('month')" id="btn-stat-month" class="stat-btn bg-white shadow-sm text-brand-700 px-4 py-1.5 rounded-lg text-xs font-bold transition">Bulan</button>
+                            <button onclick="switchStatTab('year')" id="btn-stat-year" class="stat-btn px-4 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition">Tahun</button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-users"></i></div>
+                                <p class="text-xs font-bold text-slate-500 uppercase tracking-wider hidden sm:block">Total Visit</p>
+                            </div>
+                            <h4 class="text-2xl font-black text-slate-900" id="val-visit">2,450</h4>
+                            <p id="trend-visit" class="text-[10px] sm:text-xs text-green-500 font-bold mt-1"><i class="fa-solid fa-arrow-up"></i> 14.5% vs bulan lalu</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-user-check"></i></div>
+                                <p class="text-xs font-bold text-slate-500 uppercase tracking-wider hidden sm:block">Unique</p>
+                            </div>
+                            <h4 class="text-2xl font-black text-slate-900" id="val-unique">1,820</h4>
+                            <p id="trend-unique" class="text-[10px] sm:text-xs text-green-500 font-bold mt-1"><i class="fa-solid fa-arrow-up"></i> 8.2% vs bulan lalu</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-eye"></i></div>
+                                <p class="text-xs font-bold text-slate-500 uppercase tracking-wider hidden sm:block">Page Views</p>
+                            </div>
+                            <h4 class="text-2xl font-black text-slate-900" id="val-views">5,104</h4>
+                            <p id="trend-views" class="text-[10px] sm:text-xs text-green-500 font-bold mt-1"><i class="fa-solid fa-arrow-up"></i> 22.1% vs bulan lalu</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center"><i class="fa-solid fa-person-walking-arrow-right"></i></div>
+                                <p class="text-xs font-bold text-slate-500 uppercase tracking-wider hidden sm:block">Bounce</p>
+                            </div>
+                            <h4 class="text-2xl font-black text-slate-900" id="val-bounce">42.3%</h4>
+                            <p id="trend-bounce" class="text-[10px] sm:text-xs text-red-500 font-bold mt-1"><i class="fa-solid fa-arrow-down"></i> 2.4% vs bulan lalu</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+                        <canvas id="visitorChart" height="250"></canvas>
+                    </div>
+                </div>
+
+                <!-- Setup View -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 hidden" id="status-setup-view">
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <h2 class="text-xl font-black text-slate-900">Daftar Persiapan Konten</h2>
+                            <p class="text-sm text-slate-500 mt-1 font-medium">Langkah yang harus diselesaikan sebelum publikasi</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-3xl font-black text-brand-600">0%</span>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Selesai</p>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full bg-slate-100 rounded-full h-2.5 mb-8 overflow-hidden">
+                        <div class="bg-brand-500 h-2.5 rounded-full relative" style="width: 5%">
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4 p-4 rounded-2xl border border-slate-200 hover:bg-slate-50 transition-colors cursor-pointer group" onclick="window.location.href='index.html#templates'">
+                            <i class="fa-regular fa-circle text-slate-300 text-xl mt-0.5 group-hover:text-brand-400 transition-colors"></i>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-900">Pilih Template</h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Pilih template website dari katalog kami.</p>
+                            </div>
+                            <button class="ml-auto text-xs font-bold text-brand-600 bg-brand-50 hover:bg-brand-100 px-3 py-1.5 rounded-lg transition-colors shrink-0">Pilih Sekarang</button>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-2xl border border-slate-200 opacity-50 cursor-not-allowed group">
+                            <i class="fa-regular fa-circle text-slate-300 text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-900">Lengkapi Info Bisnis</h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Masukkan nama, kontak WA, dan sosial media perusahaan.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-2xl border border-slate-200 opacity-50 cursor-not-allowed group">
+                            <i class="fa-regular fa-circle text-slate-300 text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-900">Upload Minimal 3 Produk</h4>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">Bantu kami mengetahui apa yang Anda jual untuk mengisi katalog.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="tab-status" class="tab-content max-w-5xl mx-auto space-y-6">
+                <!-- Project Status Card with UI Progress Step -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-8 border-b border-slate-100 pb-6">
+                        <div>
+                            <h3 class="text-xs font-bold text-brand-600 uppercase tracking-widest mb-1">Informasi Website</h3>
+                            <h4 class="text-2xl font-black text-slate-900" id="info-template-name">Company Profile Ekspor</h4>
+                            <p class="text-sm text-slate-500 mt-1">Domain: <span class="font-semibold text-slate-700" id="info-domain">makmurjaya-export.com</span> (Proses Setup)</p>
+                        </div>
+                        <span class="px-4 py-2 bg-blue-50 text-blue-700 rounded-xl text-sm font-bold uppercase tracking-wider border border-blue-100">In Progress</span>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-end mb-2">
+                            <h4 class="font-bold text-slate-900">Tahap 2: Input Konten & Kustomisasi</h4>
+                            <span class="text-brand-600 font-black text-lg">45%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-3 mb-8 overflow-hidden shadow-inner">
+                            <div class="bg-gradient-to-r from-brand-500 to-blue-400 h-3 rounded-full relative" style="width: 45%">
+                                <div class="absolute inset-0 bg-white/20 w-full" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.15) 10px, rgba(255,255,255,0.15) 20px);"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="bg-green-50 border border-green-200 rounded-xl p-4 text-center">
+                                <div class="w-8 h-8 mx-auto bg-green-500 text-white rounded-full flex items-center justify-center text-sm mb-2 shadow-sm"><i class="fa-solid fa-check"></i></div>
+                                <h5 class="text-xs font-bold text-slate-800">1. Setup Server</h5>
+                            </div>
+                            <div class="bg-brand-50 border-2 border-brand-500 rounded-xl p-4 text-center shadow-sm relative transform scale-105 z-10">
+                                <div class="w-8 h-8 mx-auto bg-brand-600 text-white rounded-full flex items-center justify-center text-sm mb-2 shadow-sm"><i class="fa-solid fa-pen-ruler"></i></div>
+                                <h5 class="text-xs font-bold text-brand-700">2. Desain Konten</h5>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center opacity-70">
+                                <div class="w-8 h-8 mx-auto bg-slate-200 text-slate-500 rounded-full flex items-center justify-center text-sm mb-2"><i class="fa-solid fa-magnifying-glass"></i></div>
+                                <h5 class="text-xs font-bold text-slate-500">3. Review & Revisi</h5>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center opacity-70">
+                                <div class="w-8 h-8 mx-auto bg-slate-200 text-slate-500 rounded-full flex items-center justify-center text-sm mb-2"><i class="fa-solid fa-rocket"></i></div>
+                                <h5 class="text-xs font-bold text-slate-500">4. Go Live</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-editor" class="tab-content max-w-7xl mx-auto h-[calc(100vh-8rem)]">
+                <div class="flex flex-col lg:flex-row gap-6 h-full">
+                    <!-- Left: Editor Panel -->
+                    <div class="w-full lg:w-1/3 bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col h-full overflow-hidden shrink-0">
+                        <div class="p-4 border-b border-slate-100 bg-slate-50 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 shrink-0">
+                            <div>
+                                <h2 class="font-black text-slate-900 text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-brand-600"></i> Studio Visual Editor
+                                </h2>
+                                <p class="text-[11px] text-slate-500 font-medium">Auto DOM Parser & Real-time Styling</p>
+                            </div>
+                            
+                            <div class="flex items-center gap-2">
+                                <div class="flex items-center bg-white border border-slate-200 rounded-lg p-0.5 shadow-sm">
+                                    <button class="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded transition disabled:opacity-30 disabled:hover:bg-transparent" id="btn-editor-undo" title="Undo (Ctrl+Z)" disabled>
+                                        <i class="fa-solid fa-rotate-left text-xs"></i>
+                                    </button>
+                                    <button class="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded transition disabled:opacity-30 disabled:hover:bg-transparent" id="btn-editor-redo" title="Redo (Ctrl+Y)" disabled>
+                                        <i class="fa-solid fa-rotate-right text-xs"></i>
+                                    </button>
+                                </div>
+                                <div id="editor-project-selector-container" class="hidden flex-col items-end">
+                                    <select id="editor-project-selector" onchange="window.switchProject(this.value)" class="text-xs border border-slate-300 rounded-lg py-1 px-2 bg-white text-slate-700 font-bold focus:ring-2 focus:ring-brand-500 outline-none max-w-[150px] truncate">
+                                    </select>
+                                </div>
+                                <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-[10px] font-bold uppercase rounded border border-amber-200 whitespace-nowrap">Draft</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Main Content Container with Sliding Layer Views -->
+                        <div class="flex-1 relative overflow-hidden flex flex-col bg-slate-50/30">
+                            
+                            <!-- Banner Statuses -->
+                            <div class="px-4 pt-3 shrink-0">
+                                <div id="editor-waiting-review-banner" class="hidden bg-amber-50 border border-amber-200 text-amber-800 px-3 py-2.5 rounded-xl text-xs font-bold flex items-start gap-2.5">
+                                    <i class="fa-solid fa-triangle-exclamation mt-0.5 shrink-0 text-amber-600"></i>
+                                    <div>
+                                        <p>Perubahan Anda sedang direview oleh Tim HatiTiga.</p>
+                                        <p class="text-[11px] font-normal mt-0.5">Anda tidak dapat melakukan perubahan baru hingga draf disetujui.</p>
+                                    </div>
+                                </div>
+                                <div id="editor-rejected-banner" class="hidden bg-red-50 border border-red-200 text-red-800 px-3 py-2.5 rounded-xl text-xs font-bold flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-xmark mt-0.5 shrink-0 text-red-600"></i>
+                                    <div>
+                                        <p>Draf sebelumnya DITOLAK.</p>
+                                        <p class="text-[11px] font-normal mt-0.5" id="rejection-reason-text">Alasan penolakan akan tampil di sini.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sliding Layer Container -->
+                            <div class="flex-1 relative overflow-hidden">
+                                <!-- Layer 1: Categories View -->
+                                <div id="categories-view" class="absolute inset-0 overflow-y-auto p-4 transition-all duration-300 transform translate-x-0 opacity-100 z-10 custom-scrollbar">
+                                    <div id="empty-state" class="text-center py-10 px-4 text-slate-400 hidden">
+                                        <i class="fa-solid fa-code text-4xl mb-3 opacity-40"></i>
+                                        <p class="text-xs font-semibold">Memuat elemen website...</p>
+                                    </div>
+                                    <div id="dynamic-categories" class="space-y-4">
+                                        <!-- Categories rendered dynamically by JS -->
+                                    </div>
+                                    
+                                    <!-- Activity Log Widget inside categories view -->
+                                    <div class="mt-6 border border-slate-200 rounded-xl overflow-hidden flex flex-col bg-white shadow-sm">
+                                        <div class="bg-slate-50 p-2.5 px-3 border-b border-slate-200 flex items-center justify-between shrink-0">
+                                            <div class="flex items-center gap-2">
+                                                <i class="fa-solid fa-list-check text-slate-500 text-xs"></i>
+                                                <h3 class="font-bold text-xs text-slate-700">Aktivitas Terakhir</h3>
+                                            </div>
+                                            <span class="text-[10px] font-bold text-slate-400 uppercase">Live Log</span>
+                                        </div>
+                                        <div id="activity-log-container" class="p-3 max-h-[140px] overflow-y-auto space-y-2 text-xs custom-scrollbar">
+                                            <div class="text-slate-400 italic text-[11px]">Belum ada aktivitas edit.</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Layer 2: Settings View -->
+                                <div id="settings-view" class="absolute inset-0 overflow-y-auto transition-all duration-300 transform translate-x-full opacity-0 z-20 bg-white flex flex-col custom-scrollbar">
+                                    <div class="p-3 px-4 border-b border-slate-200 bg-slate-50 flex items-center gap-3 sticky top-0 z-30 shadow-sm shrink-0">
+                                        <button id="btn-editor-back" class="w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-600 transition shadow-sm">
+                                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                                        </button>
+                                        <div>
+                                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Seksi Halaman</span>
+                                            <span id="settings-title" class="font-bold text-slate-900 text-sm truncate block max-w-[200px]">Nama Seksi</span>
+                                        </div>
+                                    </div>
+                                    <div id="settings-form-container" class="p-4 space-y-5 flex-1">
+                                        <!-- Dynamic inputs injected by JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer Action -->
+                        <div class="p-4 border-t border-slate-200 bg-white shrink-0">
+                            <button id="btn-submit-approval" onclick="submitForApproval()" class="w-full py-2.5 bg-brand-600 text-white rounded-xl font-bold hover:bg-brand-700 transition shadow-md flex items-center justify-center gap-2 text-xs sm:text-sm">
+                                <i class="fa-solid fa-bolt"></i> Simpan & Publikasikan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile FAB -->
+                    <button id="fab-preview" onclick="toggleMobilePreview()" class="lg:hidden fixed bottom-6 right-6 z-40 bg-brand-600 text-white p-4 rounded-full shadow-2xl flex items-center gap-2 hover:bg-brand-700 transition-all hover:scale-105 active:scale-95 border-2 border-white">
+                        <i class="fa-solid fa-eye"></i> <span class="font-bold text-sm">Lihat Preview</span>
+                    </button>
+
+                    <!-- Mobile Overlay -->
+                    <div id="preview-overlay" onclick="toggleMobilePreview()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden opacity-0 transition-opacity duration-300"></div>
+
+                    <!-- Right: Live Preview Panel (Morphs into Modal/Drawer on Mobile & Fullscreen Overlay) -->
+                    <div id="preview-panel" class="fixed inset-x-0 bottom-0 z-50 h-[92vh] max-h-[92vh] translate-y-full lg:translate-y-0 lg:static lg:h-auto lg:max-h-none lg:flex-1 bg-slate-900/90 lg:bg-slate-200/80 backdrop-blur-2xl lg:backdrop-blur-none rounded-t-3xl lg:rounded-2xl shadow-2xl lg:shadow-inner border-t border-white/20 lg:border lg:border-slate-300 overflow-hidden flex flex-col transition-all duration-300 ease-out">
+                        
+                        <!-- Modal Header (Mobile Only) -->
+                        <div class="w-full flex justify-between items-center px-4 py-2.5 lg:hidden bg-slate-900/80 border-b border-white/10 text-white shrink-0">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></div>
+                                <span class="text-xs font-black tracking-wide uppercase text-slate-200">Live Preview Website</span>
+                            </div>
+                            <button onclick="toggleMobilePreview()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition">
+                                <i class="fa-solid fa-xmark text-sm"></i>
+                            </button>
+                        </div>
+
+                        <!-- Topbar Toolbar -->
+                        <div class="h-14 bg-white/95 lg:bg-white border-b border-slate-200 flex justify-between items-center px-3 sm:px-4 shrink-0 shadow-sm z-10 backdrop-blur-md lg:backdrop-blur-none gap-2 overflow-x-auto no-scrollbar">
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <div class="hidden sm:flex gap-1.5 mr-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                                </div>
+                                <div class="bg-slate-100 px-2.5 py-1 rounded-lg text-xs text-slate-600 max-w-[110px] sm:max-w-[180px] truncate border border-slate-200 shadow-inner flex items-center">
+                                    <i class="fa-solid fa-lock text-[10px] mr-1.5 text-green-600 shrink-0"></i> 
+                                    <span id="preview-url" class="truncate font-medium">domain-anda.com</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Controls Section: Switcher Kode/Pratinjau, Device Toggles & Fullscreen -->
+                            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                                <!-- Mode Toggle: Kode vs Pratinjau (Exact Match to Reference Design) -->
+                                <div id="view-mode-toggle-pill" class="hidden items-center bg-[#2c2d30] p-1 rounded-full border border-white/5 shadow-inner select-none transition-all">
+                                    <button type="button" onclick="setViewMode('code')" id="btn-view-code" class="px-3.5 sm:px-4 py-1 rounded-full text-xs sm:text-sm font-medium text-slate-300 hover:text-white bg-transparent transition-all duration-200 cursor-pointer focus:outline-none" title="Tampilkan Source Code HTML">
+                                        Kode
+                                    </button>
+                                    <button type="button" onclick="setViewMode('preview')" id="btn-view-preview" class="px-3.5 sm:px-4 py-1 rounded-full text-xs sm:text-sm font-medium bg-[#121316] text-white shadow-sm transition-all duration-200 cursor-pointer focus:outline-none" title="Tampilkan Pratinjau Website">
+                                        Pratinjau
+                                    </button>
+                                </div>
+
+                                <!-- Device Toggles (Active for Pratinjau Mode) -->
+                                <div id="device-toggles-container" class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 shadow-inner transition-all duration-200">
+                                    <button onclick="setDeviceMode('desktop')" id="btn-desktop" class="px-2 py-1 rounded-lg bg-white text-brand-700 font-bold shadow-sm transition text-xs flex items-center gap-1" title="Desktop View">
+                                        <i class="fa-solid fa-display"></i> <span class="hidden sm:inline">Desktop</span>
+                                    </button>
+                                    <button onclick="setDeviceMode('tablet')" id="btn-tablet" class="px-2 py-1 rounded-lg text-slate-500 hover:text-slate-800 transition text-xs flex items-center gap-1" title="Tablet View">
+                                        <i class="fa-solid fa-tablet-screen-button"></i> <span class="hidden sm:inline">Tablet</span>
+                                    </button>
+                                    <button onclick="setDeviceMode('mobile')" id="btn-mobile" class="px-2 py-1 rounded-lg text-slate-500 hover:text-slate-800 transition text-xs flex items-center gap-1" title="Mobile View">
+                                        <i class="fa-solid fa-mobile-screen"></i> <span class="hidden sm:inline">Mobile</span>
+                                    </button>
+                                </div>
+
+                                <button onclick="exportSiteHtmlDownload()" id="btn-export-html" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-xl border border-emerald-200 transition text-xs font-bold flex items-center gap-1.5 shadow-sm" title="Unduh Kode HTML Situs Anda (Portabilitas Data)">
+                                    <i class="fa-solid fa-download text-xs"></i>
+                                    <span class="hidden md:inline">Unduh HTML</span>
+                                </button>
+                                <button onclick="toggleFullscreenPreview()" id="btn-fullscreen" class="px-2.5 py-1.5 bg-slate-100 hover:bg-brand-50 hover:text-brand-600 text-slate-700 rounded-xl border border-slate-200 transition text-xs font-bold flex items-center gap-1.5 shadow-sm" title="Layar Penuh (Full Screen)">
+                                    <i class="fa-solid fa-expand text-xs" id="fullscreen-icon"></i>
+                                    <span class="hidden md:inline">Full Screen</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Iframe & Code Preview Container Container -->
+                        <div id="preview-body-container" class="flex-1 relative flex items-center justify-center p-2 sm:p-4 bg-slate-900/5 lg:bg-slate-200/80 custom-scrollbar overflow-y-auto">
+                            <!-- Visual Live Editor Iframe Wrapper -->
+                            <div id="iframe-wrapper" class="w-full h-full bg-white shadow-xl lg:shadow-2xl overflow-hidden transition-all duration-300 ease-in-out border border-slate-200 rounded-xl relative">
+                                <iframe id="live-editor-iframe" src="" sandbox="allow-same-origin allow-scripts" class="w-full h-full border-none absolute inset-0"></iframe>
+                            </div>
+
+                            <!-- Code Preview Section (Initially Hidden) -->
+                            <div id="code-wrapper" class="hidden w-full h-full bg-[#1e1e24] text-slate-200 shadow-xl lg:shadow-2xl rounded-xl border border-slate-800 flex flex-col overflow-hidden transition-all duration-300">
+                                <!-- Code Editor Toolbar -->
+                                <div class="h-12 bg-[#16161a] border-b border-white/10 px-3 sm:px-4 flex justify-between items-center shrink-0 gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-200 bg-white/5 px-2.5 py-1 rounded-lg border border-white/10">
+                                            <i class="fa-brands fa-html5 text-orange-500 text-sm"></i>
+                                            <span>index.html</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center gap-1.5 sm:gap-2">
+                                        <!-- Search in Code Button (VS Code / IDE Style) -->
+                                        <button type="button" onclick="toggleCodeSearch()" id="btn-toggle-code-search" class="px-3 py-1.5 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white rounded-lg transition text-xs font-medium border border-white/10 flex items-center gap-1.5" title="Cari teks dalam kode (Ctrl+F)">
+                                            <i class="fa-solid fa-magnifying-glass text-[11px] text-slate-400"></i>
+                                            <span>Cari</span>
+                                        </button>
+
+                                        <!-- Prettify / Format HTML -->
+                                        <button type="button" onclick="formatCodePreview()" class="px-3 py-1.5 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white rounded-lg transition text-xs font-medium border border-white/10" title="Rapikan Format Indentasi HTML">
+                                            <span>Rapikan</span>
+                                        </button>
+                                        
+                                        <!-- Toggle Edit Mode -->
+                                        <button type="button" onclick="toggleCodeEditMode()" id="btn-toggle-code-edit" class="px-3 py-1.5 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white rounded-lg transition text-xs font-medium border border-white/10" title="Beralih ke mode edit kode langsung">
+                                            <span id="text-code-mode">Edit Kode</span>
+                                        </button>
+
+                                        <!-- Apply Changes to Preview -->
+                                        <button type="button" onclick="applyCodeToPreview()" id="btn-apply-code" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition text-xs font-bold flex items-center gap-1.5 shadow-sm" title="Terapkan editan kode ke live preview & visual editor (Ctrl+S)">
+                                            <i class="fa-solid fa-play text-[10px]"></i>
+                                            <span>Terapkan</span>
+                                        </button>
+
+                                        <!-- Copy Code to Clipboard -->
+                                        <button type="button" onclick="copyCodePreview()" id="btn-copy-code" class="px-3 py-1.5 bg-brand-600 hover:bg-brand-500 text-white rounded-lg transition text-xs font-bold shadow-sm" title="Salin kode HTML ke clipboard">
+                                            <span id="text-copy-code">Salin</span>
+                                        </button>
+
+                                        <!-- Keyboard Shortcuts Cheatsheet -->
+                                        <button type="button" onclick="toggleShortcutsModal(true)" id="btn-code-shortcuts" class="p-1.5 bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white rounded-lg transition text-xs font-medium border border-white/10 flex items-center justify-center w-8 h-8" title="Pintasan Keyboard Programmer">
+                                            <i class="fa-solid fa-keyboard text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Floating Code Search & Replace Bar (VS Code / Antigravity IDE Style) -->
+                                <div id="code-search-widget" class="hidden absolute top-14 right-3 sm:right-6 z-30 bg-[#1e1f26] border border-slate-700/90 shadow-2xl rounded-xl p-2 flex flex-col gap-1.5 text-xs text-slate-200 backdrop-blur-md transition-all">
+                                    <!-- Search Row -->
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" onclick="toggleCodeReplaceRow()" id="btn-toggle-replace-row" class="w-6 h-6 rounded hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition" title="Buka/Tutup Ganti Teks (Ctrl+H)">
+                                            <i id="replace-chevron-icon" class="fa-solid fa-chevron-right text-[10px] transition-transform"></i>
+                                        </button>
+                                        <div class="relative flex items-center">
+                                            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-2.5 pointer-events-none"></i>
+                                            <input type="text" id="code-search-input" placeholder="Cari teks... (Ctrl+F)" class="bg-[#14151a] text-slate-100 pl-7 pr-2.5 py-1 rounded-lg border border-slate-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none w-44 sm:w-56 text-xs font-mono">
+                                        </div>
+                                        <span id="code-search-counter" class="text-[11px] text-slate-400 px-1 font-mono select-none min-w-[2.5rem] text-center">0/0</span>
+                                        <button type="button" onclick="navigateCodeSearch(-1)" class="w-6 h-6 rounded hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition" title="Sebelumnya (Shift+Enter)">
+                                            <i class="fa-solid fa-chevron-up text-[10px]"></i>
+                                        </button>
+                                        <button type="button" onclick="navigateCodeSearch(1)" class="w-6 h-6 rounded hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition" title="Berikutnya (Enter)">
+                                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                                        </button>
+                                        <button type="button" onclick="toggleCodeSearch(false)" class="w-6 h-6 rounded hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition ml-0.5" title="Tutup Pencarian (Esc)">
+                                            <i class="fa-solid fa-xmark text-xs"></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Replace Row (Ctrl+H) -->
+                                    <div id="code-replace-row" class="hidden flex items-center gap-1.5 pl-7 pt-1 border-t border-white/5">
+                                        <div class="relative flex items-center">
+                                            <i class="fa-solid fa-arrows-rotate text-slate-400 text-xs absolute left-2.5 pointer-events-none"></i>
+                                            <input type="text" id="code-replace-input" placeholder="Ganti dengan..." class="bg-[#14151a] text-slate-100 pl-7 pr-2.5 py-1 rounded-lg border border-slate-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none w-44 sm:w-56 text-xs font-mono">
+                                        </div>
+                                        <button type="button" onclick="executeCodeReplace(false)" class="px-2 py-1 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white rounded-md transition text-[11px] font-medium border border-white/10 whitespace-nowrap" title="Ganti hasil aktif">
+                                            Ganti
+                                        </button>
+                                        <button type="button" onclick="executeCodeReplace(true)" class="px-2 py-1 bg-brand-600 hover:bg-brand-500 text-white rounded-md transition text-[11px] font-semibold whitespace-nowrap shadow-sm" title="Ganti semua hasil cari">
+                                            Semua
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Code Content Display & Live Textarea -->
+                                <div class="flex-1 relative flex flex-col overflow-hidden bg-[#121316]">
+                                    <!-- Syntax Highlighted View -->
+                                    <div id="code-view-container" class="w-full h-full overflow-y-auto overflow-x-auto custom-scrollbar font-mono text-xs sm:text-sm select-text p-2">
+                                        <!-- Injected by JS: structured rows of line-number + highlighted html -->
+                                        <div id="code-lines-wrapper" class="w-full"></div>
+                                    </div>
+
+                                    <!-- Editable Textarea View (Toggled on Edit Mode) -->
+                                    <div id="code-edit-container" class="hidden w-full h-full relative flex overflow-hidden bg-[#121316]">
+                                        <!-- Synchronized Gutter Line Numbers -->
+                                        <div id="code-edit-gutter" class="w-11 sm:w-14 bg-[#141518] border-r border-white/5 text-right font-mono text-slate-500/60 overflow-hidden shrink-0 pt-3 pb-3 select-none code-font"></div>
+                                        <!-- Code Textarea -->
+                                        <textarea id="code-editor-textarea" spellcheck="false" class="flex-1 h-full bg-[#121316] text-emerald-300 font-mono pt-3 pb-3 pl-3 pr-4 outline-none border-none resize-none custom-scrollbar whitespace-pre tab-4 code-font" placeholder="Ketik atau edit kode HTML di sini..."></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- Code Editor Footer Status Bar -->
+                                <div class="h-8 bg-[#16161a] border-t border-white/10 px-3.5 flex justify-between items-center text-[11px] text-slate-400 font-mono shrink-0 select-none">
+                                    <div class="flex items-center gap-3">
+                                        <span id="code-status-lines">0 baris</span>
+                                        <span class="text-white/20">•</span>
+                                        <span id="code-status-size">0 KB</span>
+                                        <span class="text-white/20">•</span>
+                                        <span id="code-status-cursor" class="text-slate-300 font-semibold">Baris 1, Kol 1</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <span id="code-sync-status" class="text-emerald-400/90 font-medium flex items-center gap-1.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                            <span>Tersimpan di Server</span>
+                                        </span>
+                                        <span class="text-white/20">•</span>
+                                        <span>HTML5</span>
+                                        <span class="text-white/20">•</span>
+                                        <span>UTF-8</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-assets" class="tab-content max-w-4xl mx-auto">
+                <div class="mb-8"><h2 class="text-2xl font-black text-slate-900 mb-2">Upload Asset Website</h2></div>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Kategori Asset *</label>
+                            <select class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none text-sm font-medium">
+                                <option>Logo Perusahaan</option>
+                                <option>Foto/Video Hero (Banner Utama)</option>
+                                <option>Foto Produk/Katalog</option>
+                            </select>
+                        </div>
+                        <button type="button" onclick="alert('Simulasi: Asset diupload.')" class="px-8 py-3 bg-brand-600 text-white rounded-xl font-bold shadow-sm">Unggah Asset</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="tab-updates" class="tab-content max-w-4xl mx-auto">
+                <div class="mb-8"><h2 class="text-2xl font-black text-slate-900 mb-2">Riwayat & Request Update</h2></div>
+                
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 mb-6">
+                    <h2 class="text-lg font-black text-slate-900 mb-4">Status Pembaruan Saat Ini</h2>
+                    <div id="current-update-status" class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                        <!-- Disuntik oleh JS -->
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8">
+                    <h2 class="text-lg font-black text-slate-900 mb-4">Riwayat Perubahan Terpublikasi</h2>
+                    <div id="update-history-list" class="space-y-4">
+                        <!-- Disuntik oleh JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-billing" class="tab-content max-w-4xl mx-auto">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-black text-slate-900 mb-2">Tagihan & Perpanjangan Layanan</h2>
+                    <p class="text-sm text-slate-500">Kelola masa aktif domain, hosting, dan perpanjang layanan tahunan secara instan via QRIS.</p>
+                </div>
+                <div id="billing-container" class="space-y-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 text-center text-slate-500 text-sm">Memuat informasi tagihan dan masa aktif layanan...</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar (hidden on lg+) -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile navigation"></nav>
+
+    <script src="js/mobile-nav.js"></script>
+    <script>
+        // Data Default (Jika tidak ada session)
+        let customerProfile = {
+            name: "Pelanggan",
+            company: "Usaha Anda",
+            initial: "HT",
+            template: "Template Website",
+            domain: "-",
+            previewFileUrl: "templates/corptrust/v1.html" // Default fail-safe
+        };
+
+        // Tab titles map (shared by desktop sidebar and mobile nav)
+        const tabTitles = {
+            'overview': 'Beranda Project',
+            'profile': 'Profil Saya',
+            'orders': 'Pesanan Saya',
+            'status': 'Status Website',
+            'editor': 'Edit Konten Web',
+            'assets': 'Upload Asset',
+            'updates': 'Request Update',
+            'billing': 'Tagihan & Layanan'
+        };
+
+        // Tab Switching Logic
+        function switchTab(tabId, el) {
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                if(!item.href) item.classList.remove('active');
+            });
+            if(el) el.classList.add('active');
+
+            document.getElementById('page-title').innerText = tabTitles[tabId];
+
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById('tab-' + tabId).classList.add('active');
+            
+            if (tabId === 'profile' && window.initProfileMap) {
+                window.initProfileMap();
+            }
+            
+            if(window.innerWidth < 1024) toggleSidebar();
+
+            // Sync mobile navigation
+            updateMobileHeaderForTab(tabId);
+            if (window.syncMobileNavFromTab) {
+                window.syncMobileNavFromTab(tabId);
+            }
+        }
+
+        // Mobile header sync
+        function updateMobileHeaderForTab(tabId) {
+            if (window.innerWidth >= 1024) return;
+            var isHome = (tabId === 'overview');
+            window.updateMobileHeader({
+                title: tabTitles[tabId] || 'Dashboard',
+                breadcrumb: isHome ? 'Customer Portal' : 'Dashboard',
+                showBack: !isHome,
+                onBack: function() {
+                    switchTab('overview', document.getElementById('menu-overview'));
+                }
+            });
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('mobile-backdrop');
+            
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function openWhatsApp() { window.open('https://wa.me/6281122334455?text=Halo', '_blank'); }
+        async function handleLogout() { await window.supabaseClient.auth.signOut(); window.location.href = 'index.html'; }
+
+        // Data Mockup untuk Analitik Pengunjung Chart
+        const analyticsData = {
+            day: {
+                labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '23:59'],
+                data: [15, 8, 45, 120, 85, 60, 25],
+                summary: {
+                    visit: { val: '358', trend: 12.5, time: 'kemarin' },
+                    unique: { val: '290', trend: 8.2, time: 'kemarin' },
+                    views: { val: '745', trend: 15.1, time: 'kemarin' },
+                    bounce: { val: '38.5%', trend: -1.2, time: 'kemarin', inverse: true }
+                }
+            },
+            week: {
+                labels: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'],
+                data: [250, 320, 280, 410, 390, 150, 180],
+                summary: {
+                    visit: { val: '1,980', trend: 5.4, time: 'minggu lalu' },
+                    unique: { val: '1,420', trend: 3.1, time: 'minggu lalu' },
+                    views: { val: '4,105', trend: 7.8, time: 'minggu lalu' },
+                    bounce: { val: '40.2%', trend: 2.1, time: 'minggu lalu', inverse: true }
+                }
+            },
+            month: {
+                labels: ['1-5 Jun', '6-10 Jun', '11-15 Jun', '16-20 Jun', '21-25 Jun', '26-30 Jun'],
+                data: [1200, 1500, 1350, 1800, 2100, 1950],
+                summary: {
+                    visit: { val: '9,900', trend: 14.5, time: 'bulan lalu' },
+                    unique: { val: '7,820', trend: 10.2, time: 'bulan lalu' },
+                    views: { val: '21,504', trend: 22.1, time: 'bulan lalu' },
+                    bounce: { val: '42.3%', trend: -2.4, time: 'bulan lalu', inverse: true }
+                }
+            },
+            year: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+                data: [15000, 18000, 16500, 21000, 24000, 9900, 0, 0, 0, 0, 0, 0],
+                summary: {
+                    visit: { val: '104,400', trend: 45.2, time: 'tahun lalu' },
+                    unique: { val: '82,150', trend: 38.7, time: 'tahun lalu' },
+                    views: { val: '254,100', trend: 52.4, time: 'tahun lalu' },
+                    bounce: { val: '39.8%', trend: -5.1, time: 'tahun lalu', inverse: true }
+                }
+            }
+        };
+
+        let visitorChartInstance = null;
+
+        function updateTrendUI(elementId, data) {
+            const el = document.getElementById(elementId);
+            const isPositive = data.trend > 0;
+            let colorClass = '';
+            let iconClass = isPositive ? 'fa-arrow-up' : 'fa-arrow-down';
+            
+            if (data.inverse) colorClass = isPositive ? 'text-red-500' : 'text-green-500';
+            else colorClass = isPositive ? 'text-green-500' : 'text-red-500';
+
+            const absVal = Math.abs(data.trend).toFixed(1) + '%';
+            el.className = `text-[10px] sm:text-xs font-bold mt-1 ${colorClass}`;
+            el.innerHTML = `<i class="fa-solid ${iconClass}"></i> ${absVal} vs ${data.time}`;
+        }
+
+        function switchStatTab(period) {
+            document.querySelectorAll('.stat-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'shadow-sm', 'text-brand-700');
+                btn.classList.add('text-slate-500', 'hover:text-slate-800');
+            });
+            const activeBtn = document.getElementById(`btn-stat-${period}`);
+            activeBtn.classList.remove('text-slate-500', 'hover:text-slate-800');
+            activeBtn.classList.add('bg-white', 'shadow-sm', 'text-brand-700');
+
+            const d = analyticsData[period];
+            
+            document.getElementById('val-visit').innerText = d.summary.visit.val;
+            updateTrendUI('trend-visit', d.summary.visit);
+            document.getElementById('val-unique').innerText = d.summary.unique.val;
+            updateTrendUI('trend-unique', d.summary.unique);
+            document.getElementById('val-views').innerText = d.summary.views.val;
+            updateTrendUI('trend-views', d.summary.views);
+            document.getElementById('val-bounce').innerText = d.summary.bounce.val;
+            updateTrendUI('trend-bounce', d.summary.bounce);
+
+            if (visitorChartInstance) {
+                visitorChartInstance.data.labels = d.labels;
+                visitorChartInstance.data.datasets[0].data = d.data;
+                visitorChartInstance.update();
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const ctx = document.getElementById('visitorChart');
+            if (ctx) {
+                visitorChartInstance = new Chart(ctx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: analyticsData.month.labels,
+                        datasets: [{
+                            label: 'Total Pengunjung',
+                            data: analyticsData.month.data,
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 2, fill: true, tension: 0.4,
+                            pointBackgroundColor: '#ffffff', pointBorderColor: '#3b82f6',
+                            pointBorderWidth: 2, pointRadius: 4, pointHoverRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, grid: { drawBorder: false } },
+                            x: { grid: { display: false, drawBorder: false } }
+                        },
+                        interaction: { intersect: false, mode: 'index', },
+                    }
+                });
+                switchStatTab('month');
+            }
+        });
+
+        // ── Initialize Mobile Navigation ──
+        (function initMobileNavigation() {
+            if (window.innerWidth >= 1024) return;
+
+            // Mobile sticky header
+            window.initMobileHeader({
+                title: 'Beranda Project',
+                breadcrumb: 'Customer Portal',
+                showBack: false
+            });
+
+            // Bottom nav — 5 primary tabs
+            window.initMobileBottomNav({
+                defaultActive: 'overview',
+                items: [
+                    { id: 'overview', icon: 'fa-solid fa-house', label: 'Beranda' },
+                    { id: 'status', icon: 'fa-solid fa-list-check', label: 'Status' },
+                    { id: 'editor', icon: 'fa-solid fa-pen-nib', label: 'Editor' },
+                    { id: 'orders', icon: 'fa-solid fa-receipt', label: 'Pesanan' },
+                    { id: '__overflow__', icon: 'fa-solid fa-ellipsis', label: 'Lainnya' }
+                ],
+                onSwitch: function(tabId) {
+                    var menuEl = document.getElementById('menu-' + tabId);
+                    switchTab(tabId, menuEl);
+                },
+                overflowItems: [
+                    { id: 'profile', icon: 'fa-solid fa-user-gear', label: 'Profil Saya', iconColor: '#334155' },
+                    { id: 'assets', icon: 'fa-solid fa-cloud-arrow-up', label: 'Upload Asset', iconColor: '#334155' },
+                    { id: 'updates', icon: 'fa-solid fa-pen-to-square', label: 'Request Update', iconColor: '#334155' },
+                    { id: 'billing', icon: 'fa-solid fa-file-invoice-dollar', label: 'Tagihan & Layanan', iconColor: '#334155' },
+                    { id: '__link_wa__', icon: 'fa-brands fa-whatsapp', label: 'Hubungi Admin', iconColor: '#22c55e',
+                      onClick: function() { openWhatsApp(); window.closeOverflowPanel(); } },
+                    { id: '__link_home__', icon: 'fa-solid fa-globe', label: 'Website Utama', iconColor: '#3b82f6',
+                      onClick: function() { window.location.href = 'index.html'; } },
+                    { id: '__link_map__', icon: 'fa-solid fa-map-location-dot', label: 'Peta Direktori', iconColor: '#3b82f6',
+                      onClick: function() { window.location.href = 'business_map.html'; } }
+                ]
+            });
+        })();
+    </script>
+
+    <!-- Modal Pintasan Keyboard Programmer (VS Code / Antigravity Style) -->
+    <div id="modal-code-shortcuts" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-[#181920] border border-slate-700/80 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center">
+                        <i class="fa-solid fa-keyboard text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white leading-tight">Pintasan Keyboard Programmer</h3>
+                        <p class="text-[11px] text-slate-400">Shortcuts editor kode HTML</p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleShortcutsModal(false)" class="w-7 h-7 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 max-h-[70vh] overflow-y-auto custom-scrollbar space-y-4 text-xs font-mono">
+                <!-- Navigasi & Pencarian -->
+                <div>
+                    <h4 class="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-400 mb-2">Navigasi & Pencarian</h4>
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-slate-300 font-sans">Cari teks dalam kode</span>
+                            <kbd class="px-2 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Ctrl + F</kbd>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-slate-300 font-sans">Cari & Ganti teks</span>
+                            <kbd class="px-2 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Ctrl + H</kbd>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-slate-300 font-sans">Hasil cari berikutnya / sebelumnya</span>
+                            <div class="flex gap-1">
+                                <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Enter</kbd>
+                                <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Shift+Enter</kbd>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-slate-300 font-sans">Lompat ke baris tertentu</span>
+                            <kbd class="px-2 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Ctrl + G</kbd>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Penyuntingan Kode -->
+                <div>
+                    <h4 class="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-400 mb-2">Penyuntingan Kode</h4>
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-slate-300 font-sans">Batalkan perubahan (Undo)</span>
+                            <kbd class="px-2 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Ctrl + Z</kbd>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-slate-300 font-sans">Ulangi perubahan (Redo)</span>
+                            <div class="flex gap-1">
+                                <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Ctrl + Y</kbd>
+                                <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Ctrl+Shift+Z</kbd>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-slate-300 font-sans">Indentasi 2 spasi (Multi-baris)</span>
+                            <kbd class="px-2 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Tab</kbd>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-slate-300 font-sans">Kurangi indentasi (Outdent)</span>
+                            <kbd class="px-2 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Shift + Tab</kbd>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-slate-300 font-sans">Toggle Komentar HTML (&lt;!-- --&gt;)</span>
+                            <kbd class="px-2 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Ctrl + /</kbd>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-slate-300 font-sans">Duplikasi baris ke bawah</span>
+                            <div class="flex gap-1">
+                                <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Shift+Alt+Down</kbd>
+                                <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Ctrl+Shift+D</kbd>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-slate-300 font-sans">Pindahkan baris ke atas / bawah</span>
+                            <kbd class="px-2 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Alt + Up / Down</kbd>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-slate-300 font-sans">Hapus baris saat ini</span>
+                            <kbd class="px-2 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">Ctrl + Shift + K</kbd>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-slate-300 font-sans">Bungkus seleksi tanda kutip/kurung</span>
+                            <kbd class="px-2 py-0.5 rounded bg-white/10 text-slate-200 border border-white/10">" ' ( [ { &lt;</kbd>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eksekusi & Simpan -->
+                <div>
+                    <h4 class="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-400 mb-2">Penerapan & Server</h4>
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.03]">
+                            <span class="text-slate-300 font-sans">Terapkan ke Live Preview & Simpan</span>
+                            <kbd class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Ctrl + S</kbd>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-5 py-3 bg-white/[0.02] border-t border-white/10 flex justify-end">
+                <button type="button" onclick="toggleShortcutsModal(false)" class="px-4 py-1.5 bg-brand-600 hover:bg-brand-500 text-white rounded-lg text-xs font-semibold transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

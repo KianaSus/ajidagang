@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta UMKM & Eksportir Indonesia | HatiTiga</title>
+    
+    <link rel="icon" type="image/png" href="HatiTiga_Logo.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Mapbox GL JS -->
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.js"></script>
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css" rel="stylesheet" />
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Centralized Site Configuration -->
+    <script src="js/site_config.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; overflow: hidden; }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Mapbox Custom Popup Styling */
+        .mapboxgl-popup-content { padding: 0 !important; overflow: hidden; border-radius: 16px; border: 1px solid rgba(226, 232, 240, 0.8); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); width: 290px; }
+        .mapboxgl-popup-close-button { color: #1e293b; z-index: 10; top: 12px; right: 12px; font-size: 16px; font-weight: bold; background: white; width: 24px; height: 24px; border-radius: 9999px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        .mapboxgl-popup-close-button:hover { background: #f1f5f9; color: #0f172a; }
+        .mapboxgl-popup-tip { display: none; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="flex h-screen bg-slate-50 text-slate-800 flex-col md:flex-row overflow-hidden relative">
+
+    <!-- Sidebar Panel -->
+    <div id="sidebar-panel" class="hidden md:flex w-full md:w-[440px] bg-white shadow-2xl flex-col h-full z-10 relative shrink-0 border-r border-slate-200">
+        
+        <!-- Header -->
+        <div class="p-5 border-b border-slate-100 bg-white">
+            <div class="flex justify-between items-center mb-3">
+                <h1 class="text-xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="ph-fill ph-globe-hemisphere-east text-blue-600 text-2xl"></i>
+                    Direktori Bisnis Peta
+                </h1>
+                <a href="index.html" class="text-xs font-bold text-slate-500 hover:text-slate-950 flex items-center gap-1 bg-slate-100 hover:bg-slate-200 transition px-2.5 py-1.5 rounded-lg">
+                    <i class="ph ph-house"></i> Beranda
+                </a>
+            </div>
+
+            <!-- Titik Awal (GPS / Dropdown) -->
+            <div class="flex flex-col gap-2 mb-4 bg-blue-50 border border-blue-100 p-2.5 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2 text-xs">
+                        <i class="ph-bold ph-map-pin text-blue-600 text-base"></i>
+                        <span id="gps-status-text" class="font-bold text-blue-800">Titik Awal Belum Diatur</span>
+                    </div>
+                    <button id="btn-activate-gps" class="bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-black px-3 py-1.5 rounded-lg transition shadow-sm shrink-0">
+                        <i class="ph-bold ph-gps-fix mr-1"></i> Gunakan GPS
+                    </button>
+                </div>
+                <select id="startLocationSelect" class="w-full bg-white border border-blue-200 text-slate-700 text-[11px] font-medium rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="">-- Atau Pilih Perusahaan Anda (Titik Awal) --</option>
+                </select>
+            </div>
+            
+            <!-- Search Box -->
+            <div class="relative mb-4">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Cari produk, tag (kopi, soto), kota..."
+                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all shadow-inner"
+                />
+                <i class="ph ph-magnifying-glass absolute left-3 top-3.5 text-slate-400 text-lg"></i>
+            </div>
+            
+            <!-- Interactive Filters -->
+            <div class="flex gap-2">
+                <button id="filterUMKM" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold border-2 transition-all border-blue-500 bg-blue-50 text-blue-700 shadow-sm">
+                    <div class="w-2.5 h-2.5 rounded-full bg-blue-500"></div> UMKM
+                </button>
+                <button id="filterExportir" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold border-2 transition-all border-green-500 bg-green-50 text-green-700 shadow-sm">
+                    <div class="w-2.5 h-2.5 rounded-full bg-green-500"></div> Eksportir
+                </button>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="flex-1 overflow-y-auto p-4 bg-slate-50" id="contentArea">
+            
+            <!-- Daftar Lokasi -->
+            <div id="listView">
+                <div class="flex justify-between items-center mb-3 px-1">
+                    <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider" id="resultCount">Menampilkan titik...</span>
+                    <span id="sorting-indicator" class="text-[10px] font-bold text-slate-400 italic hidden">Diurutkan berdasarkan jarak terdekat</span>
+                </div>
+                <div id="locationList" class="space-y-3">
+                    <!-- Cards will be injected here via JS -->
+                </div>
+                <div id="emptyState" class="hidden text-center py-12 text-slate-500 flex flex-col items-center">
+                    <i class="ph-duotone ph-file-search text-5xl mb-3 text-slate-300"></i>
+                    <p class="text-sm font-semibold">Tidak ada bisnis yang cocok dengan kriteria.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Action -->
+        <div class="p-4 bg-white border-t border-slate-200">
+            <a 
+                href="customer_dashboard.html#profile"
+                class="w-full bg-slate-900 hover:bg-black text-white py-3 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-lg"
+            >
+                <i class="ph ph-map-pin-plus text-lg"></i>
+                Daftarkan Bisnis Anda
+            </a>
+        </div>
+    </div>
+
+    <!-- Map Area -->
+    <div id="map-area" class="flex-1 w-full h-full relative z-0">
+        <div id="map" class="w-full h-full bg-slate-200"></div>
+        
+        <!-- Mapbox Route Info Panel (Floating) -->
+        <div id="route-info-panel" class="absolute top-4 right-4 left-4 md:left-auto z-10 md:w-80 max-h-[calc(100vh-32px)] flex flex-col gap-3 overflow-y-auto hidden">
+            <div class="p-4 rounded-2xl shadow-xl glass-card flex flex-col gap-3">
+                <div class="flex justify-between items-center">
+                    <span class="px-2.5 py-1 text-xs font-bold bg-green-100 text-green-700 rounded-full flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Rute Tercepat
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <button onclick="minimizeRoutePanel()" class="text-slate-400 hover:text-blue-600 transition" title="Sembunyikan Panel">
+                            <i class="ph-bold ph-minus text-lg"></i>
+                        </button>
+                        <button onclick="closeRoutePanel()" class="text-slate-400 hover:text-red-600 transition" title="Tutup Rute">
+                            <i class="ph-bold ph-x text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 my-1">
+                    <div class="p-3 bg-white rounded-xl border border-slate-100 shadow-sm">
+                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Estimasi Waktu</p>
+                        <p id="route-duration" class="text-xl font-black text-slate-800">-</p>
+                    </div>
+                    <div class="p-3 bg-white rounded-xl border border-slate-100 shadow-sm">
+                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Jarak Tempuh</p>
+                        <p id="route-distance" class="text-xl font-black text-blue-600">-</p>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-200/60 my-1"></div>
+
+                <div>
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Panduan Arah</h3>
+                    <div id="route-instructions" class="space-y-2 max-h-48 overflow-y-auto text-xs pr-1">
+                        <!-- Instruksi akan di-inject disini -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Minimized Route Button -->
+        <button id="minimized-route-btn" onclick="restoreRoutePanel()" class="absolute top-4 right-4 z-10 w-12 h-12 bg-white rounded-xl shadow-lg border border-slate-200 text-blue-600 flex items-center justify-center hover:bg-slate-50 transition hidden" title="Tampilkan Info Rute">
+            <i class="ph-bold ph-navigation-arrow text-xl"></i>
+            <span class="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white animate-pulse"></span>
+        </button>
+    </div>
+
+    <!-- Mobile View Toggle Button -->
+    <button id="mobile-toggle-btn" onclick="toggleMobileView()" class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 hover:bg-black text-white px-6 py-3 rounded-full font-bold shadow-[0_10px_25px_rgba(0,0,0,0.3)] flex items-center gap-2 transition-all">
+        <i class="ph-bold ph-list text-lg"></i> Lihat Daftar
+    </button>
+
+    <!-- Mobile Back Button (always visible on mobile, md:hidden) -->
+    <a href="javascript:history.back()" id="mobile-map-back-btn" class="md:hidden fixed top-4 left-4 z-[60] w-11 h-11 min-w-[44px] min-h-[44px] bg-white hover:bg-slate-50 text-slate-700 rounded-xl shadow-lg border border-slate-200 flex items-center justify-center transition-all active:scale-95" aria-label="Kembali">
+        <i class="ph-bold ph-arrow-left text-lg"></i>
+    </a>
+
+    <script>
+        let isMapView = true;
+        function toggleMobileView() {
+            const sidebar = document.getElementById('sidebar-panel');
+            const mapArea = document.getElementById('map-area');
+            const btn = document.getElementById('mobile-toggle-btn');
+            
+            isMapView = !isMapView;
+            if (isMapView) {
+                sidebar.classList.add('hidden');
+                sidebar.classList.remove('flex');
+                mapArea.classList.remove('hidden');
+                btn.innerHTML = '<i class="ph-bold ph-list text-lg"></i> Lihat Daftar';
+                setTimeout(() => map.resize(), 100);
+            } else {
+                sidebar.classList.remove('hidden');
+                sidebar.classList.add('flex');
+                mapArea.classList.add('hidden');
+                btn.innerHTML = '<i class="ph-bold ph-map-trifold text-lg"></i> Lihat Peta';
+            }
+        }
+
+        // Ambil token dari HATITIGA_CONFIG atau /api/config/public (env MAPBOX_ACCESS_TOKEN)
+        let MAPBOX_TOKEN = (window.HATITIGA_CONFIG && window.HATITIGA_CONFIG.maps && window.HATITIGA_CONFIG.maps.mapboxToken) || '';
+        mapboxgl.accessToken = MAPBOX_TOKEN;
+
+        // --- DATA DEFAULT SEBAGAI FALLBACK DENGAN SUB-KATEGORI & TAGS ---
+        const DEFAULT_MOCK_LOCATIONS = [
+            { 
+                id: "mock_1", name: "Kopi Nusantara Jaya", type: "exportir", subCategory: "Agrikultur", tags: "kopi, arabika, toraja, gayo",
+                address: "Jl. Jend. Sudirman No. 45, Balikpapan", product: "Biji Kopi Arabika Gayo & Toraja", 
+                lat: -1.265386, lng: 116.831200, phone: "6281234567890", domain: "kopinusantara.webdagang.id",
+                image: "https://placehold.co/400x200/3b82f6/ffffff?text=Kopi+Nusantara"
+            },
+            { 
+                id: "mock_2", name: "Kerajinan Rotan Makmur", type: "umkm", subCategory: "Kerajinan", tags: "rotan, kursi, tas, anyaman",
+                address: "Jl. MT Haryono, Balikpapan Selatan", product: "Kursi & Tas Rotan Sintetis", 
+                lat: -1.238472, lng: 116.864319, phone: "6289876543210", domain: "rotanmakmur.webdagang.id",
+                image: "https://placehold.co/400x200/10b981/ffffff?text=Kerajinan+Rotan"
+            },
+            { 
+                id: "mock_3", name: "Sarung Samarinda Indah", type: "umkm", subCategory: "Tekstil", tags: "sarung, tenun, kain, samarinda",
+                address: "Jl. Bung Tomo, Samarinda Seberang", product: "Kain Sarung Tenun ATBM", 
+                lat: -0.525890, lng: 117.135436, phone: "628111222333",
+                image: "https://placehold.co/400x200/6366f1/ffffff?text=Tenun+Samarinda"
+            },
+            { 
+                id: "mock_4", name: "Gaharu Export Lestari", type: "exportir", subCategory: "Agrikultur", tags: "gaharu, kayu, minyak, wangi",
+                address: "Jl. Ahmad Yani, Pontianak", product: "Kayu Gaharu, Minyak Atsiri", 
+                lat: -0.022723, lng: 109.342504, phone: "628555666777",
+                image: "https://placehold.co/400x200/f59e0b/ffffff?text=Gaharu+Export"
+            },
+            { 
+                id: "mock_5", name: "Batik Trusmi Global", type: "exportir", subCategory: "Tekstil", tags: "batik, tulis, cap, cirebon, kain",
+                address: "Plered, Cirebon, Jawa Barat", product: "Kain Batik Tulis & Cap", 
+                lat: -6.7020, lng: 108.4988, phone: "628444555666",
+                image: "https://placehold.co/400x200/ec4899/ffffff?text=Batik+Cirebon"
+            },
+            { 
+                id: "mock_6", name: "Soto Banjar Khas Kalsel", type: "umkm", subCategory: "Kuliner", tags: "soto, banjar, sup, ayam, kuliner",
+                address: "Jl. A. Yani KM 5, Banjarmasin", product: "Soto Banjar & Sate Ayam", 
+                lat: -3.3284, lng: 114.6125, phone: "628333444555",
+                image: "https://placehold.co/400x200/8b5cf6/ffffff?text=Soto+Banjar"
+            },
+            { 
+                id: "mock_7", name: "Raja Ampat Pearl", type: "exportir", subCategory: "Kerajinan", tags: "mutiara, pearl, laut, papua, perhiasan",
+                address: "Waisai, Raja Ampat, Papua Barat", product: "Mutiara Laut Selatan", 
+                lat: -0.4284, lng: 130.8252, phone: "628222333444",
+                image: "https://placehold.co/400x200/06b6d4/ffffff?text=Papua+Pearl"
+            }
+        ];
+
+        let locations = [];
+        let map;
+        let activeMarkersData = {};
+        
+        // Geolocation & Routing States
+        let visitorLat = null;
+        let visitorLng = null;
+        let visitorMarker = null;
+
+        // State Filter
+        let filters = { umkm: true, exportir: true };
+        let searchQuery = "";
+
+        // --- HAVERSINE FORMULA ---
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371; 
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = 
+                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return R * c; 
+        }
+
+        async function initMap() {
+            if (!MAPBOX_TOKEN) {
+                try {
+                    const baseUrl = typeof window.getBackendApiUrl === 'function' ? window.getBackendApiUrl() : '';
+                    const cfgRes = await fetch(`${baseUrl}/api/config/public`);
+                    if (cfgRes.ok) {
+                        const cfg = await cfgRes.json();
+                        if (cfg && cfg.mapboxToken) {
+                            MAPBOX_TOKEN = cfg.mapboxToken;
+                            mapboxgl.accessToken = MAPBOX_TOKEN;
+                        }
+                    }
+                } catch (_) {}
+            }
+
+            if (!MAPBOX_TOKEN) {
+                const mapEl = document.getElementById('map');
+                if (mapEl) {
+                    mapEl.innerHTML = '<div class="flex h-full items-center justify-center p-6 text-center text-slate-500 bg-slate-100"><div><p class="font-bold text-slate-700 mb-1">Peta Interaktif belum dikonfigurasi</p><p class="text-xs">Atur environment variable <code>MAPBOX_ACCESS_TOKEN</code> (pk.*) di Vercel/Netlify untuk menampilkan peta Mapbox.</p></div></div>';
+                }
+                loadData();
+                return;
+            }
+
+            map = new mapboxgl.Map({
+                container: 'map',
+                style: 'mapbox://styles/mapbox/streets-v12',
+                center: [118.0149, -2.5489], // Center Indonesia
+                zoom: 4,
+                pitch: 45 // 3D effect
+            });
+            
+            map.addControl(new mapboxgl.NavigationControl(), 'bottom-right');
+
+            map.on('load', () => {
+                loadData();
+            });
+            
+            document.getElementById('btn-activate-gps').addEventListener('click', activateGeolocation);
+        }
+
+        function activateGeolocation() {
+            const gpsText = document.getElementById('gps-status-text');
+            const btnGps = document.getElementById('btn-activate-gps');
+            
+            if (!navigator.geolocation) {
+                alert("Browser Anda tidak mendukung deteksi GPS Geolocation.");
+                return;
+            }
+
+            gpsText.innerText = "Mendeteksi GPS...";
+            gpsText.className = "font-bold text-amber-700";
+            
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    visitorLat = position.coords.latitude;
+                    visitorLng = position.coords.longitude;
+                    
+                    gpsText.innerText = "GPS Terhubung Aktif";
+                    gpsText.className = "font-bold text-green-800";
+                    btnGps.innerHTML = "<i class='ph-bold ph-gps-fix mr-1'></i> GPS Aktif";
+                    btnGps.classList.remove('bg-blue-600');
+                    btnGps.classList.add('bg-green-600');
+                    document.getElementById('sorting-indicator').classList.remove('hidden');
+                    
+                    document.getElementById('startLocationSelect').value = "";
+
+                    if (visitorMarker) {
+                        visitorMarker.remove();
+                    }
+                    
+                    visitorMarker = new mapboxgl.Marker({ color: '#ef4444' })
+                        .setLngLat([visitorLng, visitorLat])
+                        .setPopup(new mapboxgl.Popup({ offset: 25 }).setHTML("<div class='p-2 font-bold text-center text-xs'>Anda Berada di Sini</div>"))
+                        .addTo(map);
+                    
+                    map.flyTo({ center: [visitorLng, visitorLat], zoom: 12 });
+                    
+                    updateView(false); 
+                },
+                (error) => {
+                    console.error("GPS Error:", error);
+                    gpsText.innerText = "GPS Gagal Dimuat";
+                    gpsText.className = "font-bold text-red-800";
+                    alert("Gagal mendeteksi lokasi GPS. Pastikan Anda mengizinkan akses lokasi.");
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        }
+
+        function escapeMapHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function sanitizeMapImageUrl(url, fallbackLabel) {
+            const raw = String(url || '').trim();
+            if (/^https?:\/\//i.test(raw)) return escapeMapHtml(raw);
+            return `https://placehold.co/400x200/4f46e5/ffffff?text=${encodeURIComponent(fallbackLabel || 'Bisnis')}`;
+        }
+
+        function sanitizeMapDomain(domain) {
+            const clean = String(domain || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0];
+            if (/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/.test(clean)) {
+                return clean;
+            }
+            return '';
+        }
+
+        async function loadData() {
+            let loadedLocations = [];
+
+            try {
+                const baseUrl = typeof window.getBackendApiUrl === 'function' ? window.getBackendApiUrl() : 'http://localhost:5000';
+                const response = await fetch(`${baseUrl}/api/projects/directory`);
+                if (response.ok) {
+                    const apiData = await response.json();
+                    if (Array.isArray(apiData) && apiData.length > 0) {
+                        loadedLocations = apiData
+                            .filter(item => item.lat !== null && item.lng !== null && Number.isFinite(Number(item.lat)) && Number.isFinite(Number(item.lng)))
+                            .map(item => ({
+                                id: String(item.id || ''),
+                                name: item.businessName || "Bisnis Tanpa Nama",
+                                domain: sanitizeMapDomain(item.domain),
+                                type: item.businessType === 'exportir' ? 'exportir' : 'umkm',
+                                subCategory: item.subCategory || "Lainnya",
+                                tags: item.tags || "",
+                                address: item.address || "",
+                                product: item.product || "Produk",
+                                lat: Number(item.lat),
+                                lng: Number(item.lng),
+                                phone: String(item.phone || "").replace(/[^0-9]/g, ''),
+                                image: item.imageUrl || `https://placehold.co/400x200/4f46e5/ffffff?text=${encodeURIComponent(item.businessName || 'Bisnis')}`
+                            }));
+                    }
+                }
+            } catch (err) {
+                console.warn("Backend API offline, load dari LocalStorage...");
+            }
+
+            if (loadedLocations.length === 0) {
+                const localProj = localStorage.getItem('hatitiga_customer_projects_v2');
+                if (localProj) {
+                    try {
+                        const parsed = JSON.parse(localProj);
+                        if (Array.isArray(parsed)) {
+                            const mapped = parsed
+                                .filter(p => p.lat !== null && p.lng !== null && Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng)))
+                                .map(p => ({
+                                    id: String(p.id || ''),
+                                    name: p.businessName || p.customerName || "Bisnis Lokal",
+                                    domain: sanitizeMapDomain(p.fullDomain || p.domain || ""),
+                                    type: p.businessType === 'exportir' ? 'exportir' : 'umkm',
+                                    subCategory: p.subCategory || "Lainnya",
+                                    tags: p.tags || "",
+                                    address: p.address || "Indonesia",
+                                    product: p.product || "Produk Unggulan",
+                                    lat: Number(p.lat),
+                                    lng: Number(p.lng),
+                                    phone: String(p.phone || "62812345678").replace(/[^0-9]/g, ''),
+                                    image: p.imageUrl || `https://placehold.co/400x200/3b82f6/ffffff?text=${encodeURIComponent(p.businessName || 'Bisnis')}`
+                                }));
+                            loadedLocations = [...mapped];
+                        }
+                    } catch (e) {
+                        console.error(e);
+                    }
+                }
+            }
+
+            // Hanya gunakan data showcase mock bila belum ada bisnis produksi berkoordinat valid
+            locations = loadedLocations.length > 0 ? loadedLocations : DEFAULT_MOCK_LOCATIONS;
+
+            const select = document.getElementById('startLocationSelect');
+            locations.forEach(loc => {
+                const opt = document.createElement('option');
+                opt.value = loc.id;
+                opt.textContent = loc.name + ' - ' + loc.address;
+                select.appendChild(opt);
+            });
+
+            updateView(true);
+        }
+
+        function getFilteredData() {
+            let result = locations.filter(loc => {
+                const matchCat = (loc.type === 'umkm' && filters.umkm) || (loc.type === 'exportir' && filters.exportir);
+                
+                const query = searchQuery.toLowerCase();
+                const matchSearch = loc.name.toLowerCase().includes(query) || 
+                                    loc.address.toLowerCase().includes(query) || 
+                                    loc.product.toLowerCase().includes(query) || 
+                                    (loc.subCategory && loc.subCategory.toLowerCase().includes(query)) ||
+                                    (loc.tags && loc.tags.toLowerCase().includes(query));
+                
+                return matchCat && matchSearch;
+            });
+
+            if (visitorLat !== null && visitorLng !== null) {
+                result.forEach(loc => {
+                    loc.distance = calculateDistance(visitorLat, visitorLng, loc.lat, loc.lng);
+                });
+                result.sort((a, b) => a.distance - b.distance);
+            }
+
+            return result;
+        }
+
+        function updateView(forceFitBounds = true) {
+            const dataToShow = getFilteredData();
+            renderMapMarkers(dataToShow, forceFitBounds);
+            renderList(dataToShow);
+            
+            document.getElementById('resultCount').innerText = `${dataToShow.length} Bisnis Ditemukan`;
+        }
+
+        function renderMapMarkers(data, forceFitBounds) {
+            // Hapus markers lama
+            Object.values(activeMarkersData).forEach(marker => marker.remove());
+            activeMarkersData = {};
+
+            const bounds = new mapboxgl.LngLatBounds();
+            let boundsHasPoints = false;
+            
+            data.forEach(loc => {
+                const latNum = Number(loc.lat);
+                const lngNum = Number(loc.lng);
+                if (!Number.isFinite(latNum) || !Number.isFinite(lngNum)) return;
+
+                const typeLabel = loc.type === 'umkm' ? 'UMKM' : 'EKSPORTIR';
+                const typeColor = loc.type === 'umkm' ? 'bg-blue-600' : 'bg-green-600';
+                const markerColor = loc.type === 'umkm' ? '#3b82f6' : '#10b981';
+                const safeName = escapeMapHtml(loc.name);
+                const safeProduct = escapeMapHtml(loc.product);
+                const safeAddress = escapeMapHtml(loc.address);
+                const safeImage = sanitizeMapImageUrl(loc.image, loc.name);
+                const safeDomain = sanitizeMapDomain(loc.domain);
+                const safePhone = String(loc.phone || '').replace(/[^0-9]/g, '');
+
+                let distHtml = '';
+                if (loc.distance !== undefined) {
+                    distHtml = `
+                        <div class="text-[10px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-black flex items-center gap-1 mb-2 max-w-max border border-slate-200">
+                            <i class="ph-bold ph-arrows-out-line-horizontal text-blue-600"></i> ${Number(loc.distance).toFixed(1)} km dari Anda
+                        </div>
+                    `;
+                }
+
+                const popupContent = `
+                    <div class="font-sans flex flex-col h-full bg-white overflow-hidden m-0">
+                        <div class="h-28 w-full bg-slate-200 relative">
+                            <img src="${safeImage}" alt="${safeName}" class="w-full h-full object-cover">
+                            <div class="absolute top-3 left-3 ${typeColor} text-white text-[9px] font-black tracking-wider uppercase px-2.5 py-1 rounded-full shadow-lg">
+                                ${typeLabel}
+                            </div>
+                        </div>
+                        <div class="p-4 flex-grow flex flex-col">
+                            ${distHtml}
+                            <h3 class="font-extrabold text-sm mb-1.5 text-slate-900 leading-tight">${safeName}</h3>
+                            <p class="text-[11px] text-slate-600 mb-1 flex items-start gap-1.5">
+                                <i class="ph-fill ph-package text-slate-400 mt-0.5 text-sm"></i>
+                                <span>${safeProduct}</span>
+                            </p>
+                            <p class="text-[11px] text-slate-500 mb-4 flex items-start gap-1.5 line-clamp-2">
+                                <i class="ph-fill ph-map-pin text-slate-400 mt-0.5 text-sm"></i>
+                                <span>${safeAddress}</span>
+                            </p>
+                            
+                            <div class="flex flex-col gap-2 mt-auto">
+                                ${safeDomain ? `
+                                <a href="https://${escapeMapHtml(safeDomain)}" target="_blank" rel="noopener noreferrer" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm">
+                                    <i class="ph-bold ph-globe text-sm text-blue-400"></i> Kunjungi Website (${escapeMapHtml(safeDomain)})
+                                </a>
+                                ` : ''}
+                                <div class="flex gap-2">
+                                    <button onclick="showRouteTo(${latNum}, ${lngNum})" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-md shadow-blue-200">
+                                        <i class="ph ph-navigation-arrow-fill text-sm"></i> Rute
+                                    </button>
+                                    ${safePhone ? `
+                                    <a href="https://wa.me/${safePhone}" target="_blank" rel="noopener noreferrer" class="flex-1 bg-[#25D366] hover:bg-[#1ebe57] text-white py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-md shadow-green-200">
+                                        <i class="ph-fill ph-whatsapp text-sm"></i> Chat
+                                    </a>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                const popup = new mapboxgl.Popup({ offset: 25, closeButton: true, closeOnClick: false }).setHTML(popupContent);
+                const marker = new mapboxgl.Marker({ color: markerColor })
+                    .setLngLat([lngNum, latNum])
+                    .setPopup(popup)
+                    .addTo(map);
+
+                activeMarkersData[loc.id] = marker;
+                
+                bounds.extend([lngNum, latNum]);
+                boundsHasPoints = true;
+            });
+
+            if (forceFitBounds && boundsHasPoints) {
+                map.fitBounds(bounds, { padding: 50, maxZoom: 12 });
+            }
+        }
+
+        function renderList(data) {
+            const listContainer = document.getElementById('locationList');
+            const emptyState = document.getElementById('emptyState');
+            
+            listContainer.innerHTML = '';
+            
+            if (data.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                
+                data.forEach(loc => {
+                    const latNum = Number(loc.lat);
+                    const lngNum = Number(loc.lng);
+                    if (!Number.isFinite(latNum) || !Number.isFinite(lngNum)) return;
+
+                    const card = document.createElement('div');
+                    card.className = "bg-white rounded-xl border border-slate-200 shadow-sm transition-all duration-200 cursor-pointer hover:shadow-md hover:border-blue-500 overflow-hidden group flex flex-col";
+                    
+                    const badgeClass = loc.type === 'umkm' ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700';
+                    const iconClass = loc.type === 'umkm' ? 'ph-storefront' : 'ph-airplane-tilt';
+                    const safeId = escapeMapHtml(loc.id);
+                    const safeName = escapeMapHtml(loc.name);
+                    const safeProduct = escapeMapHtml(loc.product);
+                    const safeAddress = escapeMapHtml(loc.address);
+                    const safeType = escapeMapHtml(loc.type === 'exportir' ? 'exportir' : 'umkm');
+                    const safeImage = sanitizeMapImageUrl(loc.image, loc.name);
+                    const safeDomain = sanitizeMapDomain(loc.domain);
+                    const safePhone = String(loc.phone || '').replace(/[^0-9]/g, '');
+
+                    let distanceBadge = '';
+                    if (loc.distance !== undefined) {
+                        distanceBadge = `
+                            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-slate-100 text-slate-700 ml-1">
+                                <i class="ph-bold ph-map-pin"></i> ${Number(loc.distance).toFixed(1)} km
+                            </span>
+                        `;
+                    }
+
+                    let tagsHtml = '';
+                    if (loc.tags) {
+                        tagsHtml = String(loc.tags).split(',').slice(0, 3).map(tag => 
+                            `<span class="bg-slate-100 text-slate-500 text-[9px] px-1.5 py-0.5 rounded font-medium">#${escapeMapHtml(tag.trim())}</span>`
+                        ).join(' ');
+                    }
+
+                    card.innerHTML = `
+                        <div class="flex h-28 relative" onclick="focusLocation('${safeId}')">
+                            <div class="w-24 h-full bg-slate-200 shrink-0">
+                                <img src="${safeImage}" alt="${safeName}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="p-3 flex-1 flex flex-col justify-between min-w-0">
+                                <div>
+                                    <div class="flex items-center justify-between gap-1.5 mb-1">
+                                        <h3 class="font-extrabold text-slate-800 text-sm leading-tight truncate group-hover:text-blue-600 transition-colors">${safeName}</h3>
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider ${badgeClass}">
+                                            <i class="ph-bold ${iconClass}"></i> ${safeType}
+                                        </span>
+                                        ${distanceBadge}
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 mt-1 truncate"><i class="ph-bold ph-package text-slate-400 mr-0.5"></i> ${safeProduct}</p>
+                                </div>
+                                <div class="flex flex-wrap gap-1 mt-1 overflow-hidden h-4">
+                                    ${tagsHtml}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 border-t border-slate-100 p-2.5 flex justify-between items-center gap-2">
+                             <p class="text-[10px] text-slate-500 truncate flex-1 pl-1" onclick="focusLocation('${safeId}')">
+                                <i class="ph-fill ph-map-pin text-slate-400 mr-1"></i> ${safeAddress}
+                             </p>
+                             <div class="flex gap-1.5 shrink-0">
+                                 ${safeDomain ? `
+                                 <a href="https://${escapeMapHtml(safeDomain)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-1.5 rounded-lg text-[10px] font-black flex items-center gap-1 transition-all shadow-sm" title="Kunjungi Website">
+                                     <i class="ph-bold ph-globe text-xs text-blue-400"></i> Web
+                                 </a>
+                                 ` : ''}
+                                 <button onclick="event.stopPropagation(); showRouteTo(${latNum}, ${lngNum})" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-[10px] font-black flex items-center gap-1 transition-all shadow-sm shadow-blue-100">
+                                     <i class="ph ph-navigation-arrow-fill text-xs"></i> Rute
+                                 </button>
+                                 ${safePhone ? `
+                                 <a href="https://wa.me/${safePhone}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="bg-[#25D366] hover:bg-[#1ebe57] text-white px-3 py-1.5 rounded-lg text-[10px] font-black flex items-center gap-1 transition-all shadow-sm">
+                                     <i class="ph-fill ph-whatsapp text-xs"></i> Chat
+                                 </a>` : ''}
+                             </div>
+                        </div>
+                    `;
+                    listContainer.appendChild(card);
+                });
+            }
+        }
+
+        function focusLocation(id) {
+            const marker = activeMarkersData[id];
+            if (marker) {
+                map.flyTo({
+                    center: marker.getLngLat(),
+                    zoom: 14,
+                    essential: true
+                });
+                marker.togglePopup();
+            }
+            if (window.innerWidth < 768) {
+               isMapView = false; 
+               toggleMobileView();
+            }
+        }
+
+        function closeRoutePanel() {
+            document.getElementById('route-info-panel').classList.add('hidden');
+            document.getElementById('minimized-route-btn').classList.add('hidden');
+            if (map.getSource('rute-pengantaran')) {
+                map.removeLayer('rute-utama-line');
+                map.removeLayer('rute-casing');
+                map.removeSource('rute-pengantaran');
+            }
+        }
+
+        function minimizeRoutePanel() {
+            document.getElementById('route-info-panel').classList.add('hidden');
+            document.getElementById('minimized-route-btn').classList.remove('hidden');
+        }
+
+        function restoreRoutePanel() {
+            document.getElementById('route-info-panel').classList.remove('hidden');
+            document.getElementById('minimized-route-btn').classList.add('hidden');
+        }
+
+        window.showRouteTo = async function(destLat, destLng) {
+            if (visitorLat === null || visitorLng === null) {
+                alert("Silakan atur titik awal terlebih dahulu (gunakan GPS atau pilih lokasi dari dropdown di atas).");
+                return;
+            }
+
+            const url = `https://api.mapbox.com/directions/v5/mapbox/driving-traffic/${visitorLng},${visitorLat};${destLng},${destLat}?steps=true&geometries=geojson&language=id&access_token=${MAPBOX_TOKEN}`;
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data.routes && data.routes.length > 0) {
+                    const ruteUtama = data.routes[0];
+                    
+                    document.getElementById('route-info-panel').classList.remove('hidden');
+                    document.getElementById('minimized-route-btn').classList.add('hidden');
+                    
+                    const jarakKm = (ruteUtama.distance / 1000).toFixed(1);
+                    const durasiMenit = Math.round(ruteUtama.duration / 60);
+                    
+                    document.getElementById('route-distance').innerText = `${jarakKm} km`;
+                    document.getElementById('route-duration').innerText = `${durasiMenit} mnt`;
+
+                    const kontainerInstruksi = document.getElementById('route-instructions');
+                    kontainerInstruksi.innerHTML = ''; 
+                    
+                    const langkahLangkah = ruteUtama.legs[0].steps;
+                    langkahLangkah.forEach((langkah, index) => {
+                        const elemenLangkah = document.createElement('div');
+                        elemenLangkah.className = 'p-2 bg-white/50 rounded border-l-2 border-blue-500 text-slate-600 flex justify-between items-center shadow-sm';
+                        elemenLangkah.innerHTML = `
+                            <span>${index + 1}. ${langkah.maneuver.instruction}</span>
+                            <span class="text-[10px] font-bold text-slate-400 whitespace-nowrap ml-2">${Math.round(langkah.distance)} m</span>
+                        `;
+                        kontainerInstruksi.appendChild(elemenLangkah);
+                    });
+
+                    gambarJalurPeta(ruteUtama.geometry);
+                    
+                    const bounds = new mapboxgl.LngLatBounds();
+                    bounds.extend([visitorLng, visitorLat]);
+                    bounds.extend([destLng, destLat]);
+                    
+                    const isMobile = window.innerWidth < 768;
+                    const paddingOpts = isMobile ? { top: 50, bottom: 50, left: 50, right: 50 } : { top: 60, bottom: 60, left: 420, right: 350 };
+                    
+                    map.fitBounds(bounds, { padding: paddingOpts });
+                } else {
+                    alert("Gagal menemukan rute lalu lintas di lokasi ini.");
+                }
+            } catch (error) {
+                console.error("Routing error:", error);
+                alert("Terjadi kesalahan saat menghitung rute.");
+            }
+        }
+
+        function gambarJalurPeta(geojsonGeometry) {
+            if (map.getSource('rute-pengantaran')) {
+                map.getSource('rute-pengantaran').setData({
+                    'type': 'Feature',
+                    'properties': {},
+                    'geometry': geojsonGeometry
+                });
+            } else {
+                map.addSource('rute-pengantaran', {
+                    'type': 'geojson',
+                    'data': {
+                        'type': 'Feature',
+                        'properties': {},
+                        'geometry': geojsonGeometry
+                    }
+                });
+
+                map.addLayer({
+                    'id': 'rute-casing',
+                    'type': 'line',
+                    'source': 'rute-pengantaran',
+                    'layout': { 'line-join': 'round', 'line-cap': 'round' },
+                    'paint': {
+                        'line-color': '#1e3a8a', 
+                        'line-width': 8,
+                        'line-opacity': 0.4
+                    }
+                });
+
+                map.addLayer({
+                    'id': 'rute-utama-line',
+                    'type': 'line',
+                    'source': 'rute-pengantaran',
+                    'layout': { 'line-join': 'round', 'line-cap': 'round' },
+                    'paint': {
+                        'line-color': '#2563eb', 
+                        'line-width': 5
+                    }
+                });
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            updateView(false);
+        });
+
+        const btnUmkm = document.getElementById('filterUMKM');
+        const btnExportir = document.getElementById('filterExportir');
+
+        btnUmkm.addEventListener('click', () => {
+            filters.umkm = !filters.umkm;
+            btnUmkm.classList.toggle('bg-blue-50', filters.umkm);
+            btnUmkm.classList.toggle('border-blue-500', filters.umkm);
+            btnUmkm.classList.toggle('text-blue-700', filters.umkm);
+            btnUmkm.classList.toggle('bg-slate-50', !filters.umkm);
+            btnUmkm.classList.toggle('border-slate-300', !filters.umkm);
+            btnUmkm.classList.toggle('text-slate-400', !filters.umkm);
+            updateView(true);
+        });
+
+        btnExportir.addEventListener('click', () => {
+            filters.exportir = !filters.exportir;
+            btnExportir.classList.toggle('bg-green-50', filters.exportir);
+            btnExportir.classList.toggle('border-green-500', filters.exportir);
+            btnExportir.classList.toggle('text-green-700', filters.exportir);
+            btnExportir.classList.toggle('bg-slate-50', !filters.exportir);
+            btnExportir.classList.toggle('border-slate-300', !filters.exportir);
+            btnExportir.classList.toggle('text-slate-400', !filters.exportir);
+            updateView(true);
+        });
+
+        document.getElementById('startLocationSelect').addEventListener('change', (e) => {
+            const locId = e.target.value;
+            const gpsText = document.getElementById('gps-status-text');
+            const btnGps = document.getElementById('btn-activate-gps');
+            
+            if (!locId) {
+                visitorLat = null;
+                visitorLng = null;
+                gpsText.innerText = "Titik Awal Belum Diatur";
+                gpsText.className = "font-bold text-blue-800";
+                if (visitorMarker) {
+                    visitorMarker.remove();
+                    visitorMarker = null;
+                }
+                document.getElementById('sorting-indicator').classList.add('hidden');
+                updateView(false);
+                closeRoutePanel();
+                return;
+            }
+
+            const selectedLoc = locations.find(l => l.id === locId);
+            if (selectedLoc) {
+                visitorLat = selectedLoc.lat;
+                visitorLng = selectedLoc.lng;
+                
+                gpsText.innerText = "Mulai dari: " + selectedLoc.name;
+                gpsText.className = "font-bold text-green-800";
+                
+                btnGps.innerHTML = "<i class='ph-bold ph-gps-fix mr-1'></i> Gunakan GPS";
+                btnGps.classList.remove('bg-green-600');
+                btnGps.classList.add('bg-blue-600');
+                
+                document.getElementById('sorting-indicator').classList.remove('hidden');
+
+                if (visitorMarker) {
+                    visitorMarker.remove();
+                }
+                visitorMarker = new mapboxgl.Marker({ color: '#ef4444' })
+                    .setLngLat([visitorLng, visitorLat])
+                    .setPopup(new mapboxgl.Popup({ offset: 25 }).setHTML("<div class='p-2 font-bold text-center text-xs'>Titik Awal: " + selectedLoc.name + "</div>"))
+                    .addTo(map);
+                
+                map.flyTo({ center: [visitorLng, visitorLat], zoom: 12 });
+                updateView(false); 
+                closeRoutePanel();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', initMap);
+    </script>
+</body>
+</html>
