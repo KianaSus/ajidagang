@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soto Banjar Mama Putri — Warisan Rempah Banjarmasin, Dikirim ke Seluruh Indonesia</title>
+  <meta name="description" content="Soto Banjar Mama Putri resep keluarga sejak 1987 dari Banjarmasin. Ayam kampung, 13 rempah utuh, halal MUI. Pesan segar atau frozen kirim seluruh Indonesia." />
+  <meta name="theme-color" content="#19120B" />
+
+  <!-- Editorial Typography: Cormorant Garamond (Display), Plus Jakarta Sans (UI), JetBrains Mono (Ledger/Prices) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F5EFE4',
+            sand: '#EAE0CE',
+            ivory: '#FCF9F2',
+            ulin: '#19120B',
+            'ulin-soft': '#241A11',
+            'ulin-border': '#38291C',
+            habang: '#9E2A1C',
+            'habang-dark': '#7C1E13',
+            kunyit: '#C68B2C',
+            'kunyit-light': '#E3B465',
+            janur: '#3F5234',
+            ink: '#21170E',
+            'ink-soft': '#5D4C3B',
+            'ink-faint': '#8C7965',
+            hairline: '#DFD2BC'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       SOTO BANJAR MAMA PUTRI — Editorial Craft Styles
+       Tactile paper grain, warm culinary photo grading, subtle
+       ketupat weave geometry, zero generic SaaS glass bloat.
+       ============================================================ */
+    :root {
+      --header-h: 76px;
+    }
+
+    html {
+      scroll-padding-top: calc(var(--header-h) + 18px);
+    }
+
+    body {
+      background-color: #F5EFE4;
+      color: #21170E;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle tactile paper texture overlay */
+    .paper-grain {
+      position: relative;
+    }
+    .paper-grain::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Traditional woven ketupat subtle background motif */
+    .ketupat-weave-light {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 2L54 28L28 54L2 28Z' fill='none' stroke='%239E2A1C' stroke-opacity='0.045' stroke-width='1'/%3E%3Cpath d='M28 13L43 28L28 43L13 28Z' fill='none' stroke='%23C68B2C' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+    }
+    .ketupat-weave-dark {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z' fill='none' stroke='%23E3B465' stroke-opacity='0.075' stroke-width='1'/%3E%3C/svg%3E");
+    }
+
+    /* Editorial warm culinary color-grading so all real photos share cohesive warmth */
+    .culinary-photo {
+      filter: contrast(1.06) saturate(1.08) sepia(0.08);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+    .group:hover .culinary-photo {
+      transform: scale(1.045);
+      filter: contrast(1.09) saturate(1.13) sepia(0.05);
+    }
+
+    /* Editorial reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s cubic-bezier(0.2, 0.65, 0.2, 1), transform 0.75s cubic-bezier(0.2, 0.65, 0.2, 1);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* Drawer & Modal smooth states */
+    .drawer-panel {
+      transform: translateX(102%);
+      transition: transform 0.42s cubic-bezier(0.32, 0.82, 0.28, 1);
+    }
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .modal-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      transform: translateY(18px) scale(0.985);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.show .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Accordion smooth expansion */
+    .acc-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* Toast animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes toastOut {
+      to { opacity: 0; transform: translateY(8px) scale(0.97); }
+    }
+    .toast-item {
+      animation: toastIn 0.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+    .toast-item.out {
+      animation: toastOut 0.26s ease forwards;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #EAE0CE; }
+    ::-webkit-scrollbar-thumb { background: #B8A48A; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8C7965; }
+
+    /* Form invalid state */
+    .field-invalid .field-input {
+      border-color: #9E2A1C !important;
+      box-shadow: 0 0 0 3px rgba(158, 42, 28, 0.12);
+    }
+    .field-invalid .field-err {
+      display: block !important;
+    }
+
+    /* Radio card active style */
+    .radio-card:has(input:checked) {
+      border-color: #9E2A1C;
+      background-color: #FFF8EE;
+      box-shadow: 0 0 0 1px #9E2A1C;
+    }
+  </style>
+</head>
+<body class="selection:bg-kunyit-light/40 selection:text-ink">
+
+  <!-- Skip Link -->
+  <a href="#menu" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-habang focus:text-ivory focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-semibold">
+    Langsung ke menu
+  </a>
+
+  <!-- ============================================================
+       TOP LEDGER BAR
+       ============================================================ -->
+  <div class="bg-ulin text-sand/90 border-b border-ulin-border text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[38px] py-1.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-kunyit-light flex-none"></span>
+        <p class="truncate" data-i18n="topbar.promo">
+          Gratis ongkir min. belanja <strong class="text-kunyit-light font-semibold">Rp250.000</strong> &middot; kode <strong class="font-mono text-kunyit-light tracking-wider">PUTRI20</strong> hemat 20%
+        </p>
+      </div>
+      <div class="flex items-center gap-4 flex-none">
+        <span class="hidden md:inline-flex items-center gap-1.5 text-sand/75">
+          <svg class="w-3.5 h-3.5 text-[#88A972]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span data-i18n="topbar.halal">Halal MUI &middot; Dapur Bersertifikat</span>
+        </span>
+        <div class="inline-flex items-center bg-ulin-soft border border-ulin-border rounded-full p-0.5" role="group" aria-label="Pilih bahasa">
+          <button type="button" data-lang="id" class="lang-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider bg-kunyit text-ulin transition">ID</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider text-sand/70 hover:text-ivory transition">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STICKY MASTHEAD HEADER
+       ============================================================ -->
+  <header id="siteHeader" class="sticky top-0 z-50 h-[76px] bg-parchment/90 backdrop-blur-md border-b border-hairline/80 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <!-- Brand Mark -->
+      <a href="#top" class="flex items-center gap-3 group flex-none" aria-label="Soto Banjar Mama Putri — Beranda">
+        <svg class="w-11 h-11 flex-none transition-transform duration-300 group-hover:scale-105" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#9E2A1C" stroke="#C68B2C" stroke-width="1.5"/>
+          <!-- Traditional ceramic soto bowl -->
+          <path d="M11 26.5C11 33.2 16.8 37.5 24 37.5C31.2 37.5 37 33.2 37 26.5H11Z" fill="#F5EFE4"/>
+          <path d="M10 25.5H38" stroke="#E3B465" stroke-width="2" stroke-linecap="round"/>
+          <!-- Rising spice aroma curves -->
+          <path d="M18 20.5C18 18.2 19.5 17.5 19.5 15.2M24 21C24 18.2 25.5 17.2 25.5 14.5M30 20.5C30 18.2 31.5 17.5 31.5 15.2" stroke="#E3B465" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <!-- Tiny Star Anise emblem -->
+          <circle cx="24" cy="10.2" r="1.4" fill="#F5EFE4"/>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-serif font-bold text-[1.35rem] leading-none tracking-tight text-ink">
+            Soto Banjar <em class="italic text-habang font-semibold">Mama Putri</em>
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-ink-faint font-semibold mt-1" data-i18n="brand.tag">
+            Warisan Rempah Banjarmasin &middot; 1987
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Navigasi utama">
+        <a href="#menu" class="px-3.5 py-2 rounded-full text-sm font-semibold text-ink-soft hover:text-ink hover:bg-sand/70 transition" data-i18n="nav.menu">Menu</a>
+        <a href="#paket" class="px-3.5 py-2 rounded-full text-sm font-semibold text-ink-soft hover:text-ink hover:bg-sand/70 transition" data-i18n="nav.paket">Paket Hemat</a>
+        <a href="#cerita" class="px-3.5 py-2 rounded-full text-sm font-semibold text-ink-soft hover:text-ink hover:bg-sand/70 transition" data-i18n="nav.cerita">Cerita &amp; Rempah</a>
+        <a href="#kirim" class="px-3.5 py-2 rounded-full text-sm font-semibold text-ink-soft hover:text-ink hover:bg-sand/70 transition" data-i18n="nav.kirim">Pengiriman</a>
+        <a href="#outlet" class="px-3.5 py-2 rounded-full text-sm font-semibold text-ink-soft hover:text-ink hover:bg-sand/70 transition" data-i18n="nav.outlet">Outlet</a>
+        <a href="#faq" class="px-3.5 py-2 rounded-full text-sm font-semibold text-ink-soft hover:text-ink hover:bg-sand/70 transition">FAQ</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2.5 flex-none">
+        <button id="cartBtn" type="button" class="relative inline-flex items-center gap-2 h-11 px-3.5 rounded-full bg-ivory border border-hairline text-ink hover:border-habang hover:text-habang transition shadow-sm" aria-label="Buka keranjang">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1.4"/><circle cx="19" cy="21" r="1.4"/>
+            <path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h9.2a2 2 0 0 0 2-1.6L22 7H6"/>
+          </svg>
+          <span id="headerCartTotal" class="hidden sm:inline font-mono text-xs font-semibold text-ink-soft">Rp0</span>
+          <span id="cartBadge" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1.5 rounded-full bg-habang text-ivory text-[11px] font-bold grid place-items-center border-2 border-parchment scale-0 transition-transform duration-200">0</span>
+        </button>
+
+        <a href="#menu" class="hidden sm:inline-flex items-center gap-2 h-11 px-5 rounded-full bg-habang hover:bg-habang-dark text-ivory text-sm font-bold tracking-wide transition shadow-sm">
+          <span data-i18n="nav.cta">Pesan Sekarang</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <button id="burgerBtn" type="button" class="lg:hidden w-11 h-11 rounded-full bg-ivory border border-hairline grid place-items-center text-ink hover:border-habang transition" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileNav" class="fixed inset-0 z-[100] pointer-events-none" aria-hidden="true">
+    <div id="mobileNavBackdrop" class="absolute inset-0 bg-ulin/60 backdrop-blur-xs opacity-0 transition-opacity duration-300"></div>
+    <div id="mobileNavPanel" class="absolute inset-y-0 left-0 w-[min(340px,86vw)] bg-parchment border-r border-hairline p-6 flex flex-col -translate-x-full transition-transform duration-300">
+      <div class="flex items-center justify-between pb-5 border-b border-hairline">
+        <span class="font-serif font-bold text-xl text-ink">Soto Banjar <em class="text-habang">Mama Putri</em></span>
+        <button id="mobileNavClose" type="button" class="w-9 h-9 rounded-full bg-ivory border border-hairline grid place-items-center text-ink" aria-label="Tutup menu">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav class="mt-4 flex flex-col">
+        <a href="#menu" class="mob-link py-3.5 border-b border-hairline/70 flex items-center justify-between font-serif text-2xl font-semibold text-ink"><span data-i18n="nav.menu">Menu</span><span class="font-mono text-xs text-ink-faint">01</span></a>
+        <a href="#paket" class="mob-link py-3.5 border-b border-hairline/70 flex items-center justify-between font-serif text-2xl font-semibold text-ink"><span data-i18n="nav.paket">Paket Hemat</span><span class="font-mono text-xs text-ink-faint">02</span></a>
+        <a href="#cerita" class="mob-link py-3.5 border-b border-hairline/70 flex items-center justify-between font-serif text-2xl font-semibold text-ink"><span data-i18n="nav.cerita">Cerita &amp; Rempah</span><span class="font-mono text-xs text-ink-faint">03</span></a>
+        <a href="#kirim" class="mob-link py-3.5 border-b border-hairline/70 flex items-center justify-between font-serif text-2xl font-semibold text-ink"><span data-i18n="nav.kirim">Pengiriman</span><span class="font-mono text-xs text-ink-faint">04</span></a>
+        <a href="#outlet" class="mob-link py-3.5 border-b border-hairline/70 flex items-center justify-between font-serif text-2xl font-semibold text-ink"><span data-i18n="nav.outlet">Outlet</span><span class="font-mono text-xs text-ink-faint">05</span></a>
+        <a href="#faq" class="mob-link py-3.5 border-b border-hairline/70 flex items-center justify-between font-serif text-2xl font-semibold text-ink"><span>FAQ</span><span class="font-mono text-xs text-ink-faint">06</span></a>
+      </nav>
+      <div class="mt-auto pt-6 space-y-2.5">
+        <a href="#menu" class="mob-link w-full inline-flex items-center justify-center py-3 rounded-full bg-habang text-ivory font-bold text-sm" data-i18n="nav.cta">Pesan Sekarang</a>
+        <a href="https://wa.me/628112000369" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center py-3 rounded-full border border-ink/20 text-ink font-semibold text-sm">WhatsApp: 0811-2000-369</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HERO — EDITORIAL ASYMMETRIC SPLIT (ZERO HUMANS, PURE CULINARY)
+       ============================================================ -->
+  <section id="top" class="relative bg-ulin text-parchment ketupat-weave-dark overflow-hidden paper-grain">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-6 space-y-7 relative z-10">
+          <div class="inline-flex items-center gap-3">
+            <span class="h-[1px] w-8 bg-kunyit-light"></span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-kunyit-light" data-i18n="hero.kicker">
+              Resep Keluarga Sejak 1987 &middot; Banjarmasin
+            </span>
+          </div>
+
+          <h1 class="font-serif font-semibold text-[2.8rem] sm:text-[3.6rem] lg:text-[4.3rem] leading-[1.03] tracking-tight text-ivory" data-i18n="hero.title">
+            Kuah rempah <em class="italic font-normal text-kunyit-light">warisan Mama Putri</em>, hangat hingga ke meja makan.
+          </h1>
+
+          <p class="text-sand/85 text-base sm:text-lg leading-relaxed max-w-xl" data-i18n="hero.sub">
+            Disangrai setiap subuh dari 13 rempah utuh — kayu manis, cengkih, bunga lawang, dan kapulaga — berpadu kaldu ayam kampung rebusan 6 jam, ketupat janur, perkedel, dan sambal habang. Tanpa pengawet, halal MUI.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#menu" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-habang hover:bg-habang-dark text-ivory font-bold text-sm sm:text-base transition shadow-lg shadow-black/30">
+              <span data-i18n="hero.cta1">Pesan Sekarang</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#kirim" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-sand/30 hover:border-kunyit-light text-parchment hover:text-kunyit-light font-semibold text-sm sm:text-base transition" data-i18n="hero.cta2">
+              Cek Ongkir Kotamu
+            </a>
+          </div>
+
+          <!-- Authentic Kitchen Ledger Specs -->
+          <div class="pt-6 mt-2 border-t border-ulin-border grid grid-cols-3 gap-4 max-w-lg">
+            <div>
+              <span class="block font-mono text-kunyit-light text-sm sm:text-base font-semibold">06 JAM</span>
+              <span class="text-xs text-sand/70" data-i18n="hero.spec1">Rebusan kaldu ayam kampung</span>
+            </div>
+            <div class="border-l border-ulin-border pl-4">
+              <span class="block font-mono text-kunyit-light text-sm sm:text-base font-semibold">13 REMPAH</span>
+              <span class="text-xs text-sand/70" data-i18n="hero.spec2">Utuh sangrai harian</span>
+            </div>
+            <div class="border-l border-ulin-border pl-4">
+              <span class="block font-mono text-kunyit-light text-sm sm:text-base font-semibold">30 HARI</span>
+              <span class="text-xs text-sand/70" data-i18n="hero.spec3">Tahan beku vacuum</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Art-Directed Culinary Still-Life Composition (NO HUMANS) -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-2xl p-2.5 sm:p-3.5 bg-ulin-soft border border-kunyit/30 shadow-2xl shadow-black/60">
+            <!-- Main Real Soto Banjar Photograph -->
+            <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-ulin group">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Soto_Banjar.JPG?width=1400"
+                alt="Semangkuk Soto Banjar Mama Putri dengan kuah rempah bening keemasan, ketupat, soun, telur rebus, perkedel kentang, seledri, dan taburan bawang goreng"
+                class="w-full h-full object-cover culinary-photo"
+                onerror="this.onerror=null;this.src='https://placehold.co/1200x900/241A11/E3B465?text=Soto+Banjar+Mama+Putri';"
+              />
+              <!-- Warm subtle culinary vignette -->
+              <div class="absolute inset-0 bg-gradient-to-t from-ulin/75 via-transparent to-ulin/15 pointer-events-none"></div>
+
+              <!-- Editorial Caption Stamp inside frame -->
+              <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-3">
+                <div class="bg-ulin/85 backdrop-blur-sm border border-kunyit/30 rounded-xl px-3.5 py-2.5">
+                  <span class="block font-mono text-[10px] uppercase tracking-[0.18em] text-kunyit-light" data-i18n="hero.plateLabel">Sajian Ikonik &middot; Porsi Komplit</span>
+                  <span class="font-serif text-lg sm:text-xl text-ivory leading-tight" data-i18n="hero.plateName">Soto Banjar Ayam Kampung</span>
+                </div>
+                <div class="hidden sm:flex flex-col items-end bg-ulin/85 backdrop-blur-sm border border-kunyit/30 rounded-xl px-3.5 py-2.5">
+                  <div class="flex items-center gap-1 text-kunyit-light">
+                    <span class="font-serif text-xl font-bold leading-none text-ivory">4,9</span>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                  </div>
+                  <span class="text-[11px] text-sand/75 mt-0.5" data-i18n="hero.rating">2.300+ ulasan</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Secondary Macro Spice Strip below hero photo -->
+            <div class="mt-3 grid grid-cols-12 gap-3 items-center">
+              <div class="col-span-4 sm:col-span-3 aspect-[4/3] rounded-lg overflow-hidden border border-ulin-border">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Star_anise.jpg?width=600"
+                  alt="Bunga lawang pekak dan kayu manis utuh bahan kuah Soto Banjar Mama Putri"
+                  class="w-full h-full object-cover culinary-photo"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='https://placehold.co/400x300/241A11/E3B465?text=Rempah+Utuh';"
+                />
+              </div>
+              <div class="col-span-8 sm:col-span-9 pl-1">
+                <span class="block font-mono text-[10px] uppercase tracking-[0.18em] text-kunyit-light" data-i18n="hero.aromaKicker">Catatan Aroma Kuah</span>
+                <p class="text-xs sm:text-sm text-sand/85 leading-snug mt-0.5" data-i18n="hero.aromaText">
+                  Hangat kayu manis &amp; pekak yang lembut, gurih bening kaldu ayam kampung, segar perasan jeruk nipis.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CULINARY CRAFT LEDGER STRIP (4 PILLARS)
+       ============================================================ -->
+  <section class="bg-sand border-y border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+        <div class="py-6 sm:px-6 first:pl-0 flex items-start gap-3.5">
+          <span class="font-mono text-xs font-semibold text-habang pt-0.5">01</span>
+          <div>
+            <h2 class="font-bold text-sm text-ink" data-i18n="feat.1t">Halal MUI &amp; Higienis</h2>
+            <p class="text-xs text-ink-soft mt-1 leading-relaxed" data-i18n="feat.1d">Tersertifikasi Halal MUI, tanpa MSG berlebih, dapur standar keamanan pangan.</p>
+          </div>
+        </div>
+        <div class="py-6 sm:px-6 flex items-start gap-3.5">
+          <span class="font-mono text-xs font-semibold text-habang pt-0.5">02</span>
+          <div>
+            <h2 class="font-bold text-sm text-ink" data-i18n="feat.2t">Dimasak Segar Tiap Pagi</h2>
+            <p class="text-xs text-ink-soft mt-1 leading-relaxed" data-i18n="feat.2d">Kaldu direbus perlahan 6 jam sejak subuh, tanpa bahan pengawet.</p>
+          </div>
+        </div>
+        <div class="py-6 sm:px-6 flex items-start gap-3.5">
+          <span class="font-mono text-xs font-semibold text-habang pt-0.5">03</span>
+          <div>
+            <h2 class="font-bold text-sm text-ink" data-i18n="feat.3t">Kirim Seluruh Indonesia</h2>
+            <p class="text-xs text-ink-soft mt-1 leading-relaxed" data-i18n="feat.3d">Same-day Jabodetabek &amp; Banjarmasin, kargo dingin &amp; udara ke seluruh pulau.</p>
+          </div>
+        </div>
+        <div class="py-6 sm:px-6 last:pr-0 flex items-start gap-3.5">
+          <span class="font-mono text-xs font-semibold text-habang pt-0.5">04</span>
+          <div>
+            <h2 class="font-bold text-sm text-ink" data-i18n="feat.4t">Kemasan Vacuum Beku</h2>
+            <p class="text-xs text-ink-soft mt-1 leading-relaxed" data-i18n="feat.4d">Kuah, suwiran ayam, dan ketupat terpisah vakum — tahan 30 hari di freezer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MENU KAMI — CURATED CATALOG
+       ============================================================ -->
+  <section id="menu" class="py-16 sm:py-24 ketupat-weave-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2.5 mb-3">
+            <span class="h-[1.5px] w-6 bg-habang"></span>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-habang font-semibold" data-i18n="menu.kicker">Daftar Sajian</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink leading-[1.08]" data-i18n="menu.title">
+            Pilih semangkuk <em class="italic text-habang font-normal">kehangatan</em>
+          </h2>
+          <p class="text-ink-soft mt-3 text-base leading-relaxed" data-i18n="menu.lead">
+            Setiap porsi diracik segar saat pesanan masuk. Pilih mangkuk klasik, pelengkap renyah, hingga kemasan beku untuk stok di rumah.
+          </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full lg:w-72 flex-none">
+          <svg class="w-4 h-4 text-ink-faint absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="menuSearch" type="search" placeholder="Cari menu, mis. daging, frozen…" data-i18n-ph="menu.search" aria-label="Cari menu"
+            class="w-full h-11 pl-10 pr-4 rounded-full bg-ivory border border-hairline text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-kunyit transition" />
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="menuTabs" class="flex flex-wrap gap-2 mb-8 reveal" role="tablist" aria-label="Kategori menu"></div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+      <p class="mt-8 text-xs text-ink-faint flex items-center gap-2">
+        <svg class="w-4 h-4 text-kunyit flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span data-i18n="menu.note">Harga belum termasuk ongkir. Konfirmasi pengiriman same-day sebelum pukul 15.00 WIB.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAKET HEMAT KELUARGA — EDITORIAL SPREAD
+       ============================================================ -->
+  <section id="paket" class="py-16 sm:py-24 bg-ulin text-parchment ketupat-weave-dark paper-grain">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+        <!-- Visual Spread (Real Banjarmasin Soto Feast, No Humans) -->
+        <div class="lg:col-span-6 reveal">
+          <div class="relative rounded-2xl p-3 bg-ulin-soft border border-kunyit/30">
+            <div class="relative aspect-[16/11] rounded-xl overflow-hidden group">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Soto_Banjar_Bang_Amat.jpg?width=1200"
+                alt="Hidangan Paket Keluarga Soto Banjar Mama Putri lengkap dengan kuah, ketupat, perkedel, dan pelengkap"
+                class="w-full h-full object-cover culinary-photo"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/1000x700/241A11/E3B465?text=Paket+Keluarga+Mama+Putri';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-ulin/80 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 bg-ulin/90 border border-kunyit/40 rounded-xl px-4 py-3 backdrop-blur-sm">
+                <span class="block font-mono text-[10px] uppercase tracking-[0.18em] text-sand/70" data-i18n="paket.float">Paket Keluarga &middot; 4 Porsi</span>
+                <div class="flex items-baseline gap-2.5 mt-0.5">
+                  <span class="font-mono text-2xl font-bold text-kunyit-light">Rp199.000</span>
+                  <span class="font-mono text-xs text-sand/50 line-through">Rp244.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy & Printed Menu Slip -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div class="inline-flex items-center gap-2.5">
+            <span class="h-[1.5px] w-6 bg-kunyit-light"></span>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-kunyit-light font-semibold" data-i18n="paket.kicker">Paket Hemat Keluarga</span>
+          </div>
+
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ivory leading-[1.08]" data-i18n="paket.title">
+            Satu meja, <em class="italic font-normal text-kunyit-light">empat mangkuk hangat</em> untuk berbagi.
+          </h2>
+
+          <p class="text-sand/80 text-base leading-relaxed" data-i18n="paket.sub">
+            Diracik lengkap dalam satu hantaran rapi: 4 porsi Soto Banjar Ayam Kampung, 4 ketupat janur, 4 perkedel kentang, sambal habang khas Banjar, dan 4 es teh manis.
+          </p>
+
+          <!-- Printed Slip Card -->
+          <div class="rounded-xl bg-ulin-soft border border-ulin-border p-5 space-y-3">
+            <div class="flex items-center justify-between pb-2.5 border-b border-dashed border-ulin-border">
+              <span class="font-mono text-xs uppercase tracking-widest text-kunyit-light" data-i18n="paket.slipTitle">Rincian Isi Kotak</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-janur/40 border border-[#739360]/50 text-[#CFE5BE] font-mono text-[11px] font-semibold" data-i18n="paket.save">Hemat 18%</span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-sand/90">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-kunyit-light mt-0.5 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+                <span data-i18n="paket.l1">4&times; Soto Banjar Ayam Kampung + telur rebus &amp; soun</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-kunyit-light mt-0.5 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+                <span data-i18n="paket.l2">4&times; Ketupat janur, 4&times; Perkedel kentang, &amp; Sambal habang</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-kunyit-light mt-0.5 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+                <span data-i18n="paket.l3">4&times; Es Teh Manis + jeruk nipis segar &amp; bawang goreng</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button type="button" data-add="paket-keluarga" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-kunyit hover:bg-kunyit-light text-ulin font-bold text-sm transition shadow-lg">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.4"/><circle cx="19" cy="21" r="1.4"/><path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h9.2a2 2 0 0 0 2-1.6L22 7H6"/></svg>
+              <span data-i18n="paket.cta">Tambah Paket Keluarga</span>
+            </button>
+            <a href="#menu" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-sand/30 hover:border-kunyit-light text-parchment hover:text-kunyit-light font-semibold text-sm transition" data-i18n="paket.cta2">
+              Lihat Semua Paket
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CERITA KAMI & APOTEK 13 REMPAH (STRICTLY ZERO HUMANS)
+       ============================================================ -->
+  <section id="cerita" class="py-16 sm:py-24 bg-parchment">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Still-life Spice & Heritage Photo Collage (NO HUMANS!) -->
+        <div class="lg:col-span-6 reveal">
+          <div class="relative">
+            <!-- Primary Still-life Indonesian Spices Photo -->
+            <div class="rounded-2xl overflow-hidden border border-hairline shadow-xl bg-ivory p-2.5">
+              <div class="aspect-[4/3] rounded-xl overflow-hidden group">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Ragam_Rempah_dan_Bumbu_Dapur.jpg?width=1200"
+                  alt="Ragam rempah utuh khas Indonesia: kayu manis, bunga lawang pekak, cengkih, kapulaga, pala, bawang merah, serai, dan jeruk nipis"
+                  class="w-full h-full object-cover culinary-photo"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1000x750/EAE0CE/21170E?text=13+Rempah+Utuh+Mama+Putri';"
+                />
+              </div>
+            </div>
+
+            <!-- Editorial Quote Card (No human photo, pure heritage typography) -->
+            <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-7 sm:-right-4 max-w-sm bg-ulin text-ivory rounded-2xl p-5 border border-kunyit/40 shadow-xl">
+              <p class="font-serif italic text-lg leading-snug text-parchment" data-i18n="story.quote">
+                &ldquo;Soto Banjar bukan sekadar kuah hangat &mdash; ia adalah doa dan rasa pulang yang dijaga lewat rempah utuh.&rdquo;
+              </p>
+              <span class="block mt-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-kunyit-light" data-i18n="story.quoteBy">
+                Mama Putri &middot; Pendiri, Banjarmasin 1987
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story Copy -->
+        <div class="lg:col-span-6 space-y-5 lg:pl-6 reveal">
+          <div class="inline-flex items-center gap-2.5">
+            <span class="h-[1.5px] w-6 bg-habang"></span>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-habang font-semibold" data-i18n="story.kicker">Cerita Dapur Kami</span>
+          </div>
+
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink leading-[1.08]" data-i18n="story.title">
+            Rempah Banua yang ikut <em class="italic font-normal text-habang">merantau</em>
+          </h2>
+
+          <p class="text-ink-soft leading-relaxed" data-i18n="story.p1">
+            Semuanya bermula dari dapur kecil di tepi Sungai Martapura, Banjarmasin. <strong class="text-ink">Mama Putri</strong> meracik kuah soto warisan keluarganya &mdash; bening keemasan, harum kayu manis, pekak, dan kapulaga yang lembut di tenggorokan.
+          </p>
+          <p class="text-ink-soft leading-relaxed" data-i18n="story.p2">
+            Kini resep yang sama kami hadirkan di <strong class="text-ink">12 kota di Indonesia</strong> serta layanan kirim beku vakum, agar perantau Banjar &mdash; dan setiap pencinta kuliner Nusantara &mdash; dapat menikmati hangatnya rasa kampung halaman kapan saja.
+          </p>
+          <p class="text-ink-soft leading-relaxed" data-i18n="story.p3">
+            Kami menolak jalan pintas: rempah disangrai utuh setiap pagi, kaldu ayam kampung direbus 6 jam dengan api kecil, sambal habang ditumbuk halus, dan ketupat dianyam dari janur segar.
+          </p>
+
+          <!-- Heritage Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-hairline">
+            <div>
+              <span class="block font-serif text-3xl sm:text-4xl font-bold text-habang leading-none">39</span>
+              <span class="block text-xs text-ink-faint font-semibold mt-1.5" data-i18n="story.s1">Tahun resep terjaga</span>
+            </div>
+            <div>
+              <span class="block font-serif text-3xl sm:text-4xl font-bold text-habang leading-none">12</span>
+              <span class="block text-xs text-ink-faint font-semibold mt-1.5" data-i18n="story.s2">Kota &amp; outlet</span>
+            </div>
+            <div>
+              <span class="block font-serif text-3xl sm:text-4xl font-bold text-habang leading-none">58rb+</span>
+              <span class="block text-xs text-ink-faint font-semibold mt-1.5" data-i18n="story.s3">Mangkuk terkirim</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           APOTEK REMPAH & 4 TAHAP DAPUR (TANGIBLE SENSORY DETAIL)
+           ============================================================ -->
+      <div class="mt-20 sm:mt-28 pt-14 border-t border-hairline">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-habang font-semibold" data-i18n="proc.kicker">Dapur Mama Putri</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-2" data-i18n="proc.title">
+            Tiga belas rempah, <em class="italic font-normal text-habang">satu kesabaran</em>
+          </h3>
+          <p class="text-sm sm:text-base text-ink-soft mt-2.5" data-i18n="proc.lead">
+            Rasa warisan tidak lahir dari bumbu instan &mdash; setiap tahapan dimasak perlahan mengikuti catatan dapur 1987.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Step 01 -->
+          <div class="reveal bg-ivory border border-hairline rounded-2xl p-6 flex flex-col justify-between hover:border-kunyit transition">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-sand text-habang">01 &middot; 04:00</span>
+                <!-- Custom Botanical Star Anise SVG -->
+                <svg class="w-7 h-7 text-kunyit" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <path d="M16 4l2.2 8.2L26 9.5l-6.2 5.8L27 20l-8.4-.4L16 28l-2.6-8.4L5 20l7.2-4.7L6 9.5l7.8 2.7z" stroke-linejoin="round"/>
+                  <circle cx="16" cy="16" r="2.2"/>
+                </svg>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-ink" data-i18n="proc.1t">Sangrai Rempah Utuh</h4>
+              <p class="text-sm text-ink-soft mt-2 leading-relaxed" data-i18n="proc.1d">Kayu manis, bunga lawang, cengkih, pala, dan kapulaga disangrai kering hingga minyak atsirinya keluar wangi.</p>
+            </div>
+            <span class="mt-5 pt-3 border-t border-dashed border-hairline font-mono text-[11px] text-ink-faint" data-i18n="proc.1m">Kayu Manis &middot; Pekak &middot; Cengkih</span>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="reveal bg-ivory border border-hairline rounded-2xl p-6 flex flex-col justify-between hover:border-kunyit transition">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-sand text-habang">02 &middot; 05:00</span>
+                <svg class="w-7 h-7 text-kunyit" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <path d="M6 15h20v6a7 7 0 0 1-7 7h-6a7 7 0 0 1-7-7v-6z"/>
+                  <path d="M4 15h24M11 10c0-2 1.2-2.5 1.2-4.2M16 10c0-2 1.2-2.5 1.2-4.2M21 10c0-2 1.2-2.5 1.2-4.2"/>
+                </svg>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-ink" data-i18n="proc.2t">Rebus Kaldu 6 Jam</h4>
+              <p class="text-sm text-ink-soft mt-2 leading-relaxed" data-i18n="proc.2d">Tulang ayam kampung dan daging sapi direbus perlahan bersama kantung rempah hingga bening keemasan.</p>
+            </div>
+            <span class="mt-5 pt-3 border-t border-dashed border-hairline font-mono text-[11px] text-ink-faint" data-i18n="proc.2m">Api Kecil &middot; Tanpa Pengawet</span>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="reveal bg-ivory border border-hairline rounded-2xl p-6 flex flex-col justify-between hover:border-kunyit transition">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-sand text-habang">03 &middot; SAJI</span>
+                <svg class="w-7 h-7 text-kunyit" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+                  <path d="M16 4L28 16L16 28L4 16Z"/>
+                  <path d="M10 10L22 22M22 10L10 22"/>
+                </svg>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-ink" data-i18n="proc.3t">Racik Per Mangkuk</h4>
+              <p class="text-sm text-ink-soft mt-2 leading-relaxed" data-i18n="proc.3d">Ketupat janur, soun, telur rebus, perkedel, suwiran ayam kampung, dan bawang goreng ditata segar saat dipesan.</p>
+            </div>
+            <span class="mt-5 pt-3 border-t border-dashed border-hairline font-mono text-[11px] text-ink-faint" data-i18n="proc.3m">Ketupat Janur &middot; Sambal Habang</span>
+          </div>
+
+          <!-- Step 04 -->
+          <div class="reveal bg-ivory border border-hairline rounded-2xl p-6 flex flex-col justify-between hover:border-kunyit transition">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-sand text-habang">04 &middot; KIRIM</span>
+                <svg class="w-7 h-7 text-kunyit" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <path d="M16 4v24M5.6 10l20.8 12M26.4 10L5.6 22"/>
+                  <circle cx="16" cy="16" r="3"/>
+                </svg>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-ink" data-i18n="proc.4t">Kemas Vacuum &amp; Ice Gel</h4>
+              <p class="text-sm text-ink-soft mt-2 leading-relaxed" data-i18n="proc.4d">Untuk pengiriman luar kota, kuah dan isian disegel vakum food-grade plus insulasi termal dan ice gel.</p>
+            </div>
+            <span class="mt-5 pt-3 border-t border-dashed border-hairline font-mono text-[11px] text-ink-faint" data-i18n="proc.4m">Tahan 30 Hari di Freezer</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PENGIRIMAN INDONESIA + ESTIMATOR ONGKIR INTERAKTIF
+       ============================================================ -->
+  <section id="kirim" class="py-16 sm:py-24 bg-ulin text-parchment ketupat-weave-dark paper-grain">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-12 reveal">
+        <div class="inline-flex items-center gap-2.5 mb-3">
+          <span class="h-[1.5px] w-6 bg-kunyit-light"></span>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-kunyit-light font-semibold" data-i18n="ship.kicker">Pengiriman Nusantara</span>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ivory leading-[1.08]" data-i18n="ship.title">
+          Dari Banjarmasin, <em class="italic font-normal text-kunyit-light">ke seluruh Indonesia</em>
+        </h2>
+        <p class="text-sand/80 mt-3 text-base leading-relaxed" data-i18n="ship.lead">
+          Cek estimasi ongkir ke kota Anda secara langsung. Pesanan beku dikemas berinsulasi dan ice gel agar kuah tetap dingin sampai tujuan.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Zone Info & Table -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-ulin-soft border border-ulin-border hover:border-kunyit/40 transition">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-kunyit-light" data-i18n="ship.c1e">0–1 Hari &middot; Mulai Rp15.000</span>
+              <h3 class="font-bold text-ivory mt-1.5" data-i18n="ship.c1t">Jabodetabek &amp; Banjarmasin</h3>
+              <p class="text-xs text-sand/75 mt-1.5 leading-relaxed" data-i18n="ship.c1d">Pesan sebelum 15.00 WIB/WITA, tiba segar same-day atau esok pagi.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-ulin-soft border border-ulin-border hover:border-kunyit/40 transition">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-kunyit-light" data-i18n="ship.c2e">1–3 Hari &middot; Mulai Rp18.000</span>
+              <h3 class="font-bold text-ivory mt-1.5" data-i18n="ship.c2t">Pulau Jawa — Reguler &amp; Kargo</h3>
+              <p class="text-xs text-sand/75 mt-1.5 leading-relaxed" data-i18n="ship.c2d">Bandung, Semarang, Yogyakarta, Malang, hingga Surabaya.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-ulin-soft border border-ulin-border hover:border-kunyit/40 transition">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-kunyit-light" data-i18n="ship.c3e">1–3 Hari &middot; Mulai Rp18.000</span>
+              <h3 class="font-bold text-ivory mt-1.5" data-i18n="ship.c3t">Kalimantan — Kargo Cepat</h3>
+              <p class="text-xs text-sand/75 mt-1.5 leading-relaxed" data-i18n="ship.c3d">Balikpapan, Samarinda, Banjarbaru, Palangkaraya, Pontianak.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-ulin-soft border border-ulin-border hover:border-kunyit/40 transition">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-kunyit-light" data-i18n="ship.c4e">2–5 Hari &middot; Mulai Rp26.000</span>
+              <h3 class="font-bold text-ivory mt-1.5" data-i18n="ship.c4t">Sumatra, Bali, Sulawesi &amp; Timur</h3>
+              <p class="text-xs text-sand/75 mt-1.5 leading-relaxed" data-i18n="ship.c4d">Medan, Palembang, Denpasar, Makassar, Manado hingga Jayapura.</p>
+            </div>
+          </div>
+
+          <!-- Zone Rate Table -->
+          <div class="rounded-2xl border border-ulin-border bg-ulin-soft overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm min-w-[540px]">
+                <thead>
+                  <tr class="border-b border-ulin-border bg-kunyit/10 font-mono text-[11px] uppercase tracking-wider text-kunyit-light">
+                    <th class="py-3.5 px-4" data-i18n="ship.th1">Zona</th>
+                    <th class="py-3.5 px-4" data-i18n="ship.th2">Contoh Kota</th>
+                    <th class="py-3.5 px-4" data-i18n="ship.th3">Estimasi</th>
+                    <th class="py-3.5 px-4 text-right" data-i18n="ship.th4">Mulai dari</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-ulin-border/70 text-sand/85 text-xs sm:text-sm">
+                  <tr><td class="py-3 px-4 font-semibold text-ivory" data-i18n="ship.z1a">Jabodetabek</td><td class="py-3 px-4">Jakarta, Bogor, Depok, Tangerang, Bekasi</td><td class="py-3 px-4 font-mono text-xs" data-i18n="ship.z1c">0–1 hari</td><td class="py-3 px-4 font-mono text-right text-kunyit-light">Rp15.000</td></tr>
+                  <tr><td class="py-3 px-4 font-semibold text-ivory">Kalimantan</td><td class="py-3 px-4">Banjarmasin, Balikpapan, Samarinda, Pontianak</td><td class="py-3 px-4 font-mono text-xs" data-i18n="ship.z3c">1–3 hari</td><td class="py-3 px-4 font-mono text-right text-kunyit-light">Rp18.000</td></tr>
+                  <tr><td class="py-3 px-4 font-semibold text-ivory" data-i18n="ship.z2a">Jawa</td><td class="py-3 px-4">Bandung, Semarang, Yogyakarta, Surabaya</td><td class="py-3 px-4 font-mono text-xs" data-i18n="ship.z2c">1–3 hari</td><td class="py-3 px-4 font-mono text-right text-kunyit-light">Rp18.000</td></tr>
+                  <tr><td class="py-3 px-4 font-semibold text-ivory">Bali &amp; Sulawesi</td><td class="py-3 px-4">Denpasar, Makassar, Manado</td><td class="py-3 px-4 font-mono text-xs" data-i18n="ship.z5c">2–4 hari</td><td class="py-3 px-4 font-mono text-right text-kunyit-light">Rp25.000</td></tr>
+                  <tr><td class="py-3 px-4 font-semibold text-ivory">Sumatra</td><td class="py-3 px-4">Medan, Palembang, Padang, Lampung</td><td class="py-3 px-4 font-mono text-xs" data-i18n="ship.z4c">2–4 hari</td><td class="py-3 px-4 font-mono text-right text-kunyit-light">Rp26.000</td></tr>
+                  <tr><td class="py-3 px-4 font-semibold text-ivory" data-i18n="ship.z6a">Indonesia Timur</td><td class="py-3 px-4">Ambon, Kupang, Ternate, Jayapura</td><td class="py-3 px-4 font-mono text-xs" data-i18n="ship.z6c">3–6 hari</td><td class="py-3 px-4 font-mono text-right text-kunyit-light">Rp35.000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="px-4 py-3 border-t border-ulin-border text-xs text-sand/70 flex items-start gap-2">
+              <svg class="w-4 h-4 text-kunyit-light flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <span data-i18n="ship.zoneNote">Tarif final dihitung otomatis saat checkout. Pesanan beku termasuk kemasan termal &amp; ice gel Rp5.000.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Shipping Estimator Card -->
+        <div class="lg:col-span-5 reveal">
+          <div class="bg-ivory text-ink rounded-2xl p-6 sm:p-7 border border-hairline shadow-2xl">
+            <h3 class="font-serif text-2xl font-bold text-ink" data-i18n="est.title">Cek Ongkir ke Kotamu</h3>
+            <p class="text-xs text-ink-soft mt-1 mb-5" data-i18n="est.sub">Simulasi cepat &mdash; kota pilihan otomatis tersimpan untuk checkout.</p>
+
+            <div class="space-y-4">
+              <div id="estProvWrap">
+                <label for="estProvince" class="block text-xs font-bold text-ink-soft mb-1.5" data-i18n="est.province">Provinsi tujuan <span class="text-habang">*</span></label>
+                <select id="estProvince" class="field-input w-full h-11 px-3.5 rounded-xl bg-white border border-hairline text-sm text-ink focus:outline-none focus:border-kunyit">
+                  <option value="" data-i18n="est.choose">&mdash; Pilih provinsi &mdash;</option>
+                </select>
+                <span class="field-err hidden text-xs text-habang font-semibold mt-1" data-i18n="est.errProv">Mohon pilih provinsi tujuan.</span>
+              </div>
+
+              <div>
+                <label for="estCity" class="block text-xs font-bold text-ink-soft mb-1.5" data-i18n="est.city">Kota / kabupaten</label>
+                <select id="estCity" disabled class="w-full h-11 px-3.5 rounded-xl bg-white border border-hairline text-sm text-ink disabled:opacity-60 focus:outline-none focus:border-kunyit">
+                  <option value="" data-i18n="est.chooseCity">&mdash; Pilih provinsi dulu &mdash;</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="estQty" class="block text-xs font-bold text-ink-soft mb-1.5" data-i18n="est.qty">Jumlah paket</label>
+                  <select id="estQty" class="w-full h-11 px-3 rounded-xl bg-white border border-hairline text-sm text-ink focus:outline-none focus:border-kunyit">
+                    <option value="1">1 paket</option>
+                    <option value="2">2 paket</option>
+                    <option value="3">3 paket</option>
+                    <option value="4">4 paket</option>
+                    <option value="6">6 paket</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="estMethod" class="block text-xs font-bold text-ink-soft mb-1.5" data-i18n="est.method">Layanan</label>
+                  <select id="estMethod" class="w-full h-11 px-3 rounded-xl bg-white border border-hairline text-sm text-ink focus:outline-none focus:border-kunyit">
+                    <option value="regular" data-i18n="est.regular">Reguler</option>
+                    <option value="cargo" data-i18n="est.cargo">Kargo Beku</option>
+                    <option value="express" data-i18n="est.express">Ekspres Udara</option>
+                  </select>
+                </div>
+              </div>
+
+              <button id="estBtn" type="button" class="w-full h-11 rounded-full bg-habang hover:bg-habang-dark text-ivory font-bold text-sm transition flex items-center justify-center gap-2">
+                <span data-i18n="est.btn">Hitung Estimasi</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+
+            <!-- Estimator Output -->
+            <div id="estResult" class="hidden mt-5 pt-5 border-t border-dashed border-hairline space-y-3" aria-live="polite">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-ink" data-i18n="est.resultTitle">Estimasi Pengiriman</span>
+                <span id="estRoute" class="font-mono text-ink-soft">Banjarmasin &rarr; —</span>
+              </div>
+              <div id="estOptions" class="space-y-2"></div>
+              <div class="p-3 rounded-xl bg-janur/10 border border-janur/25 text-xs text-janur leading-relaxed" data-i18n="est.free">
+                Belanja min. Rp250.000 otomatis gratis ongkir (potongan s.d. Rp30.000).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Strip -->
+  <div class="bg-sand border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
+      <span class="text-xs font-bold uppercase tracking-wider text-ink-soft" data-i18n="pay.title">Pembayaran Aman &amp; Fleksibel</span>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-3 py-1 rounded-md bg-ivory border border-hairline font-mono text-xs font-semibold text-ink-soft">BCA</span>
+        <span class="px-3 py-1 rounded-md bg-ivory border border-hairline font-mono text-xs font-semibold text-ink-soft">Mandiri</span>
+        <span class="px-3 py-1 rounded-md bg-ivory border border-hairline font-mono text-xs font-semibold text-ink-soft">BNI</span>
+        <span class="px-3 py-1 rounded-md bg-ivory border border-hairline font-mono text-xs font-semibold text-ink-soft">BRI</span>
+        <span class="px-3 py-1 rounded-md bg-ivory border border-hairline font-mono text-xs font-semibold text-ink-soft">QRIS</span>
+        <span class="px-3 py-1 rounded-md bg-ivory border border-hairline font-mono text-xs font-semibold text-ink-soft">GoPay</span>
+        <span class="px-3 py-1 rounded-md bg-ivory border border-hairline font-mono text-xs font-semibold text-ink-soft">OVO</span>
+        <span class="px-3 py-1 rounded-md bg-ivory border border-hairline font-mono text-xs font-semibold text-ink-soft">DANA</span>
+        <span class="px-3 py-1 rounded-md bg-ivory border border-hairline font-mono text-xs font-semibold text-ink-soft">COD</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TESTIMONI PELANGGAN (NO HUMAN AVATARS — MONOGRAM SEALS)
+       ============================================================ -->
+  <section class="py-16 sm:py-24 bg-parchment">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-12 reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.22em] text-habang font-semibold" data-i18n="testi.kicker">Kata Pelanggan</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink mt-2" data-i18n="testi.title">
+          Rasa Banua, <em class="italic font-normal text-habang">cerita mereka</em>
+        </h2>
+      </div>
+      <div id="testiGrid" class="grid md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       JARINGAN OUTLET (12 KOTA)
+       ============================================================ -->
+  <section id="outlet" class="py-16 sm:py-24 bg-sand border-y border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-8 reveal">
+        <div class="inline-flex items-center gap-2.5 mb-3">
+          <span class="h-[1.5px] w-6 bg-habang"></span>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-habang font-semibold" data-i18n="outlet.kicker">Jaringan Outlet</span>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink" data-i18n="outlet.title">
+          Temukan Mama Putri <em class="italic font-normal text-habang">di kotamu</em>
+        </h2>
+        <p class="text-ink-soft mt-2.5 text-base" data-i18n="outlet.lead">
+          12 outlet dine-in, takeaway, dan layanan frozen di Kalimantan &amp; Jawa.
+        </p>
+      </div>
+
+      <div id="outletChips" class="flex flex-wrap gap-2 mb-8 reveal"></div>
+      <div id="outletGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ ACCORDION
+       ============================================================ -->
+  <section id="faq" class="py-16 sm:py-24 bg-parchment">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div class="lg:col-span-5 lg:sticky lg:top-28 reveal">
+          <div class="inline-flex items-center gap-2.5 mb-3">
+            <span class="h-[1.5px] w-6 bg-habang"></span>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-habang font-semibold" data-i18n="faq.kicker">Pertanyaan Umum</span>
+          </div>
+          <h2 class="font-serif text-4xl font-semibold text-ink leading-tight" data-i18n="faq.title">
+            Ada yang bisa <em class="italic font-normal text-habang">kami bantu?</em>
+          </h2>
+          <p class="text-ink-soft text-sm sm:text-base mt-3 leading-relaxed" data-i18n="faq.sub">
+            Seputar ketahanan kemasan frozen, pengiriman luar pulau, sertifikasi halal, hingga pemesanan katering keluarga.
+          </p>
+          <a href="https://wa.me/628112000369?text=Halo%20Soto%20Banjar%20Mama%20Putri%2C%20saya%20ingin%20bertanya" target="_blank" rel="noopener"
+            class="mt-6 flex items-center gap-4 p-4 rounded-2xl bg-ivory border border-hairline hover:border-janur transition">
+            <span class="w-11 h-11 rounded-full bg-janur/15 text-janur grid place-items-center flex-none">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5a8.4 8.4 0 1 1 16.1-4.5z"/></svg>
+            </span>
+            <div>
+              <strong class="block text-sm text-ink" data-i18n="faq.helpT">Tanya Admin via WhatsApp</strong>
+              <span class="font-mono text-xs text-ink-faint">0811-2000-369 &middot; 08.00–21.00</span>
+            </div>
+          </a>
+        </div>
+
+        <div id="faqAcc" class="lg:col-span-7 divide-y divide-hairline border-y border-hairline reveal"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NEWSLETTER / PROMO PERANTAU CTA
+       ============================================================ -->
+  <section class="bg-ulin text-parchment ketupat-weave-dark border-t border-ulin-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 reveal">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-kunyit-light" data-i18n="cta.kicker">Surat Dapur &amp; Promo</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory mt-2" data-i18n="cta.title">
+            Dapatkan <em class="italic font-normal text-kunyit-light">promo perantau</em> lebih dulu
+          </h2>
+          <p class="text-sand/75 text-sm sm:text-base mt-2 max-w-xl" data-i18n="cta.sub">
+            Daftar untuk kode diskon 20% pesanan pertama (<strong class="font-mono text-kunyit-light">PUTRI20</strong>), kabar menu musiman, dan jadwal pengiriman beku.
+          </p>
+        </div>
+        <div class="lg:col-span-5 reveal">
+          <form id="nlForm" class="flex flex-col sm:flex-row gap-2.5 bg-ulin-soft p-2 rounded-2xl sm:rounded-full border border-ulin-border" novalidate>
+            <input id="nlEmail" type="email" placeholder="Alamat email Anda" data-i18n-ph="cta.ph" aria-label="Alamat email"
+              class="flex-1 bg-transparent px-4 py-2.5 text-sm text-ivory placeholder:text-sand/50 focus:outline-none min-w-0" />
+            <button type="submit" class="px-6 py-2.5 rounded-xl sm:rounded-full bg-kunyit hover:bg-kunyit-light text-ulin font-bold text-sm transition flex-none" data-i18n="cta.btn">
+              Berlangganan
+            </button>
+          </form>
+          <p id="nlMsg" class="hidden text-xs font-semibold mt-2.5" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="bg-ulin-soft text-sand/75 border-t border-ulin-border text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4 space-y-4">
+        <div class="flex items-center gap-3">
+          <svg class="w-10 h-10 flex-none" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#9E2A1C" stroke="#C68B2C" stroke-width="1.5"/>
+            <path d="M11 26.5C11 33.2 16.8 37.5 24 37.5C31.2 37.5 37 33.2 37 26.5H11Z" fill="#F5EFE4"/>
+            <path d="M10 25.5H38" stroke="#E3B465" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 20.5C18 18.2 19.5 17.5 19.5 15.2M24 21C24 18.2 25.5 17.2 25.5 14.5M30 20.5C30 18.2 31.5 17.5 31.5 15.2" stroke="#E3B465" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>
+          <div>
+            <span class="block font-serif font-bold text-xl text-ivory leading-none">Soto Banjar <em class="text-kunyit-light">Mama Putri</em></span>
+            <span class="block text-[10px] uppercase tracking-[0.2em] text-sand/50 mt-1" data-i18n="brand.tag">Warisan Rempah Banjarmasin &middot; 1987</span>
+          </div>
+        </div>
+        <p class="text-xs leading-relaxed text-sand/70 max-w-xs" data-i18n="foot.about">
+          Sejak 1987, meracik Soto Banjar dengan 13 rempah utuh pilihan &mdash; kini hadir di 12 kota dan dikirim beku ke seluruh Indonesia.
+        </p>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-kunyit-light font-semibold mb-4" data-i18n="foot.menu">Menu</h3>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="#menu" class="hover:text-ivory transition" data-i18n="foot.l1">Soto Banjar</a></li>
+          <li><a href="#menu" class="hover:text-ivory transition" data-i18n="foot.l2">Pelengkap</a></li>
+          <li><a href="#menu" class="hover:text-ivory transition" data-i18n="foot.l3">Minuman</a></li>
+          <li><a href="#menu" class="hover:text-ivory transition" data-i18n="foot.l4">Frozen &amp; Paket</a></li>
+          <li><a href="#paket" class="hover:text-ivory transition" data-i18n="foot.l5">Paket Keluarga</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-kunyit-light font-semibold mb-4" data-i18n="foot.company">Jelajahi</h3>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="#cerita" class="hover:text-ivory transition" data-i18n="nav.cerita">Cerita &amp; Rempah</a></li>
+          <li><a href="#kirim" class="hover:text-ivory transition" data-i18n="nav.kirim">Pengiriman</a></li>
+          <li><a href="#outlet" class="hover:text-ivory transition" data-i18n="nav.outlet">Outlet</a></li>
+          <li><a href="#faq" class="hover:text-ivory transition">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-4">
+        <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-kunyit-light font-semibold mb-4" data-i18n="foot.contact">Dapur Pusat &amp; Kontak</h3>
+        <ul class="space-y-3 text-xs text-sand/75">
+          <li>
+            <strong class="text-ivory block" data-i18n="foot.hq">Dapur Pusat Banjarmasin</strong>
+            Jl. A. Yani Km 4,5 No. 88, Banjarmasin, Kalimantan Selatan
+          </li>
+          <li>
+            <strong class="text-ivory block">WhatsApp Pemesanan</strong>
+            +62 811-2000-369 (<span data-i18n="foot.hours">Setiap hari 08.00–21.00 WITA/WIB</span>)
+          </li>
+          <li>
+            <strong class="text-ivory block">Email</strong>
+            halo@sotobanjarmamaputri.id
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-ulin-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-sand/55">
+        <span>&copy; <span id="year">2026</span> Soto Banjar Mama Putri. <span data-i18n="foot.rights">Seluruh hak cipta dilindungi.</span></span>
+        <span class="inline-flex items-center gap-1.5 text-[#98B884]">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span data-i18n="foot.halal">Bersertifikat Halal MUI &middot; P-IRT Terdaftar</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       CART DRAWER
+       ============================================================ -->
+  <div id="cartOverlay" class="fixed inset-0 bg-ulin/60 backdrop-blur-xs z-[110] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <aside id="cartDrawer" class="drawer-panel fixed inset-y-0 right-0 w-[min(440px,100vw)] bg-parchment z-[120] flex flex-col shadow-2xl border-l border-hairline" aria-label="Keranjang belanja" aria-hidden="true">
+    <div class="px-6 py-4 border-b border-hairline bg-ivory flex items-center justify-between flex-none">
+      <div class="flex items-center gap-2.5">
+        <h2 class="font-serif text-2xl font-bold text-ink" data-i18n="cart.title">Keranjang</h2>
+        <span id="drawerCount" class="min-w-[22px] h-5.5 px-2 rounded-full bg-habang text-ivory font-mono text-xs font-bold grid place-items-center">0</span>
+      </div>
+      <button id="cartClose" type="button" class="w-9 h-9 rounded-full bg-parchment border border-hairline grid place-items-center text-ink hover:border-habang hover:text-habang transition" aria-label="Tutup keranjang">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-6">
+      <!-- Free Shipping Progress -->
+      <div class="p-4 rounded-2xl bg-ivory border border-hairline mb-5">
+        <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
+          <span id="freeshipText" class="text-ink-soft">Belanja Rp250.000 untuk gratis ongkir</span>
+          <span id="freeshipPct" class="font-mono text-janur font-bold">0%</span>
+        </div>
+        <div class="h-2 rounded-full bg-sand overflow-hidden">
+          <div id="freeshipFill" class="h-full rounded-full bg-gradient-to-r from-kunyit to-janur transition-all duration-500" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="cartEmpty" class="hidden text-center py-12 px-4">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-ivory border border-dashed border-hairline grid place-items-center text-ink-faint">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="21" r="1.4"/><circle cx="19" cy="21" r="1.4"/><path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h9.2a2 2 0 0 0 2-1.6L22 7H6"/></svg>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-ink" data-i18n="cart.emptyT">Keranjang masih kosong</h3>
+        <p class="text-xs text-ink-soft mt-1 mb-5" data-i18n="cart.emptyD">Mulai dengan semangkuk Soto Banjar Ayam Kampung Mama Putri.</p>
+        <button id="emptyShopBtn" type="button" class="px-5 py-2.5 rounded-full bg-habang text-ivory font-bold text-xs" data-i18n="cart.emptyBtn">Lihat Menu</button>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cartItems" class="divide-y divide-hairline"></div>
+    </div>
+
+    <div id="cartFoot" class="hidden p-6 border-t border-hairline bg-ivory flex-none">
+      <div class="space-y-1.5 text-sm mb-4">
+        <div class="flex justify-between text-ink-soft">
+          <span data-i18n="cart.subtotal">Subtotal</span>
+          <span id="cartSubtotal" class="font-mono font-semibold text-ink">Rp0</span>
+        </div>
+        <div class="flex justify-between text-xs text-ink-faint">
+          <span data-i18n="cart.shipNote">Ongkir dihitung saat checkout</span>
+          <span>—</span>
+        </div>
+        <div class="flex justify-between pt-3 border-t border-dashed border-hairline font-bold text-base">
+          <span data-i18n="cart.total">Total</span>
+          <span id="cartTotal" class="font-mono text-habang text-lg">Rp0</span>
+        </div>
+      </div>
+      <button id="checkoutBtn" type="button" class="w-full h-12 rounded-full bg-habang hover:bg-habang-dark text-ivory font-bold text-sm transition flex items-center justify-center gap-2">
+        <span data-i18n="cart.checkout">Checkout Sekarang</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       3-STEP CHECKOUT MODAL
+       ============================================================ -->
+  <div id="checkoutModal" class="modal-backdrop fixed inset-0 z-[130] bg-ulin/70 backdrop-blur-xs grid place-items-center p-0 md:p-5" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+    <div class="modal-card bg-parchment w-full max-w-5xl h-full md:h-auto md:max-h-[90vh] md:rounded-3xl overflow-hidden flex flex-col border border-hairline shadow-2xl">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-ivory border-b border-hairline flex items-center justify-between flex-none">
+        <div>
+          <h2 id="coTitle" class="font-serif text-2xl font-bold text-ink leading-none" data-i18n="co.title">Checkout Pesanan</h2>
+          <div class="flex items-center gap-2 mt-2 text-xs font-semibold">
+            <span id="coStep1" class="inline-flex items-center gap-1.5 text-ink"><span class="step-dot w-5 h-5 rounded-full bg-habang text-ivory font-mono text-[11px] grid place-items-center">1</span><span data-i18n="co.step1">Alamat</span></span>
+            <span class="text-hairline">&rsaquo;</span>
+            <span id="coStep2" class="inline-flex items-center gap-1.5 text-ink-faint"><span class="step-dot w-5 h-5 rounded-full bg-sand text-ink-soft font-mono text-[11px] grid place-items-center">2</span><span data-i18n="co.step2">Pengiriman</span></span>
+            <span class="text-hairline">&rsaquo;</span>
+            <span id="coStep3" class="inline-flex items-center gap-1.5 text-ink-faint"><span class="step-dot w-5 h-5 rounded-full bg-sand text-ink-soft font-mono text-[11px] grid place-items-center">3</span><span data-i18n="co.step3">Pembayaran</span></span>
+          </div>
+        </div>
+        <button id="coClose" type="button" class="w-9 h-9 rounded-full bg-parchment border border-hairline grid place-items-center text-ink hover:border-habang transition" aria-label="Tutup checkout">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="coBody" class="grid md:grid-cols-12 flex-1 min-h-0 overflow-y-auto md:overflow-hidden">
+        <form id="coForm" class="md:col-span-7 p-6 md:overflow-y-auto" novalidate>
+          <!-- Step 1: Contact & Address -->
+          <div id="pane1" class="space-y-4">
+            <h3 class="font-bold text-sm uppercase tracking-wider text-ink-soft" data-i18n="co.contact">Data Pemesan &amp; Alamat</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label for="coName" class="block text-xs font-bold text-ink-soft mb-1" data-i18n="co.name">Nama lengkap <span class="text-habang">*</span></label>
+                <input id="coName" type="text" autocomplete="name" placeholder="Mis. Siti Rahmawati" data-i18n-ph="co.namePh"
+                  class="field-input w-full h-11 px-3.5 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:border-kunyit" />
+                <span class="field-err hidden text-xs text-habang font-semibold mt-1" data-i18n="co.nameErr">Mohon isi nama lengkap.</span>
+              </div>
+              <div>
+                <label for="coPhone" class="block text-xs font-bold text-ink-soft mb-1" data-i18n="co.phone">Nomor WhatsApp <span class="text-habang">*</span></label>
+                <input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxx"
+                  class="field-input w-full h-11 px-3.5 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:border-kunyit" />
+                <span class="field-err hidden text-xs text-habang font-semibold mt-1" data-i18n="co.phoneErr">Nomor minimal 9 digit.</span>
+              </div>
+              <div>
+                <label for="coEmail" class="block text-xs font-bold text-ink-soft mb-1" data-i18n="co.email">Email (opsional)</label>
+                <input id="coEmail" type="email" autocomplete="email" placeholder="nama@email.com"
+                  class="field-input w-full h-11 px-3.5 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:border-kunyit" />
+                <span class="field-err hidden text-xs text-habang font-semibold mt-1" data-i18n="co.emailErr">Format email belum valid.</span>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="coAddr" class="block text-xs font-bold text-ink-soft mb-1" data-i18n="co.address">Alamat lengkap <span class="text-habang">*</span></label>
+                <textarea id="coAddr" rows="2" placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan" data-i18n-ph="co.addressPh"
+                  class="field-input w-full p-3.5 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:border-kunyit"></textarea>
+                <span class="field-err hidden text-xs text-habang font-semibold mt-1" data-i18n="co.addressErr">Alamat minimal 12 karakter.</span>
+              </div>
+              <div>
+                <label for="coProvince" class="block text-xs font-bold text-ink-soft mb-1" data-i18n="co.province">Provinsi <span class="text-habang">*</span></label>
+                <select id="coProvince" class="field-input w-full h-11 px-3 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:border-kunyit">
+                  <option value="" data-i18n="est.choose">&mdash; Pilih provinsi &mdash;</option>
+                </select>
+                <span class="field-err hidden text-xs text-habang font-semibold mt-1" data-i18n="est.errProv">Mohon pilih provinsi.</span>
+              </div>
+              <div>
+                <label for="coCity" class="block text-xs font-bold text-ink-soft mb-1" data-i18n="co.city">Kota / kabupaten <span class="text-habang">*</span></label>
+                <select id="coCity" disabled class="field-input w-full h-11 px-3 rounded-xl bg-white border border-hairline text-sm disabled:opacity-60 focus:outline-none focus:border-kunyit">
+                  <option value="" data-i18n="est.chooseCity">&mdash; Pilih provinsi dulu &mdash;</option>
+                </select>
+                <span class="field-err hidden text-xs text-habang font-semibold mt-1" data-i18n="co.cityErr">Mohon pilih kota.</span>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="coNote" class="block text-xs font-bold text-ink-soft mb-1" data-i18n="co.note">Catatan dapur (opsional)</label>
+                <input id="coNote" type="text" placeholder="Mis. sambal dipisah, tanpa seledri…" data-i18n-ph="co.notePh"
+                  class="w-full h-11 px-3.5 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:border-kunyit" />
+              </div>
+            </div>
+            <div class="pt-4 border-t border-hairline flex justify-end">
+              <button id="toStep2" type="button" class="px-6 py-3 rounded-full bg-habang hover:bg-habang-dark text-ivory font-bold text-sm transition inline-flex items-center gap-2">
+                <span data-i18n="co.next">Lanjut ke Pengiriman</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Shipping -->
+          <div id="pane2" class="hidden space-y-4">
+            <h3 class="font-bold text-sm uppercase tracking-wider text-ink-soft" data-i18n="co.shipTitle">Pilih Metode Pengiriman</h3>
+            <div id="coShipOptions" class="space-y-2.5"></div>
+            <label class="flex items-start gap-3 p-4 rounded-xl bg-white border border-dashed border-hairline cursor-pointer">
+              <input id="coInsure" type="checkbox" class="mt-1 accent-habang w-4 h-4" />
+              <span class="text-xs">
+                <strong class="block text-ink text-sm" data-i18n="co.insure">Asuransi Pengiriman (+Rp5.000)</strong>
+                <span class="text-ink-faint" data-i18n="co.insureD">Ganti rugi penuh bila kemasan rusak atau hilang di perjalanan.</span>
+              </span>
+            </label>
+            <div class="pt-4 border-t border-hairline flex justify-between gap-3">
+              <button id="backTo1" type="button" class="px-5 py-3 rounded-full border border-hairline bg-ivory font-semibold text-sm text-ink hover:border-ink transition" data-i18n="co.back">Kembali</button>
+              <button id="toStep3" type="button" class="px-6 py-3 rounded-full bg-habang hover:bg-habang-dark text-ivory font-bold text-sm transition inline-flex items-center gap-2">
+                <span data-i18n="co.next2">Lanjut ke Pembayaran</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Payment & Voucher -->
+          <div id="pane3" class="hidden space-y-4">
+            <h3 class="font-bold text-sm uppercase tracking-wider text-ink-soft" data-i18n="co.payTitle">Metode Pembayaran</h3>
+            <div id="coPayOptions" class="space-y-2.5"></div>
+
+            <div class="pt-2">
+              <label for="coVoucher" class="block text-xs font-bold text-ink-soft mb-1.5" data-i18n="co.voucher">Kode Promo (coba: PUTRI20)</label>
+              <div class="flex gap-2">
+                <input id="coVoucher" type="text" placeholder="PUTRI20" class="flex-1 h-11 px-3.5 rounded-xl bg-white border border-hairline font-mono text-sm uppercase focus:outline-none focus:border-kunyit" />
+                <button id="applyVoucher" type="button" class="px-5 h-11 rounded-xl border border-ink/25 bg-ivory hover:border-habang hover:text-habang font-bold text-xs transition" data-i18n="co.apply">Terapkan</button>
+              </div>
+              <p id="voucherMsg" class="hidden text-xs font-semibold mt-1.5"></p>
+            </div>
+
+            <div class="pt-4 border-t border-hairline flex justify-between gap-3">
+              <button id="backTo2" type="button" class="px-5 py-3 rounded-full border border-hairline bg-ivory font-semibold text-sm text-ink hover:border-ink transition" data-i18n="co.back">Kembali</button>
+              <button id="placeOrder" type="submit" class="px-7 py-3 rounded-full bg-habang hover:bg-habang-dark text-ivory font-bold text-sm transition inline-flex items-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+                <span data-i18n="co.place">Buat Pesanan</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Order Summary Sidebar -->
+        <aside class="md:col-span-5 bg-ivory border-t md:border-t-0 md:border-l border-hairline p-6 md:overflow-y-auto flex flex-col">
+          <h4 class="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-faint font-bold mb-4" data-i18n="co.ringkasan">Ringkasan Nota</h4>
+          <div id="coItems" class="divide-y divide-hairline/70"></div>
+          <div id="coLines" class="mt-4 pt-4 border-t border-dashed border-hairline space-y-2 text-xs sm:text-sm"></div>
+          <div class="mt-auto pt-6 text-[11px] text-ink-faint flex items-start gap-2">
+            <svg class="w-4 h-4 text-janur flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-i18n="co.secure">Pesanan diverifikasi langsung oleh dapur Mama Putri via WhatsApp.</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Order Success View -->
+      <div id="coSuccess" class="hidden p-6 sm:p-10 overflow-y-auto max-w-xl mx-auto w-full text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-janur/15 text-janur grid place-items-center">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3 class="font-serif text-3xl font-bold text-ink" data-i18n="succ.title">Pesanan Diterima!</h3>
+        <p class="text-sm text-ink-soft mt-1 mb-4" data-i18n="succ.sub">Terima kasih sudah memesan di Soto Banjar Mama Putri. Konfirmasi via WhatsApp agar pesanan segera diproses.</p>
+        <div id="orderNo" class="inline-block font-mono font-bold text-sm tracking-widest px-4 py-1.5 rounded-lg bg-ivory border border-dashed border-kunyit text-ink mb-5">#MP-000000</div>
+
+        <div id="payInfo" class="text-left p-5 rounded-2xl bg-ivory border border-hairline mb-4"></div>
+        <div id="successSummary" class="text-left p-5 rounded-2xl bg-ivory border border-hairline mb-6 space-y-1.5 text-xs sm:text-sm"></div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <a id="waConfirm" href="#" target="_blank" rel="noopener" class="h-12 rounded-full bg-[#128C5F] hover:bg-[#0D724C] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5a8.4 8.4 0 1 1 16.1-4.5z"/></svg>
+            <span data-i18n="succ.wa">Konfirmasi WhatsApp</span>
+          </a>
+          <button id="successClose" type="button" class="h-12 rounded-full border border-hairline bg-ivory hover:border-ink text-ink font-bold text-sm transition" data-i18n="succ.close">
+            Kembali Belanja
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container & Floating Buttons -->
+  <div id="toastWrap" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[150] flex flex-col gap-2 items-center pointer-events-none w-[min(380px,calc(100vw-2rem))]" aria-live="polite"></div>
+
+  <a href="https://wa.me/628112000369?text=Halo%20Soto%20Banjar%20Mama%20Putri%2C%20saya%20mau%20pesan%20soto" target="_blank" rel="noopener" aria-label="Chat WhatsApp Soto Banjar Mama Putri"
+    class="fixed right-5 bottom-5 z-40 w-13 h-13 p-3.5 rounded-full bg-[#128C5F] hover:bg-[#0E744E] text-white shadow-xl transition hover:-translate-y-0.5">
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .2 0 .7-.2 1.2z"/></svg>
+  </a>
+
+  <button id="toTop" type="button" aria-label="Kembali ke atas"
+    class="fixed right-5 bottom-22 z-40 w-10 h-10 rounded-full bg-ivory border border-hairline text-ink grid place-items-center shadow-md opacity-0 pointer-events-none transition hover:border-habang hover:text-habang">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <!-- ============================================================
+       APPLICATION SCRIPT — SOTO BANJAR MAMA PUTRI
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Utilities ---------- */
+      const $ = (sel, ctx = document) => ctx.querySelector(sel);
+      const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+      const fmt = (n) => 'Rp' + Math.round(n).toLocaleString('id-ID');
+      const round500 = (n) => Math.round(n / 500) * 500;
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+      const storage = {
+        get(key, fallback) {
+          try {
+            const val = localStorage.getItem(key);
+            return val ? JSON.parse(val) : fallback;
+          } catch {
+            return (window.__mpMem && window.__mpMem[key] !== undefined) ? window.__mpMem[key] : fallback;
+          }
+        },
+        set(key, val) {
+          try {
+            localStorage.setItem(key, JSON.stringify(val));
+          } catch {
+            window.__mpMem = window.__mpMem || {};
+            window.__mpMem[key] = val;
+          }
+        }
+      };
+
+      /* ---------- Bilingual Translations ---------- */
+      const I18N = {
+        id: {
+          'topbar.promo': 'Gratis ongkir min. belanja <strong class="text-kunyit-light font-semibold">Rp250.000</strong> · kode <strong class="font-mono text-kunyit-light tracking-wider">PUTRI20</strong> hemat 20%',
+          'topbar.halal': 'Halal MUI · Dapur Bersertifikat',
+          'brand.tag': 'Warisan Rempah Banjarmasin · 1987',
+          'nav.menu': 'Menu', 'nav.paket': 'Paket Hemat', 'nav.cerita': 'Cerita & Rempah', 'nav.kirim': 'Pengiriman', 'nav.outlet': 'Outlet', 'nav.cta': 'Pesan Sekarang',
+          'hero.kicker': 'Resep Keluarga Sejak 1987 · Banjarmasin',
+          'hero.title': 'Kuah rempah <em class="italic font-normal text-kunyit-light">warisan Mama Putri</em>, hangat hingga ke meja makan.',
+          'hero.sub': 'Disangrai setiap subuh dari 13 rempah utuh — kayu manis, cengkih, bunga lawang, dan kapulaga — berpadu kaldu ayam kampung rebusan 6 jam, ketupat janur, perkedel, dan sambal habang. Tanpa pengawet, halal MUI.',
+          'hero.cta1': 'Pesan Sekarang', 'hero.cta2': 'Cek Ongkir Kotamu',
+          'hero.spec1': 'Rebusan kaldu ayam kampung', 'hero.spec2': 'Utuh sangrai harian', 'hero.spec3': 'Tahan beku vacuum',
+          'hero.plateLabel': 'Sajian Ikonik · Porsi Komplit', 'hero.plateName': 'Soto Banjar Ayam Kampung', 'hero.rating': '2.300+ ulasan',
+          'hero.aromaKicker': 'Catatan Aroma Kuah', 'hero.aromaText': 'Hangat kayu manis & pekak yang lembut, gurih bening kaldu ayam kampung, segar perasan jeruk nipis.',
+          'feat.1t': 'Halal MUI & Higienis', 'feat.1d': 'Tersertifikasi Halal MUI, tanpa MSG berlebih, dapur standar keamanan pangan.',
+          'feat.2t': 'Dimasak Segar Tiap Pagi', 'feat.2d': 'Kaldu direbus perlahan 6 jam sejak subuh, tanpa bahan pengawet.',
+          'feat.3t': 'Kirim Seluruh Indonesia', 'feat.3d': 'Same-day Jabodetabek & Banjarmasin, kargo dingin & udara ke seluruh pulau.',
+          'feat.4t': 'Kemasan Vacuum Beku', 'feat.4d': 'Kuah, suwiran ayam, dan ketupat terpisah vakum — tahan 30 hari di freezer.',
+          'menu.kicker': 'Daftar Sajian', 'menu.title': 'Pilih semangkuk <em class="italic text-habang font-normal">kehangatan</em>',
+          'menu.lead': 'Setiap porsi diracik segar saat pesanan masuk. Pilih mangkuk klasik, pelengkap renyah, hingga kemasan beku untuk stok di rumah.',
+          'menu.search': 'Cari menu, mis. daging, frozen…',
+          'menu.note': 'Harga belum termasuk ongkir. Konfirmasi pengiriman same-day sebelum pukul 15.00 WIB.',
+          'menu.cat.all': 'Semua', 'menu.cat.soto': 'Soto Banjar', 'menu.cat.pelengkap': 'Pelengkap', 'menu.cat.minuman': 'Minuman', 'menu.cat.frozen': 'Frozen', 'menu.cat.paket': 'Paket',
+          'menu.empty': 'Menu tidak ditemukan. Coba kata kunci lain.', 'menu.add': 'Tambah',
+          'paket.float': 'Paket Keluarga · 4 Porsi', 'paket.kicker': 'Paket Hemat Keluarga',
+          'paket.title': 'Satu meja, <em class="italic font-normal text-kunyit-light">empat mangkuk hangat</em> untuk berbagi.',
+          'paket.sub': 'Diracik lengkap dalam satu hantaran rapi: 4 porsi Soto Banjar Ayam Kampung, 4 ketupat janur, 4 perkedel kentang, sambal habang khas Banjar, dan 4 es teh manis.',
+          'paket.slipTitle': 'Rincian Isi Kotak', 'paket.save': 'Hemat 18%',
+          'paket.l1': '4× Soto Banjar Ayam Kampung + telur rebus & soun',
+          'paket.l2': '4× Ketupat janur, 4× Perkedel kentang, & Sambal habang',
+          'paket.l3': '4× Es Teh Manis + jeruk nipis segar & bawang goreng',
+          'paket.cta': 'Tambah Paket Keluarga', 'paket.cta2': 'Lihat Semua Paket',
+          'story.kicker': 'Cerita Dapur Kami', 'story.title': 'Rempah Banua yang ikut <em class="italic font-normal text-habang">merantau</em>',
+          'story.quote': '“Soto Banjar bukan sekadar kuah hangat — ia adalah doa dan rasa pulang yang dijaga lewat rempah utuh.”',
+          'story.quoteBy': 'Mama Putri · Pendiri, Banjarmasin 1987',
+          'story.p1': 'Semuanya bermula dari dapur kecil di tepi Sungai Martapura, Banjarmasin. <strong class="text-ink">Mama Putri</strong> meracik kuah soto warisan keluarganya — bening keemasan, harum kayu manis, pekak, dan kapulaga yang lembut di tenggorokan.',
+          'story.p2': 'Kini resep yang sama kami hadirkan di <strong class="text-ink">12 kota di Indonesia</strong> serta layanan kirim beku vakum, agar perantau Banjar — dan setiap pencinta kuliner Nusantara — dapat menikmati hangatnya rasa kampung halaman kapan saja.',
+          'story.p3': 'Kami menolak jalan pintas: rempah disangrai utuh setiap pagi, kaldu ayam kampung direbus 6 jam dengan api kecil, sambal habang ditumbuk halus, dan ketupat dianyam dari janur segar.',
+          'story.s1': 'Tahun resep terjaga', 'story.s2': 'Kota & outlet', 'story.s3': 'Mangkuk terkirim',
+          'proc.kicker': 'Dapur Mama Putri', 'proc.title': 'Tiga belas rempah, <em class="italic font-normal text-habang">satu kesabaran</em>',
+          'proc.lead': 'Rasa warisan tidak lahir dari bumbu instan — setiap tahapan dimasak perlahan mengikuti catatan dapur 1987.',
+          'proc.1t': 'Sangrai Rempah Utuh', 'proc.1d': 'Kayu manis, bunga lawang, cengkih, pala, dan kapulaga disangrai kering hingga minyak atsirinya keluar wangi.', 'proc.1m': 'Kayu Manis · Pekak · Cengkih',
+          'proc.2t': 'Rebus Kaldu 6 Jam', 'proc.2d': 'Tulang ayam kampung dan daging sapi direbus perlahan bersama kantung rempah hingga bening keemasan.', 'proc.2m': 'Api Kecil · Tanpa Pengawet',
+          'proc.3t': 'Racik Per Mangkuk', 'proc.3d': 'Ketupat janur, soun, telur rebus, perkedel, suwiran ayam kampung, dan bawang goreng ditata segar saat dipesan.', 'proc.3m': 'Ketupat Janur · Sambal Habang',
+          'proc.4t': 'Kemas Vacuum & Ice Gel', 'proc.4d': 'Untuk pengiriman luar kota, kuah dan isian disegel vakum food-grade plus insulasi termal dan ice gel.', 'proc.4m': 'Tahan 30 Hari di Freezer',
+          'ship.kicker': 'Pengiriman Nusantara', 'ship.title': 'Dari Banjarmasin, <em class="italic font-normal text-kunyit-light">ke seluruh Indonesia</em>',
+          'ship.lead': 'Cek estimasi ongkir ke kota Anda secara langsung. Pesanan beku dikemas berinsulasi dan ice gel agar kuah tetap dingin sampai tujuan.',
+          'ship.c1e': '0–1 Hari · Mulai Rp15.000', 'ship.c1t': 'Jabodetabek & Banjarmasin', 'ship.c1d': 'Pesan sebelum 15.00 WIB/WITA, tiba segar same-day atau esok pagi.',
+          'ship.c2e': '1–3 Hari · Mulai Rp18.000', 'ship.c2t': 'Pulau Jawa — Reguler & Kargo', 'ship.c2d': 'Bandung, Semarang, Yogyakarta, Malang, hingga Surabaya.',
+          'ship.c3e': '1–3 Hari · Mulai Rp18.000', 'ship.c3t': 'Kalimantan — Kargo Cepat', 'ship.c3d': 'Balikpapan, Samarinda, Banjarbaru, Palangkaraya, Pontianak.',
+          'ship.c4e': '2–5 Hari · Mulai Rp26.000', 'ship.c4t': 'Sumatra, Bali, Sulawesi & Timur', 'ship.c4d': 'Medan, Palembang, Denpasar, Makassar, Manado hingga Jayapura.',
+          'ship.th1': 'Zona', 'ship.th2': 'Contoh Kota', 'ship.th3': 'Estimasi', 'ship.th4': 'Mulai dari',
+          'ship.z1a': 'Jabodetabek', 'ship.z1c': '0–1 hari', 'ship.z2a': 'Jawa', 'ship.z2c': '1–3 hari', 'ship.z3c': '1–3 hari', 'ship.z4c': '2–4 hari', 'ship.z5c': '2–4 hari', 'ship.z6a': 'Indonesia Timur', 'ship.z6c': '3–6 hari',
+          'ship.zoneNote': 'Tarif final dihitung otomatis saat checkout. Pesanan beku termasuk kemasan termal & ice gel Rp5.000.',
+          'est.title': 'Cek Ongkir ke Kotamu', 'est.sub': 'Simulasi cepat — kota pilihan otomatis tersimpan untuk checkout.',
+          'est.province': 'Provinsi tujuan <span class="text-habang">*</span>', 'est.choose': '— Pilih provinsi —', 'est.errProv': 'Mohon pilih provinsi tujuan.',
+          'est.city': 'Kota / kabupaten', 'est.chooseCity': '— Pilih provinsi dulu —', 'est.qty': 'Jumlah paket', 'est.method': 'Layanan',
+          'est.regular': 'Reguler', 'est.cargo': 'Kargo Beku', 'est.express': 'Ekspres Udara',
+          'est.btn': 'Hitung Estimasi', 'est.resultTitle': 'Estimasi Pengiriman', 'est.free': 'Belanja min. Rp250.000 otomatis gratis ongkir (potongan s.d. Rp30.000).',
+          'est.arrive': 'Perkiraan tiba', 'est.cheapest': 'Hemat',
+          'pay.title': 'Pembayaran Aman & Fleksibel',
+          'testi.kicker': 'Kata Pelanggan', 'testi.title': 'Rasa Banua, <em class="italic font-normal text-habang">cerita mereka</em>',
+          'outlet.kicker': 'Jaringan Outlet', 'outlet.title': 'Temukan Mama Putri <em class="italic font-normal text-habang">di kotamu</em>',
+          'outlet.lead': '12 outlet dine-in, takeaway, dan layanan frozen di Kalimantan & Jawa.',
+          'outlet.all': 'Semua', 'outlet.open': 'Buka hari ini', 'outlet.closed': 'Tutup', 'outlet.maps': 'Petunjuk arah', 'outlet.frozen': 'Tersedia Frozen', 'outlet.flagship': 'Dapur Pusat',
+          'faq.kicker': 'Pertanyaan Umum', 'faq.title': 'Ada yang bisa <em class="italic font-normal text-habang">kami bantu?</em>',
+          'faq.sub': 'Seputar ketahanan kemasan frozen, pengiriman luar pulau, sertifikasi halal, hingga pemesanan katering keluarga.',
+          'faq.helpT': 'Tanya Admin via WhatsApp',
+          'cta.kicker': 'Surat Dapur & Promo', 'cta.title': 'Dapatkan <em class="italic font-normal text-kunyit-light">promo perantau</em> lebih dulu',
+          'cta.sub': 'Daftar untuk kode diskon 20% pesanan pertama (<strong class="font-mono text-kunyit-light">PUTRI20</strong>), kabar menu musiman, dan jadwal pengiriman beku.',
+          'cta.ph': 'Alamat email Anda', 'cta.btn': 'Berlangganan',
+          'cta.ok': 'Berhasil! Gunakan kode PUTRI20 saat checkout untuk hemat 20%.', 'cta.bad': 'Mohon masukkan alamat email yang valid.',
+          'foot.about': 'Sejak 1987, meracik Soto Banjar dengan 13 rempah utuh pilihan — kini hadir di 12 kota dan dikirim beku ke seluruh Indonesia.',
+          'foot.menu': 'Menu', 'foot.l1': 'Soto Banjar', 'foot.l2': 'Pelengkap', 'foot.l3': 'Minuman', 'foot.l4': 'Frozen & Paket', 'foot.l5': 'Paket Keluarga',
+          'foot.company': 'Jelajahi', 'foot.contact': 'Dapur Pusat & Kontak', 'foot.hq': 'Dapur Pusat Banjarmasin',
+          'foot.hours': 'Setiap hari 08.00–21.00 WITA/WIB', 'foot.rights': 'Seluruh hak cipta dilindungi.', 'foot.halal': 'Bersertifikat Halal MUI · P-IRT Terdaftar',
+          'cart.title': 'Keranjang', 'cart.emptyT': 'Keranjang masih kosong', 'cart.emptyD': 'Mulai dengan semangkuk Soto Banjar Ayam Kampung Mama Putri.',
+          'cart.emptyBtn': 'Lihat Menu', 'cart.subtotal': 'Subtotal', 'cart.shipNote': 'Ongkir dihitung saat checkout', 'cart.total': 'Total',
+          'cart.checkout': 'Checkout Sekarang', 'cart.remove': 'Hapus', 'cart.freeshipOk': 'Selamat! Pesanan dapat gratis ongkir 🎉',
+          'cart.freeshipLeft': 'Tambah {x} lagi untuk gratis ongkir', 'cart.added': '{x} masuk ke keranjang', 'cart.removed': 'Item dihapus dari keranjang',
+          'co.title': 'Checkout Pesanan', 'co.step1': 'Alamat', 'co.step2': 'Pengiriman', 'co.step3': 'Pembayaran',
+          'co.contact': 'Data Pemesan & Alamat', 'co.name': 'Nama lengkap <span class="text-habang">*</span>', 'co.namePh': 'Mis. Siti Rahmawati', 'co.nameErr': 'Mohon isi nama lengkap.',
+          'co.phone': 'Nomor WhatsApp <span class="text-habang">*</span>', 'co.phoneErr': 'Nomor minimal 9 digit.',
+          'co.email': 'Email (opsional)', 'co.emailErr': 'Format email belum valid.',
+          'co.address': 'Alamat lengkap <span class="text-habang">*</span>', 'co.addressPh': 'Jalan, nomor rumah, RT/RW, kelurahan, kecamatan', 'co.addressErr': 'Alamat minimal 12 karakter.',
+          'co.province': 'Provinsi <span class="text-habang">*</span>', 'co.city': 'Kota / kabupaten <span class="text-habang">*</span>', 'co.cityErr': 'Mohon pilih kota.',
+          'co.note': 'Catatan dapur (opsional)', 'co.notePh': 'Mis. sambal dipisah, tanpa seledri…',
+          'co.next': 'Lanjut ke Pengiriman', 'co.next2': 'Lanjut ke Pembayaran', 'co.back': 'Kembali',
+          'co.shipTitle': 'Pilih Metode Pengiriman', 'co.insure': 'Asuransi Pengiriman (+Rp5.000)', 'co.insureD': 'Ganti rugi penuh bila kemasan rusak atau hilang di perjalanan.',
+          'co.payTitle': 'Metode Pembayaran', 'co.voucher': 'Kode Promo (coba: PUTRI20)', 'co.apply': 'Terapkan', 'co.place': 'Buat Pesanan',
+          'co.ringkasan': 'Ringkasan Nota', 'co.secure': 'Pesanan diverifikasi langsung oleh dapur Mama Putri via WhatsApp.',
+          'co.subtotal': 'Subtotal', 'co.shipping': 'Ongkir', 'co.coldPack': 'Kemasan Dingin', 'co.insurance': 'Asuransi', 'co.codFee': 'Biaya COD',
+          'co.discount': 'Diskon Promo', 'co.shipDiscount': 'Gratis Ongkir', 'co.total': 'Total Bayar',
+          'co.voucherOk': 'Kode {x} berhasil diterapkan!', 'co.voucherNo': 'Kode promo tidak dikenali.', 'co.voucherMin': 'Minimal belanja {x} untuk kode ini.',
+          'succ.title': 'Pesanan Diterima!', 'succ.sub': 'Terima kasih sudah memesan di Soto Banjar Mama Putri. Konfirmasi via WhatsApp agar pesanan segera diproses.',
+          'succ.wa': 'Konfirmasi WhatsApp', 'succ.close': 'Kembali Belanja', 'succ.copy': 'Salin', 'succ.copied': 'Nomor VA berhasil disalin',
+          'succ.shipTo': 'Tujuan', 'succ.est': 'Estimasi tiba', 'succ.payMethod': 'Pembayaran'
+        },
+        en: {
+          'topbar.promo': 'Free shipping min. spend <strong class="text-kunyit-light font-semibold">Rp250.000</strong> · code <strong class="font-mono text-kunyit-light tracking-wider">PUTRI20</strong> for 20% off',
+          'topbar.halal': 'MUI Halal · Certified Kitchen',
+          'brand.tag': 'Banjarmasin Spice Heritage · 1987',
+          'nav.menu': 'Menu', 'nav.paket': 'Bundles', 'nav.cerita': 'Story & Spices', 'nav.kirim': 'Shipping', 'nav.outlet': 'Outlets', 'nav.cta': 'Order Now',
+          'hero.kicker': 'Family Recipe Since 1987 · Banjarmasin',
+          'hero.title': 'Heirloom spiced broth by <em class="italic font-normal text-kunyit-light">Mama Putri</em>, warm to your table.',
+          'hero.sub': 'Toasted every dawn from 13 whole spices — cinnamon, cloves, star anise, and cardamom — simmered 6 hours with free-range chicken, woven ketupat, potato perkedel, and habang sambal. No preservatives, MUI Halal.',
+          'hero.cta1': 'Order Now', 'hero.cta2': 'Estimate Shipping',
+          'hero.spec1': 'Slow-simmered chicken broth', 'hero.spec2': 'Whole toasted daily', 'hero.spec3': 'Vacuum frozen shelf life',
+          'hero.plateLabel': 'Signature Bowl · Complete', 'hero.plateName': 'Soto Banjar Ayam Kampung', 'hero.rating': '2,300+ reviews',
+          'hero.aromaKicker': 'Broth Aroma Notes', 'hero.aromaText': 'Gentle cinnamon & star anise warmth, golden free-range chicken clarity, lifted with fresh lime.',
+          'feat.1t': 'MUI Halal & Hygienic', 'feat.1d': 'MUI Halal certified, clean seasoning, food-safety kitchen standards.',
+          'feat.2t': 'Cooked Fresh Every Dawn', 'feat.2d': 'Slow-simmered for 6 hours each morning, zero preservatives.',
+          'feat.3t': 'Indonesia-Wide Delivery', 'feat.3d': 'Same-day Greater Jakarta & Banjarmasin, cold cargo & air nationwide.',
+          'feat.4t': 'Vacuum Freezer-Ready', 'feat.4d': 'Broth, shredded chicken, and ketupat packed separately — keeps 30 days frozen.',
+          'menu.kicker': 'Curated Menu', 'menu.title': 'Choose a bowl of <em class="italic text-habang font-normal">warmth</em>',
+          'menu.lead': 'Assembled fresh to order. From classic spiced bowls and crisp sides to frozen packs ready for your home freezer.',
+          'menu.search': 'Search menu, e.g. beef, frozen…',
+          'menu.note': 'Prices exclude delivery. Confirm same-day orders before 15:00 WIB.',
+          'menu.cat.all': 'All', 'menu.cat.soto': 'Soto Banjar', 'menu.cat.pelengkap': 'Sides', 'menu.cat.minuman': 'Drinks', 'menu.cat.frozen': 'Frozen', 'menu.cat.paket': 'Bundles',
+          'menu.empty': 'No menu items found. Try another keyword.', 'menu.add': 'Add',
+          'paket.float': 'Family Bundle · 4 Servings', 'paket.kicker': 'Family Value Bundle',
+          'paket.title': 'One table, <em class="italic font-normal text-kunyit-light">four warm bowls</em> to share.',
+          'paket.sub': 'Packed neatly in one complete set: 4 Free-Range Chicken Soto Banjar bowls, 4 woven ketupat, 4 potato perkedel, authentic habang sambal, and 4 iced teas.',
+          'paket.slipTitle': 'Inside the Box', 'paket.save': 'Save 18%',
+          'paket.l1': '4× Free-Range Chicken Soto Banjar + boiled egg & glass noodles',
+          'paket.l2': '4× Woven ketupat, 4× Potato perkedel & Habang sambal',
+          'paket.l3': '4× Sweet Iced Tea + fresh lime & crispy shallots',
+          'paket.cta': 'Add Family Bundle', 'paket.cta2': 'View All Bundles',
+          'story.kicker': 'Our Kitchen Story', 'story.title': 'Banua spices that <em class="italic font-normal text-habang">travel home</em>',
+          'story.quote': '“Soto Banjar is more than a warm soup — it is a blessing and the taste of home kept alive through whole spices.”',
+          'story.quoteBy': 'Mama Putri · Founder, Banjarmasin 1987',
+          'story.p1': 'It began in a modest kitchen beside the Martapura River in Banjarmasin. <strong class="text-ink">Mama Putri</strong> simmered her family heirloom broth — clear golden stock fragrant with cinnamon, star anise, and cardamom.',
+          'story.p2': 'Today that same recipe reaches <strong class="text-ink">12 cities across Indonesia</strong> and nationwide via vacuum frozen packs, bringing the taste of South Kalimantan to tables everywhere.',
+          'story.p3': 'We refuse shortcuts: whole spices toasted every dawn, free-range chicken simmered 6 hours over gentle heat, hand-pounded habang sambal, and freshly woven ketupat.',
+          'story.s1': 'Years of recipe heritage', 'story.s2': 'Cities & outlets', 'story.s3': 'Bowls delivered',
+          'proc.kicker': "Mama Putri's Kitchen", 'proc.title': 'Thirteen whole spices, <em class="italic font-normal text-habang">unhurried craft</em>',
+          'proc.lead': 'Heirloom flavour cannot be rushed — every stage follows our 1987 kitchen ledger.',
+          'proc.1t': 'Dry-Toast Whole Spices', 'proc.1d': 'Cinnamon, star anise, cloves, nutmeg, and cardamom are toasted daily to awaken their essential oils.', 'proc.1m': 'Cinnamon · Star Anise · Cloves',
+          'proc.2t': '6-Hour Gentle Simmer', 'proc.2d': 'Free-range chicken bones and beef simmer slowly with our spice sachet into a clear golden broth.', 'proc.2m': 'Low Heat · Zero Preservatives',
+          'proc.3t': 'Assembled to Order', 'proc.3d': 'Ketupat, glass noodles, egg, perkedel, shredded chicken, and crisp shallots plated fresh per bowl.', 'proc.3m': 'Woven Ketupat · Habang Sambal',
+          'proc.4t': 'Vacuum Seal & Ice Gel', 'proc.4d': 'For inter-island shipping, broth and toppings are vacuum-sealed with thermal insulation and ice gel.', 'proc.4m': '30-Day Freezer Shelf Life',
+          'ship.kicker': 'Archipelago Delivery', 'ship.title': 'From Banjarmasin, <em class="italic font-normal text-kunyit-light">across Indonesia</em>',
+          'ship.lead': 'Check instant delivery rates to your city. Frozen parcels travel with thermal insulation and ice gel.',
+          'ship.c1e': '0–1 Day · From Rp15.000', 'ship.c1t': 'Greater Jakarta & Banjarmasin', 'ship.c1d': 'Order before 15:00 for same-day or next-morning delivery.',
+          'ship.c2e': '1–3 Days · From Rp18.000', 'ship.c2t': 'Java Island — Regular & Cargo', 'ship.c2d': 'Bandung, Semarang, Yogyakarta, Malang to Surabaya.',
+          'ship.c3e': '1–3 Days · From Rp18.000', 'ship.c3t': 'Kalimantan — Fast Cargo', 'ship.c3d': 'Balikpapan, Samarinda, Banjarbaru, Palangkaraya, Pontianak.',
+          'ship.c4e': '2–5 Days · From Rp26.000', 'ship.c4t': 'Sumatra, Bali, Sulawesi & East', 'ship.c4d': 'Medan, Palembang, Denpasar, Makassar, Manado to Jayapura.',
+          'ship.th1': 'Zone', 'ship.th2': 'Sample Cities', 'ship.th3': 'Estimate', 'ship.th4': 'Starting at',
+          'ship.z1a': 'Greater Jakarta', 'ship.z1c': '0–1 day', 'ship.z2a': 'Java', 'ship.z2c': '1–3 days', 'ship.z3c': '1–3 days', 'ship.z4c': '2–4 days', 'ship.z5c': '2–4 days', 'ship.z6a': 'Eastern Indonesia', 'ship.z6c': '3–6 days',
+          'ship.zoneNote': 'Final rate is calculated automatically at checkout. Frozen packs include Rp5.000 cold thermal packaging.',
+          'est.title': 'Estimate Shipping Rate', 'est.sub': 'Quick check — your chosen city carries over to checkout.',
+          'est.province': 'Destination province <span class="text-habang">*</span>', 'est.choose': '— Select province —', 'est.errProv': 'Please select a province.',
+          'est.city': 'City / regency', 'est.chooseCity': '— Select province first —', 'est.qty': 'Packages', 'est.method': 'Service',
+          'est.regular': 'Regular', 'est.cargo': 'Frozen Cargo', 'est.express': 'Air Express',
+          'est.btn': 'Calculate Estimate', 'est.resultTitle': 'Delivery Estimate', 'est.free': 'Spend min. Rp250.000 for automatic free shipping (up to Rp30.000 off).',
+          'est.arrive': 'Est. arrival', 'est.cheapest': 'Best Value',
+          'pay.title': 'Secure & Flexible Payments',
+          'testi.kicker': 'Customer Stories', 'testi.title': 'Taste of Banua, <em class="italic font-normal text-habang">their stories</em>',
+          'outlet.kicker': 'Outlet Network', 'outlet.title': 'Find Mama Putri <em class="italic font-normal text-habang">in your city</em>',
+          'outlet.lead': '12 dine-in, takeaway, and frozen pickup outlets across Kalimantan & Java.',
+          'outlet.all': 'All', 'outlet.open': 'Open today', 'outlet.closed': 'Closed', 'outlet.maps': 'Directions', 'outlet.frozen': 'Frozen Available', 'outlet.flagship': 'Central Kitchen',
+          'faq.kicker': 'FAQ', 'faq.title': 'How can we <em class="italic font-normal text-habang">help you?</em>',
+          'faq.sub': 'Answers on frozen shelf life, inter-island shipping, MUI Halal certification, and family catering.',
+          'faq.helpT': 'Chat Admin on WhatsApp',
+          'cta.kicker': 'Kitchen Notes & Promos', 'cta.title': 'Get the <em class="italic font-normal text-kunyit-light">first-order promo</em>',
+          'cta.sub': 'Subscribe for 20% off your first order (<strong class="font-mono text-kunyit-light">PUTRI20</strong>), seasonal releases, and frozen dispatch schedules.',
+          'cta.ph': 'Your email address', 'cta.btn': 'Subscribe',
+          'cta.ok': 'Subscribed! Use code PUTRI20 at checkout for 20% off.', 'cta.bad': 'Please enter a valid email address.',
+          'foot.about': 'Since 1987, crafting Soto Banjar with 13 whole spices — now in 12 cities and shipped frozen across Indonesia.',
+          'foot.menu': 'Menu', 'foot.l1': 'Soto Banjar', 'foot.l2': 'Sides', 'foot.l3': 'Drinks', 'foot.l4': 'Frozen & Bundles', 'foot.l5': 'Family Bundle',
+          'foot.company': 'Explore', 'foot.contact': 'Central Kitchen & Contact', 'foot.hq': 'Banjarmasin Central Kitchen',
+          'foot.hours': 'Daily 08:00–21:00 WITA/WIB', 'foot.rights': 'All rights reserved.', 'foot.halal': 'MUI Halal Certified · P-IRT Registered',
+          'cart.title': 'Cart', 'cart.emptyT': 'Your cart is empty', 'cart.emptyD': 'Start with a warm bowl of Mama Putri Free-Range Chicken Soto Banjar.',
+          'cart.emptyBtn': 'Browse Menu', 'cart.subtotal': 'Subtotal', 'cart.shipNote': 'Shipping calculated at checkout', 'cart.total': 'Total',
+          'cart.checkout': 'Proceed to Checkout', 'cart.remove': 'Remove', 'cart.freeshipOk': 'Awesome! Your order qualifies for free shipping 🎉',
+          'cart.freeshipLeft': 'Add {x} more for free shipping', 'cart.added': '{x} added to cart', 'cart.removed': 'Item removed from cart',
+          'co.title': 'Order Checkout', 'co.step1': 'Address', 'co.step2': 'Shipping', 'co.step3': 'Payment',
+          'co.contact': 'Customer Details & Address', 'co.name': 'Full name <span class="text-habang">*</span>', 'co.namePh': 'e.g. Siti Rahmawati', 'co.nameErr': 'Please enter your full name.',
+          'co.phone': 'WhatsApp number <span class="text-habang">*</span>', 'co.phoneErr': 'Minimum 9 digits required.',
+          'co.email': 'Email (optional)', 'co.emailErr': 'Invalid email address.',
+          'co.address': 'Full address <span class="text-habang">*</span>', 'co.addressPh': 'Street, house number, RT/RW, district', 'co.addressErr': 'Minimum 12 characters required.',
+          'co.province': 'Province <span class="text-habang">*</span>', 'co.city': 'City / regency <span class="text-habang">*</span>', 'co.cityErr': 'Please select a city.',
+          'co.note': 'Kitchen notes (optional)', 'co.notePh': 'e.g. sambal on the side, no celery…',
+          'co.next': 'Continue to Shipping', 'co.next2': 'Continue to Payment', 'co.back': 'Back',
+          'co.shipTitle': 'Choose Delivery Method', 'co.insure': 'Delivery Insurance (+Rp5.000)', 'co.insureD': 'Full coverage if parcel is damaged or lost in transit.',
+          'co.payTitle': 'Payment Method', 'co.voucher': 'Promo Code (try: PUTRI20)', 'co.apply': 'Apply', 'co.place': 'Place Order',
+          'co.ringkasan': 'Order Summary', 'co.secure': 'Orders are verified directly by Mama Putri kitchen via WhatsApp.',
+          'co.subtotal': 'Subtotal', 'co.shipping': 'Shipping', 'co.coldPack': 'Cold Packaging', 'co.insurance': 'Insurance', 'co.codFee': 'COD Fee',
+          'co.discount': 'Promo Discount', 'co.shipDiscount': 'Free Shipping', 'co.total': 'Grand Total',
+          'co.voucherOk': 'Code {x} applied!', 'co.voucherNo': 'Promo code not found.', 'co.voucherMin': 'Minimum spend {x} for this code.',
+          'succ.title': 'Order Received!', 'succ.sub': 'Thank you for ordering from Soto Banjar Mama Putri. Confirm via WhatsApp so our kitchen can prepare it right away.',
+          'succ.wa': 'Confirm via WhatsApp', 'succ.close': 'Continue Shopping', 'succ.copy': 'Copy', 'succ.copied': 'Virtual Account copied',
+          'succ.shipTo': 'Ship to', 'succ.est': 'Est. arrival', 'succ.payMethod': 'Payment'
+        }
+      };
+
+      /* ---------- Verified Real Still-Life Food & Spice Images (ZERO HUMANS, ZERO BASE64) ---------- */
+      const PRODUCTS = [
+        {
+          id: 'soto-ayam', cat: 'soto', price: 39000, badge: { id: 'Terlaris', en: 'Best Seller', tone: 'bg-kunyit text-ulin' },
+          img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Soto_banjar,_Pak_Ahmat,_Martapura,_South_Kalimantan,_2018-07-28_01.jpg?width=900',
+          fallback: 'https://placehold.co/800x600/241A11/E3B465?text=Soto+Banjar+Ayam',
+          name: { id: 'Soto Banjar Ayam Kampung', en: 'Free-Range Chicken Soto Banjar' },
+          desc: { id: 'Kuah rempah bening 13 bumbu, ayam kampung suwir, ketupat janur, soun, telur rebus, dan sambal habang.', en: 'Clear 13-spice broth, shredded free-range chicken, woven ketupat, glass noodles, egg & habang sambal.' }
+        },
+        {
+          id: 'soto-daging', cat: 'soto', price: 45000, badge: null,
+          img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Soto_Betawi_(brighter).jpg?width=900',
+          fallback: 'https://placehold.co/800x600/241A11/E3B465?text=Soto+Banjar+Daging',
+          name: { id: 'Soto Banjar Daging Sapi', en: 'Braised Beef Soto Banjar' },
+          desc: { id: 'Potongan daging sapi empuk rebusan 6 jam dalam kuah rempah wangi dengan ketupat dan perkedel.', en: 'Tender 6-hour simmered beef in fragrant spiced broth served with ketupat and perkedel.' }
+        },
+        {
+          id: 'soto-komplit', cat: 'soto', price: 52000, badge: { id: 'Favorit', en: 'Signature', tone: 'bg-habang text-ivory' },
+          img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Soto_Banjar.JPG?width=900',
+          fallback: 'https://placehold.co/800x600/241A11/E3B465?text=Soto+Banjar+Komplit',
+          name: { id: 'Soto Banjar Komplit Mama Putri', en: 'Mama Putri Complete Soto Banjar' },
+          desc: { id: 'Perpaduan ayam kampung & daging sapi, dua butir telur, perkedel kentang, dan ketupat janur penuh.', en: 'Both free-range chicken & beef, double egg, potato perkedel, and generous woven ketupat.' }
+        },
+        {
+          id: 'perkedel', cat: 'pelengkap', price: 8000, badge: null,
+          img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Perkedel_kentang.JPG?width=900',
+          fallback: 'https://placehold.co/800x600/241A11/E3B465?text=Perkedel+Kentang',
+          name: { id: 'Perkedel Kentang (3 pcs)', en: 'Potato Perkedel (3 pcs)' },
+          desc: { id: 'Kentang tumbuk goreng keemasan dengan daun seledri dan pala, renyah di luar lembut di dalam.', en: 'Golden-fried mashed potato patties with celery and nutmeg — crisp outside, pillowy inside.' }
+        },
+        {
+          id: 'ketupat', cat: 'pelengkap', price: 6000, badge: null,
+          img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kulit_ketupat.JPG?width=900',
+          fallback: 'https://placehold.co/800x600/241A11/E3B465?text=Ketupat+Janur',
+          name: { id: 'Ketupat Janur Segar (2 pcs)', en: 'Fresh Woven Ketupat (2 pcs)' },
+          desc: { id: 'Dianyam dari daun kelapa muda setiap pagi, dimasak pulen dan wangi alami.', en: 'Woven from young coconut fronds every morning, cooked tender with natural fragrance.' }
+        },
+        {
+          id: 'es-teh', cat: 'minuman', price: 8000, badge: null,
+          img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Iced_tea_(Unsplash).jpg?width=900',
+          fallback: 'https://placehold.co/800x600/241A11/E3B465?text=Es+Teh+Manis',
+          name: { id: 'Es Teh Tubruk Manis', en: 'Iced Brewed Sweet Tea' },
+          desc: { id: 'Seduhan teh melati tubruk khas warung, manis pas dan menyegarkan.', en: 'Traditional jasmine leaf brew, lightly sweetened over crystal ice.' }
+        },
+        {
+          id: 'es-jeruk', cat: 'minuman', price: 12000, badge: null,
+          img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Limeade.jpg?width=900',
+          fallback: 'https://placehold.co/800x600/241A11/E3B465?text=Es+Jeruk+Peras',
+          name: { id: 'Es Jeruk Peras Segar', en: 'Fresh Iced Lime Juice' },
+          desc: { id: 'Perasan jeruk nipis & jeruk peras murni, penyeimbang sempurna kuah rempah hangat.', en: 'Freshly squeezed citrus over ice — the bright companion to warm spiced broth.' }
+        },
+        {
+          id: 'frozen-ayam', cat: 'frozen', price: 69000, badge: { id: 'Frozen 30 Hari', en: '30-Day Frozen', tone: 'bg-janur text-ivory' },
+          img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Aneka_rempah_dan_bumbu_dapur.jpg?width=900',
+          fallback: 'https://placehold.co/800x600/241A11/E3B465?text=Frozen+Soto+Ayam',
+          name: { id: 'Frozen Soto Ayam (2 porsi)', en: 'Frozen Chicken Soto (2 servings)' },
+          desc: { id: 'Segel vakum terpisah: kuah rempah, suwiran ayam, soun, sambal habang & ketupat. Tinggal panaskan 5 menit.', en: 'Vacuum-sealed separately: spiced broth, chicken, glass noodles, sambal & ketupat. Reheat in 5 mins.' }
+        },
+        {
+          id: 'paket-berdua', cat: 'paket', price: 109000, badge: { id: 'Hemat', en: 'Value', tone: 'bg-kunyit text-ulin' },
+          img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Soto_ayam.JPG?width=900',
+          fallback: 'https://placehold.co/800x600/241A11/E3B465?text=Paket+Berdua',
+          name: { id: 'Paket Berdua Hangat', en: 'Warm Bundle for Two' },
+          desc: { id: '2× Soto Banjar Ayam, 2× Ketupat, 1 porsi Perkedel (3 pcs), Sambal habang, dan 2× Es Teh Manis.', en: '2× Chicken Soto Banjar, 2× Ketupat, Perkedel (3 pcs), Habang sambal & 2× Iced Sweet Tea.' }
+        },
+        {
+          id: 'paket-keluarga', cat: 'paket', price: 199000, badge: { id: 'Hemat 18%', en: 'Save 18%', tone: 'bg-habang text-ivory' },
+          img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Soto_Banjar_Bang_Amat.jpg?width=900',
+          fallback: 'https://placehold.co/800x600/241A11/E3B465?text=Paket+Keluarga',
+          name: { id: 'Paket Keluarga (4 Porsi)', en: 'Family Bundle (4 Servings)' },
+          desc: { id: '4× Soto Banjar Ayam Kampung, 4× Ketupat janur, 4× Perkedel, Sambal habang, dan 4× Es Teh Manis.', en: '4× Free-Range Chicken Soto, 4× Ketupat, 4× Perkedel, Habang sambal & 4× Iced Sweet Tea.' }
+        }
+      ];
+
+      /* ---------- Indonesia Shipping Zones ---------- */
+      const REGIONS = {
+        'Kalimantan Selatan': { zone: 'kalsel', base: 14000, eta: [0, 1], cities: ['Banjarmasin', 'Banjarbaru', 'Martapura', 'Pelaihari', 'Barabai'] },
+        'Kalimantan Timur': { zone: 'kalimantan', base: 18000, eta: [1, 2], cities: ['Balikpapan', 'Samarinda', 'Bontang', 'Tenggarong', 'Berau'] },
+        'Kalimantan Tengah': { zone: 'kalimantan', base: 19000, eta: [1, 3], cities: ['Palangkaraya', 'Sampit', 'Pangkalan Bun'] },
+        'Kalimantan Barat': { zone: 'kalimantan', base: 22000, eta: [2, 3], cities: ['Pontianak', 'Singkawang', 'Ketapang'] },
+        'DKI Jakarta': { zone: 'jabodetabek', base: 15000, eta: [0, 1], cities: ['Jakarta Selatan', 'Jakarta Pusat', 'Jakarta Barat', 'Jakarta Timur', 'Jakarta Utara'] },
+        'Banten': { zone: 'jabodetabek', base: 16000, eta: [0, 1], cities: ['Tangerang Selatan', 'Tangerang', 'Serang', 'Cilegon'] },
+        'Jawa Barat': { zone: 'jawa', base: 18000, eta: [1, 2], cities: ['Bandung', 'Depok', 'Bekasi', 'Bogor', 'Cirebon', 'Tasikmalaya'] },
+        'Jawa Tengah': { zone: 'jawa', base: 19000, eta: [1, 3], cities: ['Semarang', 'Solo', 'Magelang', 'Purwokerto', 'Pekalongan'] },
+        'DI Yogyakarta': { zone: 'jawa', base: 19000, eta: [1, 3], cities: ['Yogyakarta', 'Sleman', 'Bantul'] },
+        'Jawa Timur': { zone: 'jawa', base: 20000, eta: [1, 3], cities: ['Surabaya', 'Malang', 'Sidoarjo', 'Kediri', 'Banyuwangi'] },
+        'Bali': { zone: 'balisul', base: 24000, eta: [2, 4], cities: ['Denpasar', 'Badung', 'Gianyar', 'Tabanan'] },
+        'Sulawesi Selatan': { zone: 'balisul', base: 25000, eta: [2, 4], cities: ['Makassar', 'Gowa', 'Parepare'] },
+        'Sulawesi Utara': { zone: 'balisul', base: 28000, eta: [2, 4], cities: ['Manado', 'Bitung', 'Tomohon'] },
+        'Sumatra Utara': { zone: 'sumatra', base: 27000, eta: [2, 4], cities: ['Medan', 'Binjai', 'Deli Serdang'] },
+        'Sumatra Selatan': { zone: 'sumatra', base: 26000, eta: [2, 4], cities: ['Palembang', 'Lubuklinggau', 'Prabumulih'] },
+        'Sumatra Barat': { zone: 'sumatra', base: 27000, eta: [2, 4], cities: ['Padang', 'Bukittinggi', 'Payakumbuh'] },
+        'Lampung': { zone: 'sumatra', base: 24000, eta: [2, 3], cities: ['Bandar Lampung', 'Metro'] },
+        'Papua & Maluku': { zone: 'timur', base: 36000, eta: [3, 6], cities: ['Jayapura', 'Ambon', 'Ternate', 'Sorong', 'Kupang'] }
+      };
+
+      const VOUCHERS = {
+        PUTRI20: { type: 'percent', value: 0.20, min: 50000, max: 60000 },
+        MAMAPUTRI20: { type: 'percent', value: 0.20, min: 50000, max: 60000 },
+        BANUA20: { type: 'percent', value: 0.20, min: 50000, max: 60000 },
+        ONGKIRGRATIS: { type: 'ship', value: 30000, min: 150000 }
+      };
+
+      const TESTIMONIALS = [
+        {
+          initials: 'RN', name: 'Rizky Nugraha', city: 'Balikpapan',
+          item: { id: 'Frozen Soto Ayam (2 porsi)', en: 'Frozen Chicken Soto (2 servings)' },
+          text: {
+            id: 'Begitu dipanaskan, aroma kayu manis dan pekaknya langsung memenuhi dapur. Rasanya persis seperti makan di pinggir Martapura. Kemasan vakumnya rapi sekali dan masih beku saat sampai.',
+            en: 'The moment it simmered, the cinnamon and star anise filled our kitchen. Tastes just like home by the Martapura River. Arrived still frozen solid and cleanly packed.'
+          }
+        },
+        {
+          initials: 'DM', name: 'Dewi Marlina', city: 'Jakarta Selatan',
+          item: { id: 'Paket Keluarga (4 Porsi)', en: 'Family Bundle (4 Servings)' },
+          text: {
+            id: 'Pesan Paket Keluarga untuk makan malam akhir pekan. Ayam kampungnya empuk, kuahnya bening tapi rempahnya terasa dalam, perkedelnya tidak berminyak, sambal habangnya bikin nambah.',
+            en: 'Ordered the Family Bundle for weekend dinner. Tender free-range chicken, clear broth with deep spice aroma, crisp non-greasy perkedel, and addictive habang sambal.'
+          }
+        },
+        {
+          initials: 'AH', name: 'Ahmad Hidayat', city: 'Surabaya',
+          item: { id: 'Soto Banjar Komplit', en: 'Mama Putri Complete Soto' },
+          text: {
+            id: 'Sudah lama merantau di Surabaya dan susah cari Soto Banjar yang kuahnya tidak asal kuning. Punya Mama Putri ini autentik banget — ketupat janurnya juga wangi.',
+            en: 'Living away in Surabaya, it is rare to find authentic Banjarese soto. Mama Putri nails the real clear golden spice balance — even the woven ketupat smells fragrant.'
+          }
+        }
+      ];
+
+      const OUTLETS = [
+        { name: 'Dapur Pusat Banjarmasin', region: 'Kalimantan', city: 'Banjarmasin', addr: 'Jl. A. Yani Km 4,5 No. 88, Banjarmasin', hours: '08.00–21.00 WITA', openH: 8, closeH: 21, flagship: true, frozen: true },
+        { name: 'Mama Putri Balikpapan', region: 'Kalimantan', city: 'Balikpapan', addr: 'Jl. Jenderal Sudirman No. 41, Balikpapan', hours: '08.30–21.00 WITA', openH: 8.5, closeH: 21, frozen: true },
+        { name: 'Mama Putri Samarinda', region: 'Kalimantan', city: 'Samarinda', addr: 'Jl. Bhayangkara No. 19, Samarinda', hours: '08.30–21.00 WITA', openH: 8.5, closeH: 21, frozen: true },
+        { name: 'Mama Putri Kemang', region: 'Jabodetabek', city: 'Jakarta Selatan', addr: 'Jl. Kemang Raya No. 62, Jakarta Selatan', hours: '09.00–21.30 WIB', openH: 9, closeH: 21.5, frozen: true },
+        { name: 'Mama Putri Puri Indah', region: 'Jabodetabek', city: 'Jakarta Barat', addr: 'Jl. Puri Indah Raya Blok I No. 14, Jakarta Barat', hours: '09.00–21.00 WIB', openH: 9, closeH: 21, frozen: true },
+        { name: 'Mama Putri BSD City', region: 'Jabodetabek', city: 'Tangerang', addr: 'Ruko Golden Madrid 2 Blok C No. 7, BSD', hours: '09.00–21.00 WIB', openH: 9, closeH: 21, frozen: true },
+        { name: 'Mama Putri Margonda', region: 'Jabodetabek', city: 'Depok', addr: 'Jl. Margonda Raya No. 218, Depok', hours: '09.00–21.00 WIB', openH: 9, closeH: 21, frozen: true },
+        { name: 'Mama Putri Summarecon', region: 'Jabodetabek', city: 'Bekasi', addr: 'Boulevard Ahmad Yani Blok M No. 12, Bekasi', hours: '09.00–21.00 WIB', openH: 9, closeH: 21, frozen: false },
+        { name: 'Mama Putri Riau Bandung', region: 'Jawa', city: 'Bandung', addr: 'Jl. L.L.R.E. Martadinata No. 94, Bandung', hours: '09.00–21.00 WIB', openH: 9, closeH: 21, frozen: true },
+        { name: 'Mama Putri Pandanaran', region: 'Jawa', city: 'Semarang', addr: 'Jl. Pandanaran No. 57, Semarang', hours: '08.30–20.30 WIB', openH: 8.5, closeH: 20.5, frozen: true },
+        { name: 'Mama Putri Kaliurang', region: 'Jawa', city: 'Yogyakarta', addr: 'Jl. Kaliurang Km 5,2 No. 31, Sleman', hours: '08.30–21.00 WIB', openH: 8.5, closeH: 21, frozen: true },
+        { name: 'Mama Putri Darmo', region: 'Jawa', city: 'Surabaya', addr: 'Jl. Raya Darmo Permai I No. 25, Surabaya', hours: '09.00–21.00 WIB', openH: 9, closeH: 21, frozen: true }
+      ];
+
+      const FAQS = [
+        {
+          q: { id: 'Apakah Soto Banjar Mama Putri 100% Halal?', en: 'Is Soto Banjar Mama Putri 100% Halal?' },
+          a: { id: 'Ya, seluruh bahan baku — ayam kampung, daging sapi, rempah, dan pelengkap — bersertifikat Halal MUI dan diolah di dapur terstandar food safety tanpa bahan pengawet.', en: 'Yes, all ingredients — free-range chicken, beef, whole spices, and sides — are MUI Halal certified and prepared in our food-safety certified kitchens with zero preservatives.' }
+        },
+        {
+          q: { id: 'Berapa lama Soto Banjar Frozen tahan saat dikirim ke luar pulau?', en: 'How long does the Frozen Soto Banjar stay fresh during inter-island shipping?' },
+          a: { id: 'Kemasan vakum kami disertai aluminium thermal foil dan ice gel yang menjaga suhu dingin hingga 48–72 jam di perjalanan. Begitu tiba dan masuk freezer (-18°C), soto tahan hingga 30 hari.', en: 'Our vacuum packs ship with thermal foil and ice gel keeping temperatures cold for 48–72 hours in transit. Once placed in your freezer (-18°C), it keeps up to 30 days.' }
+        },
+        {
+          q: { id: 'Bagaimana cara memanaskan Soto Banjar Frozen di rumah?', en: 'How do I reheat the Frozen Soto Banjar at home?' },
+          a: { id: 'Diamkan kemasan di suhu ruang 15 menit, didihkan kuah di panci 3–5 menit, kukus atau rendam ketupat dalam air panas, lalu susun soun, ayam suwir, dan siram kuah panas.', en: 'Thaw for 15 minutes at room temperature, bring the broth to a simmer for 3–5 minutes, steam or warm the ketupat, assemble glass noodles & shredded chicken, then ladle the hot broth over.' }
+        },
+        {
+          q: { id: 'Apakah kuah Soto Banjar Mama Putri memakai santan?', en: 'Does Mama Putri Soto Banjar broth contain coconut milk?' },
+          a: { id: 'Sesuai tradisi asli Banjarmasin, kuah kami bening keemasan dari kaldu ayam kampung dan 13 rempah utuh — tanpa santan — sehingga ringan namun sangat kaya aroma.', en: 'True to Banjarmasin tradition, our broth is clear golden free-range chicken stock infused with 13 whole spices — no coconut milk — making it light yet deeply aromatic.' }
+        },
+        {
+          q: { id: 'Bagaimana cara mendapatkan gratis ongkir?', en: 'How do I qualify for free shipping?' },
+          a: { id: 'Belanja minimal Rp250.000 otomatis mendapat potongan ongkir hingga Rp30.000 saat checkout. Anda juga bisa memasukkan kode PUTRI20 untuk diskon 20% pesanan pertama.', en: 'Orders of Rp250.000 or more automatically receive up to Rp30.000 off shipping at checkout. You can also enter PUTRI20 for 20% off your first order.' }
+        },
+        {
+          q: { id: 'Apakah melayani pesanan katering acara atau hantaran keluarga?', en: 'Do you accept catering or family gift box orders?' },
+          a: { id: 'Tentu! Kami melayani pesanan 20–500 porsi untuk syukuran, arisan, rapat kantor, maupun hantaran hari raya. Hubungi admin WhatsApp kami minimal H-2.', en: 'Certainly! We cater 20–500 servings for family gatherings, office events, and holiday hampers. Reach out on WhatsApp at least 2 days ahead.' }
+        }
+      ];
+
+      /* ---------- Application State ---------- */
+      const state = {
+        lang: storage.get('mp_lang', 'id'),
+        cat: 'all',
+        search: '',
+        outletRegion: 'all',
+        cart: storage.get('mp_cart', []),
+        est: storage.get('mp_est', { province: '', city: '', qty: 1, method: 'regular' }),
+        checkoutStep: 1,
+        shipMethod: 'regular',
+        insure: false,
+        payMethod: 'va_bca',
+        voucher: null
+      };
+
+      const t = (key, vars = {}) => {
+        let str = (I18N[state.lang] && I18N[state.lang][key]) || I18N.id[key] || key;
+        Object.keys(vars).forEach((k) => { str = str.replace(`{${k}}`, vars[k]); });
+        return str;
+      };
+
+      const dateRange = (min, max) => {
+        const loc = state.lang === 'en' ? 'en-GB' : 'id-ID';
+        const d1 = new Date(); d1.setDate(d1.getDate() + min);
+        const d2 = new Date(); d2.setDate(d2.getDate() + max);
+        const f1 = d1.toLocaleDateString(loc, { day: 'numeric', month: 'short' });
+        const f2 = d2.toLocaleDateString(loc, { day: 'numeric', month: 'short' });
+        return min === max ? f1 : `${f1} – ${f2}`;
+      };
+
+      /* ---------- Toast System ---------- */
+      function showToast(message) {
+        const wrap = $('#toastWrap');
+        const el = document.createElement('div');
+        el.className = 'toast-item pointer-events-auto bg-ulin text-ivory border border-kunyit/40 px-4 py-2.5 rounded-full text-xs font-semibold shadow-xl flex items-center gap-2';
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-kunyit-light flex-none"></span><span>${esc(message)}</span>`;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.classList.add('out');
+          setTimeout(() => el.remove(), 280);
+        }, 2600);
+      }
+
+      /* ---------- Safe Clipboard Copy (execCommand fallback) ---------- */
+      function copyText(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(t('succ.copied'));
+        } catch {
+          showToast(text);
+        }
+      }
+
+      /* ---------- Cart Helpers ---------- */
+      function saveCart() {
+        storage.set('mp_cart', state.cart);
+        renderCartUI();
+      }
+
+      function addToCart(productId, qty = 1) {
+        const prod = PRODUCTS.find((p) => p.id === productId);
+        if (!prod) return;
+        const existing = state.cart.find((c) => c.id === productId);
+        if (existing) existing.qty = Math.min(30, existing.qty + qty);
+        else state.cart.push({ id: productId, qty });
+        saveCart();
+        showToast(t('cart.added', { x: prod.name[state.lang] }));
+      }
+
+      function setCartQty(productId, qty) {
+        if (qty <= 0) {
+          state.cart = state.cart.filter((c) => c.id !== productId);
+          showToast(t('cart.removed'));
+        } else {
+          const item = state.cart.find((c) => c.id === productId);
+          if (item) item.qty = Math.min(30, qty);
+        }
+        saveCart();
+      }
+
+      function getCartSubtotal() {
+        return state.cart.reduce((sum, item) => {
+          const p = PRODUCTS.find((x) => x.id === item.id);
+          return sum + (p ? p.price * item.qty : 0);
+        }, 0);
+      }
+
+      function getCartCount() {
+        return state.cart.reduce((sum, item) => sum + item.qty, 0);
+      }
+
+      function hasFrozenInCart() {
+        return state.cart.some((item) => {
+          const p = PRODUCTS.find((x) => x.id === item.id);
+          return p && p.cat === 'frozen';
+        });
+      }
+
+      /* ---------- Shipping Rate Calculator ---------- */
+      function calcShippingOptions(province, qty) {
+        const reg = REGIONS[province] || { zone: 'jawa', base: 20000, eta: [1, 3] };
+        const extra = Math.max(0, qty - 1) * 4500;
+        const regularCost = round500(reg.base + extra);
+        const cargoCost = round500(reg.base * 1.15 + extra + 5000);
+        const expressCost = round500(reg.base * 1.65 + extra + 8000);
+        return [
+          {
+            id: 'regular',
+            name: state.lang === 'en' ? 'Regular Delivery (JNE / J&T)' : 'Kurir Reguler (JNE / J&T)',
+            eta: reg.eta,
+            price: regularCost,
+            tag: t('est.cheapest')
+          },
+          {
+            id: 'cargo',
+            name: state.lang === 'en' ? 'Cold Cargo (Thermal + Ice Gel)' : 'Kargo Dingin (Termal + Ice Gel)',
+            eta: [Math.max(1, reg.eta[0]), Math.max(2, reg.eta[1])],
+            price: cargoCost
+          },
+          {
+            id: 'express',
+            name: state.lang === 'en' ? 'Air Express / Next-Day' : 'Ekspres Udara / Esok Sampai',
+            eta: [Math.max(0, reg.eta[0] - 1), Math.max(1, reg.eta[0] + 1)],
+            price: expressCost
+          }
+        ];
+      }
+
+      /* ---------- Render Functions ---------- */
+      function applyI18n() {
+        document.documentElement.lang = state.lang;
+        $$('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (I18N[state.lang][k]) el.innerHTML = I18N[state.lang][k];
+        });
+        $$('[data-i18n-ph]').forEach((el) => {
+          const k = el.getAttribute('data-i18n-ph');
+          if (I18N[state.lang][k]) el.setAttribute('placeholder', I18N[state.lang][k]);
+        });
+        $$('.lang-btn').forEach((btn) => {
+          const on = btn.dataset.lang === state.lang;
+          btn.className = `lang-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider transition ${on ? 'bg-kunyit text-ulin' : 'text-sand/70 hover:text-ivory'}`;
+          btn.setAttribute('aria-pressed', String(on));
+        });
+      }
+
+      function renderMenuTabs() {
+        const cats = ['all', 'soto', 'pelengkap', 'minuman', 'frozen', 'paket'];
+        $('#menuTabs').innerHTML = cats.map((c) => {
+          const active = state.cat === c;
+          return `<button type="button" role="tab" aria-selected="${active}" data-cat="${c}"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition border ${active ? 'bg-ulin text-kunyit-light border-ulin' : 'bg-ivory text-ink-soft border-hairline hover:border-kunyit hover:text-ink'}">
+            ${esc(t('menu.cat.' + c))}
+          </button>`;
+        }).join('');
+      }
+
+      function renderProducts() {
+        const q = state.search.trim().toLowerCase();
+        const filtered = PRODUCTS.filter((p) => {
+          const matchCat = state.cat === 'all' || p.cat === state.cat;
+          const matchSearch = !q || p.name[state.lang].toLowerCase().includes(q) || p.desc[state.lang].toLowerCase().includes(q) || p.cat.includes(q);
+          return matchCat && matchSearch;
+        });
+
+        const grid = $('#productGrid');
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="col-span-full text-center py-14 text-ink-soft text-sm bg-ivory rounded-2xl border border-hairline">${esc(t('menu.empty'))}</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((p) => {
+          const inCart = state.cart.find((c) => c.id === p.id);
+          const badgeHtml = p.badge
+            ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-sm ${p.badge.tone}">${esc(p.badge[state.lang])}</span>`
+            : '';
+          return `
+            <article class="group bg-ivory rounded-2xl border border-hairline overflow-hidden flex flex-col hover:border-kunyit hover:shadow-xl hover:shadow-ink/5 transition duration-300">
+              <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+                <img src="${p.img}" alt="${esc(p.name[state.lang])}" loading="lazy"
+                  class="w-full h-full object-cover culinary-photo"
+                  onerror="this.onerror=null;this.src='${p.fallback}';" />
+                ${badgeHtml}
+              </div>
+              <div class="p-4 sm:p-5 flex-1 flex flex-col">
+                <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-faint mb-1">${esc(t('menu.cat.' + p.cat))}</span>
+                <h3 class="font-serif text-xl font-bold text-ink leading-snug">${esc(p.name[state.lang])}</h3>
+                <p class="text-xs text-ink-soft leading-relaxed mt-1.5 mb-4 flex-1">${esc(p.desc[state.lang])}</p>
+                <div class="pt-3 border-t border-dashed border-hairline flex items-center justify-between gap-2 mt-auto">
+                  <span class="font-mono font-bold text-base text-habang">${fmt(p.price)}</span>
+                  ${inCart ? `
+                    <div class="inline-flex items-center h-9 rounded-full bg-white border border-habang/40 overflow-hidden">
+                      <button type="button" data-dec="${p.id}" class="w-8 h-full grid place-items-center text-habang font-bold hover:bg-sand/60" aria-label="Kurangi">&minus;</button>
+                      <span class="w-7 text-center font-mono text-xs font-bold text-ink">${inCart.qty}</span>
+                      <button type="button" data-inc="${p.id}" class="w-8 h-full grid place-items-center text-habang font-bold hover:bg-sand/60" aria-label="Tambah">+</button>
+                    </div>
+                  ` : `
+                    <button type="button" data-add="${p.id}" class="h-9 px-4 rounded-full bg-habang hover:bg-habang-dark text-ivory text-xs font-bold transition inline-flex items-center gap-1.5">
+                      <span>+ ${esc(t('menu.add'))}</span>
+                    </button>
+                  `}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderTestimonials() {
+        $('#testiGrid').innerHTML = TESTIMONIALS.map((item) => `
+          <article class="reveal bg-ivory rounded-2xl border border-hairline p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-0.5 text-kunyit mb-3" aria-label="5 bintang">
+                ${Array(5).fill('<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>').join('')}
+              </div>
+              <p class="font-serif italic text-lg text-ink leading-relaxed">&ldquo;${esc(item.text[state.lang])}&rdquo;</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-dashed border-hairline flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full bg-ulin text-kunyit-light font-serif font-bold text-sm grid place-items-center flex-none border border-kunyit/40">${item.initials}</span>
+              <div class="min-w-0">
+                <strong class="block text-sm text-ink leading-tight">${esc(item.name)}</strong>
+                <span class="block text-xs text-ink-faint truncate">${esc(item.city)} &middot; ${esc(item.item[state.lang])}</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function renderOutlets() {
+        const regions = ['all', 'Kalimantan', 'Jabodetabek', 'Jawa'];
+        $('#outletChips').innerHTML = regions.map((r) => {
+          const active = state.outletRegion === r;
+          const label = r === 'all' ? t('outlet.all') : r;
+          return `<button type="button" data-region="${r}" class="px-4 py-1.5 rounded-full text-xs font-bold border transition ${active ? 'bg-ulin text-kunyit-light border-ulin' : 'bg-ivory text-ink-soft border-hairline hover:border-kunyit'}">${esc(label)}</button>`;
+        }).join('');
+
+        const nowH = new Date().getHours() + new Date().getMinutes() / 60;
+        const list = OUTLETS.filter((o) => state.outletRegion === 'all' || o.region === state.outletRegion);
+
+        $('#outletGrid').innerHTML = list.map((o) => {
+          const isOpen = nowH >= o.openH && nowH < o.closeH;
+          const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Soto Banjar Mama Putri ' + o.city + ' ' + o.addr)}`;
+          return `
+            <article class="bg-ivory rounded-2xl border border-hairline p-5 flex flex-col justify-between hover:border-kunyit transition">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <h3 class="font-serif text-xl font-bold text-ink leading-snug">${esc(o.name)}</h3>
+                  <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full ${o.flagship ? 'bg-habang text-ivory' : 'bg-sand text-ink-soft'} flex-none">${o.flagship ? esc(t('outlet.flagship')) : esc(o.city)}</span>
+                </div>
+                <p class="text-xs text-ink-soft leading-relaxed">${esc(o.addr)}</p>
+                <div class="flex flex-wrap items-center gap-2 mt-3">
+                  <span class="font-mono text-[11px] text-ink-faint">${esc(o.hours)}</span>
+                  ${o.frozen ? `<span class="px-2 py-0.5 rounded-full bg-janur/12 text-janur text-[10px] font-bold">${esc(t('outlet.frozen'))}</span>` : ''}
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-dashed border-hairline flex items-center justify-between text-xs">
+                <span class="inline-flex items-center gap-1.5 font-bold ${isOpen ? 'text-janur' : 'text-habang'}">
+                  <span class="w-1.5 h-1.5 rounded-full ${isOpen ? 'bg-janur' : 'bg-habang'}"></span>
+                  ${isOpen ? esc(t('outlet.open')) : esc(t('outlet.closed'))}
+                </span>
+                <a href="${mapsUrl}" target="_blank" rel="noopener" class="font-bold text-habang hover:underline inline-flex items-center gap-1">
+                  <span>${esc(t('outlet.maps'))}</span> &rarr;
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderFaq() {
+        $('#faqAcc').innerHTML = FAQS.map((f, idx) => `
+          <div class="acc-item" data-acc="${idx}">
+            <button type="button" class="acc-trigger w-full py-5 flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base text-ink hover:text-habang transition" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+              <span>${esc(f.q[state.lang])}</span>
+              <span class="acc-plus w-7 h-7 rounded-full bg-ivory border border-hairline grid place-items-center text-ink-soft flex-none transition-transform duration-300 ${idx === 0 ? 'rotate-45 bg-habang text-ivory border-habang' : ''}">+</span>
+            </button>
+            <div class="acc-panel" style="${idx === 0 ? 'max-height:220px' : ''}">
+              <p class="pb-5 pr-8 text-sm text-ink-soft leading-relaxed">${esc(f.a[state.lang])}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderCartUI() {
+        const count = getCartCount();
+        const subtotal = getCartSubtotal();
+        const badge = $('#cartBadge');
+        badge.textContent = count;
+        badge.classList.toggle('scale-0', count === 0);
+        badge.classList.toggle('scale-100', count > 0);
+        $('#headerCartTotal').textContent = fmt(subtotal);
+        $('#drawerCount').textContent = count;
+
+        const target = 250000;
+        const pct = Math.min(100, Math.round((subtotal / target) * 100));
+        $('#freeshipPct').textContent = pct + '%';
+        $('#freeshipFill').style.width = pct + '%';
+        $('#freeshipText').textContent = subtotal >= target
+          ? t('cart.freeshipOk')
+          : t('cart.freeshipLeft', { x: fmt(target - subtotal) });
+
+        const emptyEl = $('#cartEmpty');
+        const listEl = $('#cartItems');
+        const footEl = $('#cartFoot');
+
+        if (!state.cart.length) {
+          emptyEl.classList.remove('hidden');
+          listEl.innerHTML = '';
+          footEl.classList.add('hidden');
+        } else {
+          emptyEl.classList.add('hidden');
+          footEl.classList.remove('hidden');
+          listEl.innerHTML = state.cart.map((item) => {
+            const p = PRODUCTS.find((x) => x.id === item.id);
+            if (!p) return '';
+            return `
+              <div class="py-4 flex gap-3.5 items-center">
+                <img src="${p.img}" alt="${esc(p.name[state.lang])}" class="w-16 h-16 rounded-xl object-cover border border-hairline flex-none culinary-photo" onerror="this.onerror=null;this.src='${p.fallback}';" />
+                <div class="flex-1 min-w-0">
+                  <h4 class="font-serif font-bold text-base text-ink leading-snug truncate">${esc(p.name[state.lang])}</h4>
+                  <div class="font-mono text-xs text-habang font-semibold mt-0.5">${fmt(p.price * item.qty)}</div>
+                  <div class="flex items-center justify-between mt-2">
+                    <div class="inline-flex items-center h-7 rounded-full bg-white border border-hairline">
+                      <button type="button" data-dec="${p.id}" class="w-7 h-full grid place-items-center text-xs font-bold text-ink-soft hover:text-habang">&minus;</button>
+                      <span class="w-6 text-center font-mono text-xs font-bold text-ink">${item.qty}</span>
+                      <button type="button" data-inc="${p.id}" class="w-7 h-full grid place-items-center text-xs font-bold text-ink-soft hover:text-habang">+</button>
+                    </div>
+                    <button type="button" data-remove="${p.id}" class="text-[11px] font-semibold text-ink-faint hover:text-habang underline">${esc(t('cart.remove'))}</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          $('#cartSubtotal').textContent = fmt(subtotal);
+          $('#cartTotal').textContent = fmt(subtotal);
+        }
+        renderProducts();
+      }
+
+      /* ---------- Province / City Selects ---------- */
+      function populateProvinces(selectEl, selectedVal) {
+        const opts = [`<option value="">${esc(t('est.choose'))}</option>`]
+          .concat(Object.keys(REGIONS).map((prov) => `<option value="${esc(prov)}" ${prov === selectedVal ? 'selected' : ''}>${esc(prov)}</option>`));
+        selectEl.innerHTML = opts.join('');
+      }
+
+      function populateCities(selectEl, province, selectedCity) {
+        if (!province || !REGIONS[province]) {
+          selectEl.disabled = true;
+          selectEl.innerHTML = `<option value="">${esc(t('est.chooseCity'))}</option>`;
+          return;
+        }
+        selectEl.disabled = false;
+        selectEl.innerHTML = REGIONS[province].cities.map((c) => `<option value="${esc(c)}" ${c === selectedCity ? 'selected' : ''}>${esc(c)}</option>`).join('');
+      }
+
+      function renderEstimatorResult() {
+        const prov = $('#estProvince').value;
+        const wrap = $('#estProvWrap');
+        if (!prov) {
+          wrap.classList.add('field-invalid');
+          return;
+        }
+        wrap.classList.remove('field-invalid');
+        const city = $('#estCity').value || REGIONS[prov].cities[0];
+        const qty = Number($('#estQty').value) || 1;
+        const preferred = $('#estMethod').value;
+
+        state.est = { province: prov, city, qty, method: preferred };
+        storage.set('mp_est', state.est);
+
+        const options = calcShippingOptions(prov, qty);
+        $('#estRoute').textContent = `Banjarmasin → ${city}`;
+        $('#estOptions').innerHTML = options.map((o) => {
+          const isSelected = o.id === preferred;
+          return `
+            <div class="p-3 rounded-xl border ${isSelected ? 'border-habang bg-[#FFF8EE]' : 'border-hairline bg-white'} flex items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-ink flex items-center gap-1.5">
+                  <span>${esc(o.name)}</span>
+                  ${o.tag ? `<span class="px-1.5 py-0.5 rounded bg-janur/15 text-janur text-[10px] font-bold">${esc(o.tag)}</span>` : ''}
+                </div>
+                <span class="text-ink-faint">${esc(t('est.arrive'))}: ${dateRange(o.eta[0], o.eta[1])}</span>
+              </div>
+              <span class="font-mono font-bold text-ink text-sm">${fmt(o.price)}</span>
+            </div>
+          `;
+        }).join('');
+        $('#estResult').classList.remove('hidden');
+      }
+
+      /* ---------- Checkout Flow ---------- */
+      function computeTotals() {
+        const subtotal = getCartSubtotal();
+        const prov = $('#coProvince').value || state.est.province || 'DKI Jakarta';
+        const qty = Math.max(1, Math.ceil(getCartCount() / 2));
+        const shipOpts = calcShippingOptions(prov, qty);
+        const selectedShip = shipOpts.find((o) => o.id === state.shipMethod) || shipOpts[0];
+        const rawShip = selectedShip.price;
+        const coldPack = hasFrozenInCart() ? 5000 : 0;
+        const insurance = state.insure ? 5000 : 0;
+        const codFee = state.payMethod === 'cod' ? 5000 : 0;
+
+        let autoShipDiscount = subtotal >= 250000 ? Math.min(rawShip, 30000) : 0;
+        let voucherDiscount = 0;
+
+        if (state.voucher && VOUCHERS[state.voucher]) {
+          const v = VOUCHERS[state.voucher];
+          if (subtotal >= v.min) {
+            if (v.type === 'percent') voucherDiscount = Math.min(v.max, round500(subtotal * v.value));
+            if (v.type === 'ship') autoShipDiscount = Math.min(rawShip, Math.max(autoShipDiscount, v.value));
+          }
+        }
+
+        const total = Math.max(0, subtotal + rawShip + coldPack + insurance + codFee - autoShipDiscount - voucherDiscount);
+        return { subtotal, rawShip, coldPack, insurance, codFee, autoShipDiscount, voucherDiscount, total, selectedShip };
+      }
+
+      function renderCheckoutSummary() {
+        $('#coItems').innerHTML = state.cart.map((item) => {
+          const p = PRODUCTS.find((x) => x.id === item.id);
+          if (!p) return '';
+          return `
+            <div class="py-2.5 flex items-center gap-3">
+              <img src="${p.img}" alt="" class="w-11 h-11 rounded-lg object-cover border border-hairline flex-none culinary-photo" onerror="this.onerror=null;this.src='${p.fallback}';" />
+              <div class="flex-1 min-w-0">
+                <div class="text-xs font-bold text-ink truncate">${esc(p.name[state.lang])}</div>
+                <div class="font-mono text-[11px] text-ink-faint">${item.qty} &times; ${fmt(p.price)}</div>
+              </div>
+              <span class="font-mono text-xs font-bold text-ink">${fmt(p.price * item.qty)}</span>
+            </div>
+          `;
+        }).join('');
+
+        const tot = computeTotals();
+        const rows = [
+          [t('co.subtotal'), fmt(tot.subtotal)],
+          [t('co.shipping'), fmt(tot.rawShip)],
+          tot.coldPack ? [t('co.coldPack'), fmt(tot.coldPack)] : null,
+          tot.insurance ? [t('co.insurance'), fmt(tot.insurance)] : null,
+          tot.codFee ? [t('co.codFee'), fmt(tot.codFee)] : null,
+          tot.autoShipDiscount ? [t('co.shipDiscount'), `-${fmt(tot.autoShipDiscount)}`, 'text-janur font-semibold'] : null,
+          tot.voucherDiscount ? [`${t('co.discount')} (${state.voucher})`, `-${fmt(tot.voucherDiscount)}`, 'text-janur font-semibold'] : null
+        ].filter(Boolean);
+
+        $('#coLines').innerHTML = rows.map(([label, val, cls = 'text-ink-soft']) => `
+          <div class="flex justify-between ${cls}"><span>${esc(label)}</span><span class="font-mono">${esc(val)}</span></div>
+        `).join('') + `
+          <div class="flex justify-between pt-3 border-t border-dashed border-hairline font-bold text-base text-ink">
+            <span>${esc(t('co.total'))}</span>
+            <span class="font-mono text-habang">${fmt(tot.total)}</span>
+          </div>
+        `;
+      }
+
+      function renderCheckoutShipOptions() {
+        const prov = $('#coProvince').value || 'DKI Jakarta';
+        const qty = Math.max(1, Math.ceil(getCartCount() / 2));
+        const opts = calcShippingOptions(prov, qty);
+        $('#coShipOptions').innerHTML = opts.map((o) => `
+          <label class="radio-card flex items-center justify-between gap-3 p-4 rounded-xl bg-white border border-hairline cursor-pointer transition">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="coShip" value="${o.id}" ${state.shipMethod === o.id ? 'checked' : ''} class="accent-habang w-4 h-4" />
+              <div>
+                <strong class="block text-sm text-ink">${esc(o.name)}</strong>
+                <span class="text-xs text-ink-faint">${esc(t('est.arrive'))}: ${dateRange(o.eta[0], o.eta[1])}</span>
+              </div>
+            </div>
+            <span class="font-mono font-bold text-sm text-ink">${fmt(o.price)}</span>
+          </label>
+        `).join('');
+      }
+
+      function renderCheckoutPayOptions() {
+        const methods = [
+          { id: 'va_bca', title: 'Virtual Account BCA', desc: state.lang === 'en' ? 'Automatic VA number, instant verification' : 'Nomor VA otomatis, verifikasi cepat' },
+          { id: 'va_mandiri', title: 'Virtual Account Mandiri / BNI / BRI', desc: state.lang === 'en' ? 'Transfer via mobile banking or ATM' : 'Transfer lewat m-banking atau ATM' },
+          { id: 'qris', title: 'QRIS (GoPay, OVO, DANA, ShopeePay)', desc: state.lang === 'en' ? 'Scan QR with any e-wallet or bank app' : 'Pindai QR dengan e-wallet atau m-banking' },
+          { id: 'cod', title: 'COD (Bayar di Tempat)', desc: state.lang === 'en' ? 'Cash on delivery (+Rp5.000 fee)' : 'Bayar tunai saat kurir tiba (+Rp5.000)' }
+        ];
+        $('#coPayOptions').innerHTML = methods.map((m) => `
+          <label class="radio-card flex items-center gap-3 p-4 rounded-xl bg-white border border-hairline cursor-pointer transition">
+            <input type="radio" name="coPay" value="${m.id}" ${state.payMethod === m.id ? 'checked' : ''} class="accent-habang w-4 h-4" />
+            <div>
+              <strong class="block text-sm text-ink">${esc(m.title)}</strong>
+              <span class="text-xs text-ink-faint">${esc(m.desc)}</span>
+            </div>
+          </label>
+        `).join('');
+      }
+
+      function setCheckoutStep(step) {
+        state.checkoutStep = step;
+        [1, 2, 3].forEach((n) => {
+          $(`#pane${n}`).classList.toggle('hidden', n !== step);
+          const indicator = $(`#coStep${n}`);
+          const dot = indicator.querySelector('.step-dot');
+          if (n === step) {
+            indicator.className = 'inline-flex items-center gap-1.5 text-ink';
+            dot.className = 'step-dot w-5 h-5 rounded-full bg-habang text-ivory font-mono text-[11px] grid place-items-center';
+          } else if (n < step) {
+            indicator.className = 'inline-flex items-center gap-1.5 text-janur';
+            dot.className = 'step-dot w-5 h-5 rounded-full bg-janur text-ivory font-mono text-[11px] grid place-items-center';
+          } else {
+            indicator.className = 'inline-flex items-center gap-1.5 text-ink-faint';
+            dot.className = 'step-dot w-5 h-5 rounded-full bg-sand text-ink-soft font-mono text-[11px] grid place-items-center';
+          }
+        });
+        if (step === 2) renderCheckoutShipOptions();
+        if (step === 3) renderCheckoutPayOptions();
+        renderCheckoutSummary();
+      }
+
+      function validateStep1() {
+        let ok = true;
+        const check = (id, cond) => {
+          const el = $(id);
+          const wrap = el.parentElement;
+          wrap.classList.toggle('field-invalid', !cond);
+          if (!cond) ok = false;
+        };
+        check('#coName', $('#coName').value.trim().length >= 2);
+        const digits = $('#coPhone').value.replace(/\D/g, '');
+        check('#coPhone', digits.length >= 9);
+        const email = $('#coEmail').value.trim();
+        check('#coEmail', !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+        check('#coAddr', $('#coAddr').value.trim().length >= 12);
+        check('#coProvince', Boolean($('#coProvince').value));
+        check('#coCity', Boolean($('#coCity').value));
+        return ok;
+      }
+
+      function completeOrder(e) {
+        e.preventDefault();
+        const tot = computeTotals();
+        const orderCode = 'MP-' + String(Date.now()).slice(-6);
+        const name = $('#coName').value.trim();
+        const phone = $('#coPhone').value.trim();
+        const addr = $('#coAddr').value.trim();
+        const city = $('#coCity').value;
+        const prov = $('#coProvince').value;
+        const note = $('#coNote').value.trim();
+
+        $('#orderNo').textContent = '#' + orderCode;
+
+        const payBox = $('#payInfo');
+        if (state.payMethod === 'qris') {
+          payBox.innerHTML = `
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <svg class="w-28 h-28 bg-white p-2 rounded-xl border border-hairline flex-none" viewBox="0 0 100 100" aria-label="QRIS Demo">
+                <rect width="100" height="100" fill="#fff"/>
+                <rect x="6" y="6" width="26" height="26" fill="none" stroke="#19120B" stroke-width="5"/><rect x="14" y="14" width="10" height="10" fill="#19120B"/>
+                <rect x="68" y="6" width="26" height="26" fill="none" stroke="#19120B" stroke-width="5"/><rect x="76" y="14" width="10" height="10" fill="#19120B"/>
+                <rect x="6" y="68" width="26" height="26" fill="none" stroke="#19120B" stroke-width="5"/><rect x="14" y="76" width="10" height="10" fill="#19120B"/>
+                <path d="M40 10h8v8h-8zM54 10h6v14h-6zM40 26h12v6H40zM10 42h14v6H10zM32 40h20v8H32zM60 40h16v6H60zM82 40h12v14H82zM42 54h14v12H42zM64 56h12v10H64zM42 74h10v16H42zM58 72h18v8H58zM80 72h14v18H80zM60 86h14v6H60z" fill="#19120B"/>
+              </svg>
+              <div class="text-xs space-y-1">
+                <strong class="text-sm text-ink block">QRIS Soto Banjar Mama Putri</strong>
+                <p class="text-ink-soft">Pindai QRIS dengan m-banking atau e-wallet, lalu kirim bukti pembayaran melalui WhatsApp.</p>
+                <p class="font-mono font-bold text-habang text-base pt-1">${fmt(tot.total)}</p>
+              </div>
+            </div>
+          `;
+        } else if (state.payMethod === 'cod') {
+          payBox.innerHTML = `
+            <strong class="block text-sm text-ink">COD — Bayar Tunai di Tempat</strong>
+            <p class="text-xs text-ink-soft mt-1">Siapkan uang tunai sebesar <strong class="font-mono text-habang">${fmt(tot.total)}</strong> saat kurir tiba di alamat tujuan.</p>
+          `;
+        } else {
+          const bank = state.payMethod === 'va_bca' ? 'BCA' : 'Mandiri';
+          const vaNum = (state.payMethod === 'va_bca' ? '88012' : '89012') + phone.replace(/\D/g, '').slice(-8).padStart(8, '0');
+          payBox.innerHTML = `
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-ink-faint">Virtual Account ${bank}</span>
+                <span class="block font-mono text-lg font-bold text-ink mt-0.5">${vaNum}</span>
+                <span class="block text-xs text-ink-soft mt-1">a.n. Soto Banjar Mama Putri &middot; <strong class="font-mono text-habang">${fmt(tot.total)}</strong></span>
+              </div>
+              <button type="button" data-copy="${vaNum}" class="px-3.5 py-2 rounded-lg bg-sand hover:bg-kunyit hover:text-ulin text-xs font-bold text-ink transition">${esc(t('succ.copy'))}</button>
+            </div>
+          `;
+        }
+
+        $('#successSummary').innerHTML = `
+          <div class="flex justify-between"><span class="text-ink-soft">${esc(t('succ.shipTo'))}</span><strong class="text-ink text-right">${esc(name)} &middot; ${esc(city)}, ${esc(prov)}</strong></div>
+          <div class="flex justify-between"><span class="text-ink-soft">${esc(t('succ.est'))}</span><strong class="font-mono text-ink">${dateRange(tot.selectedShip.eta[0], tot.selectedShip.eta[1])}</strong></div>
+          <div class="flex justify-between pt-2 border-t border-dashed border-hairline font-bold"><span>${esc(t('co.total'))}</span><span class="font-mono text-habang">${fmt(tot.total)}</span></div>
+        `;
+
+        const itemLines = state.cart.map((c) => {
+          const p = PRODUCTS.find((x) => x.id === c.id);
+          return `- ${p.name.id} x${c.qty} (${fmt(p.price * c.qty)})`;
+        }).join('\n');
+
+        const waMsg = `Halo Soto Banjar Mama Putri!\nKonfirmasi Pesanan *#${orderCode}*\n\n${itemLines}\n\nTotal: *${fmt(tot.total)}*\nPenerima: ${name} (${phone})\nAlamat: ${addr}, ${city}, ${prov}${note ? '\nCatatan: ' + note : ''}`;
+        $('#waConfirm').href = `https://wa.me/628112000369?text=${encodeURIComponent(waMsg)}`;
+
+        $('#coBody').classList.add('hidden');
+        $('#coSuccess').classList.remove('hidden');
+
+        // Clear cart after successful order
+        state.cart = [];
+        state.voucher = null;
+        saveCart();
+      }
+
+      /* ---------- Drawer & Modal Controls ---------- */
+      function openCart() {
+        $('#cartOverlay').classList.remove('opacity-0', 'pointer-events-none');
+        $('#cartDrawer').classList.add('open');
+        $('#cartDrawer').setAttribute('aria-hidden', 'false');
+      }
+      function closeCart() {
+        $('#cartOverlay').classList.add('opacity-0', 'pointer-events-none');
+        $('#cartDrawer').classList.remove('open');
+        $('#cartDrawer').setAttribute('aria-hidden', 'true');
+      }
+      function openMobileNav() {
+        $('#mobileNav').classList.remove('pointer-events-none');
+        $('#mobileNavBackdrop').classList.remove('opacity-0');
+        $('#mobileNavPanel').classList.remove('-translate-x-full');
+        $('#burgerBtn').setAttribute('aria-expanded', 'true');
+      }
+      function closeMobileNav() {
+        $('#mobileNav').classList.add('pointer-events-none');
+        $('#mobileNavBackdrop').classList.add('opacity-0');
+        $('#mobileNavPanel').classList.add('-translate-x-full');
+        $('#burgerBtn').setAttribute('aria-expanded', 'false');
+      }
+      function openCheckout() {
+        if (!state.cart.length) {
+          showToast(t('cart.emptyT'));
+          return;
+        }
+        closeCart();
+        $('#coBody').classList.remove('hidden');
+        $('#coSuccess').classList.add('hidden');
+        populateProvinces($('#coProvince'), state.est.province);
+        populateCities($('#coCity'), state.est.province, state.est.city);
+        state.shipMethod = state.est.method || 'regular';
+        setCheckoutStep(1);
+        $('#checkoutModal').classList.add('show');
+      }
+      function closeCheckout() {
+        $('#checkoutModal').classList.remove('show');
+      }
+
+      /* ---------- Event Listeners ---------- */
+      document.addEventListener('click', (e) => {
+        const addBtn = e.target.closest('[data-add]');
+        if (addBtn) { addToCart(addBtn.dataset.add, 1); return; }
+
+        const incBtn = e.target.closest('[data-inc]');
+        if (incBtn) {
+          const item = state.cart.find((c) => c.id === incBtn.dataset.inc);
+          if (item) setCartQty(item.id, item.qty + 1);
+          return;
+        }
+
+        const decBtn = e.target.closest('[data-dec]');
+        if (decBtn) {
+          const item = state.cart.find((c) => c.id === decBtn.dataset.dec);
+          if (item) setCartQty(item.id, item.qty - 1);
+          return;
+        }
+
+        const remBtn = e.target.closest('[data-remove]');
+        if (remBtn) { setCartQty(remBtn.dataset.remove, 0); return; }
+
+        const catBtn = e.target.closest('[data-cat]');
+        if (catBtn) {
+          state.cat = catBtn.dataset.cat;
+          renderMenuTabs();
+          renderProducts();
+          return;
+        }
+
+        const regBtn = e.target.closest('[data-region]');
+        if (regBtn) {
+          state.outletRegion = regBtn.dataset.region;
+          renderOutlets();
+          return;
+        }
+
+        const langBtn = e.target.closest('[data-lang]');
+        if (langBtn) {
+          state.lang = langBtn.dataset.lang;
+          storage.set('mp_lang', state.lang);
+          refreshAll();
+          showToast(state.lang === 'id' ? 'Bahasa: Indonesia' : 'Language: English');
+          return;
+        }
+
+        const accBtn = e.target.closest('.acc-trigger');
+        if (accBtn) {
+          const item = accBtn.closest('.acc-item');
+          const panel = item.querySelector('.acc-panel');
+          const plus = item.querySelector('.acc-plus');
+          const isOpen = accBtn.getAttribute('aria-expanded') === 'true';
+          $$('.acc-item').forEach((other) => {
+            other.querySelector('.acc-trigger').setAttribute('aria-expanded', 'false');
+            other.querySelector('.acc-panel').style.maxHeight = '0px';
+            other.querySelector('.acc-plus').classList.remove('rotate-45', 'bg-habang', 'text-ivory', 'border-habang');
+          });
+          if (!isOpen) {
+            accBtn.setAttribute('aria-expanded', 'true');
+            panel.style.maxHeight = panel.scrollHeight + 'px';
+            plus.classList.add('rotate-45', 'bg-habang', 'text-ivory', 'border-habang');
+          }
+          return;
+        }
+
+        const copyBtn = e.target.closest('[data-copy]');
+        if (copyBtn) { copyText(copyBtn.dataset.copy); return; }
+      });
+
+      $('#menuSearch').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderProducts();
+      });
+
+      $('#estProvince').addEventListener('change', (e) => {
+        $('#estProvWrap').classList.remove('field-invalid');
+        populateCities($('#estCity'), e.target.value, '');
+      });
+      $('#estBtn').addEventListener('click', renderEstimatorResult);
+
+      $('#coProvince').addEventListener('change', (e) => {
+        populateCities($('#coCity'), e.target.value, '');
+        renderCheckoutSummary();
+      });
+
+      $('#coShipOptions').addEventListener('change', (e) => {
+        if (e.target.name === 'coShip') {
+          state.shipMethod = e.target.value;
+          renderCheckoutSummary();
+        }
+      });
+
+      $('#coInsure').addEventListener('change', (e) => {
+        state.insure = e.target.checked;
+        renderCheckoutSummary();
+      });
+
+      $('#coPayOptions').addEventListener('change', (e) => {
+        if (e.target.name === 'coPay') {
+          state.payMethod = e.target.value;
+          renderCheckoutSummary();
+        }
+      });
+
+      $('#applyVoucher').addEventListener('click', () => {
+        const code = $('#coVoucher').value.trim().toUpperCase();
+        const msg = $('#voucherMsg');
+        msg.classList.remove('hidden', 'text-janur', 'text-habang');
+        const v = VOUCHERS[code];
+        if (!v) {
+          msg.textContent = t('co.voucherNo');
+          msg.classList.add('text-habang');
+          state.voucher = null;
+        } else if (getCartSubtotal() < v.min) {
+          msg.textContent = t('co.voucherMin', { x: fmt(v.min) });
+          msg.classList.add('text-habang');
+          state.voucher = null;
+        } else {
+          state.voucher = code;
+          msg.textContent = t('co.voucherOk', { x: code });
+          msg.classList.add('text-janur');
+        }
+        renderCheckoutSummary();
+      });
+
+      $('#toStep2').addEventListener('click', () => {
+        if (validateStep1()) setCheckoutStep(2);
+      });
+      $('#backTo1').addEventListener('click', () => setCheckoutStep(1));
+      $('#toStep3').addEventListener('click', () => setCheckoutStep(3));
+      $('#backTo2').addEventListener('click', () => setCheckoutStep(2));
+      $('#coForm').addEventListener('submit', completeOrder);
+
+      $('#cartBtn').addEventListener('click', openCart);
+      $('#cartClose').addEventListener('click', closeCart);
+      $('#cartOverlay').addEventListener('click', closeCart);
+      $('#emptyShopBtn').addEventListener('click', () => { closeCart(); location.hash = '#menu'; });
+      $('#checkoutBtn').addEventListener('click', openCheckout);
+      $('#coClose').addEventListener('click', closeCheckout);
+      $('#successClose').addEventListener('click', closeCheckout);
+
+      $('#burgerBtn').addEventListener('click', openMobileNav);
+      $('#mobileNavClose').addEventListener('click', closeMobileNav);
+      $('#mobileNavBackdrop').addEventListener('click', closeMobileNav);
+      $$('.mob-link').forEach((a) => a.addEventListener('click', closeMobileNav));
+
+      $('#nlForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = $('#nlEmail').value.trim();
+        const msg = $('#nlMsg');
+        msg.classList.remove('hidden', 'text-[#BFE2A8]', 'text-[#F6A695]');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          msg.textContent = t('cta.bad');
+          msg.classList.add('text-[#F6A695]');
+          return;
+        }
+        msg.textContent = t('cta.ok');
+        msg.classList.add('text-[#BFE2A8]');
+        $('#nlEmail').value = '';
+      });
+
+      /* Scroll Effects & Reveal Observer */
+      const toTop = $('#toTop');
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        $('#siteHeader').classList.toggle('shadow-md', y > 24);
+        const showTop = y > 480;
+        toTop.classList.toggle('opacity-0', !showTop);
+        toTop.classList.toggle('pointer-events-none', !showTop);
+      }, { passive: true });
+      toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      function initReveal() {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add('in');
+              obs.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        $$('.reveal').forEach((el) => obs.observe(el));
+      }
+
+      /* ---------- Init ---------- */
+      function refreshAll() {
+        applyI18n();
+        renderMenuTabs();
+        renderProducts();
+        renderTestimonials();
+        renderOutlets();
+        renderFaq();
+        renderCartUI();
+        populateProvinces($('#estProvince'), state.est.province);
+        populateCities($('#estCity'), state.est.province, state.est.city);
+        initReveal();
+      }
+
+      $('#year').textContent = new Date().getFullYear();
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>
